@@ -10,6 +10,9 @@ Usage :
   python3 scripts/popup.py                    met à jour tous les composants
   python3 scripts/popup.py --remove NOM       retire le composant NOM de toutes les pages
 Puis commiter : le push sur main publie les pages modifiées.
+
+Les pages construites par scripts/build_pages.py (depuis src/) sont laissées telles quelles : elles ont leur propre
+en-tête, masquent déjà la pop-up Brevo, et tout ajout ici serait effacé à la construction suivante.
 """
 import json
 import pathlib
@@ -18,6 +21,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES_DIR = ROOT / "pages"
+GENERATED = "Généré par scripts/build_pages.py"  # marqueur écrit en tête des pages construites depuis src/
 
 
 def published_pages():
@@ -44,6 +48,8 @@ def apply(name, remove=False):
     targets = set() if remove else set(COMPONENTS[name]())
     for path in sorted(PAGES_DIR.glob("*.html")):
         text = path.read_text(encoding="utf-8")
+        if GENERATED in text:
+            continue
         has = bool(pattern.search(text))
         want = path.stem in targets
         if not has and not want:

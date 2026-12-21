@@ -1,0 +1,76 @@
+        <form class="dv-form" data-form novalidate>
+          <input type="hidden" name="formation" value="French Riviera">
+          <input type="hidden" name="langue" value="{{fr}}Français{{en}}English{{/}}">
+          <div class="dv-hp" aria-hidden="true"><label for="adl_site">{{fr}}Ne pas remplir ce champ{{en}}Leave this field empty{{/}}</label><input type="text" name="adl_site" id="adl_site" tabindex="-1" autocomplete="off"></div>
+          <div class="dv-field">
+            <label for="dv-prenom">{{fr}}Prénom du cavalier{{en}}Rider’s first name{{/}}</label>
+            <input type="text" id="dv-prenom" name="prenom" autocomplete="off" maxlength="100" required>
+          </div>
+          <div class="dv-field">
+            <label for="dv-nom">{{fr}}Nom du cavalier{{en}}Rider’s last name{{/}}</label>
+            <input type="text" id="dv-nom" name="nom" autocomplete="off" maxlength="100" required>
+          </div>
+          <div class="dv-field">
+            <label for="dv-classe">{{fr}}Classe à la rentrée 2027{{en}}Year group in September 2027{{/}}</label>
+            <select id="dv-classe" name="niveau_actuel">
+              <option value="">{{fr}}Choisir{{en}}Select{{/}}</option>
+              <option value="Rentrée 2027 : 6e / Grade 6">{{fr}}6e (Grade 6){{en}}Grade 6 (6e){{/}}</option>
+              <option value="Rentrée 2027 : 5e / Grade 7">{{fr}}5e (Grade 7){{en}}Grade 7 (5e){{/}}</option>
+              <option value="Rentrée 2027 : 4e / Grade 8">{{fr}}4e (Grade 8){{en}}Grade 8 (4e){{/}}</option>
+              <option value="Rentrée 2027 : 3e / Grade 9">{{fr}}3e (Grade 9){{en}}Grade 9 (3e){{/}}</option>
+              <option value="Rentrée 2027 : Seconde / Grade 10">{{fr}}Seconde (Grade 10){{en}}Grade 10 (Seconde){{/}}</option>
+              <option value="Rentrée 2027 : Première / Grade 11">{{fr}}Première (Grade 11){{en}}Grade 11 (Première){{/}}</option>
+              <option value="Rentrée 2027 : Terminale / Grade 12">{{fr}}Terminale (Grade 12){{en}}Grade 12 (Terminale){{/}}</option>
+            </select>
+          </div>
+          <div class="dv-field">
+            <label for="dv-cursus">{{fr}}Cursus scolaire souhaité{{en}}Preferred curriculum{{/}}</label>
+            <select id="dv-cursus" name="cursus">
+              <option value="">{{fr}}Choisir{{en}}Select{{/}}</option>
+              <option value="Français">{{fr}}Français{{en}}French{{/}}</option>
+              <option value="Américain">{{fr}}Américain{{en}}American{{/}}</option>
+              <option value="À définir">{{fr}}À définir ensemble{{en}}To be discussed{{/}}</option>
+            </select>
+          </div>
+          <div class="dv-field">
+            <label for="dv-niveau">{{fr}}Niveau en compétition{{en}}Competition level{{/}}</label>
+            <input type="text" id="dv-niveau" name="niveau_competition" maxlength="100" placeholder="{{fr}}Par exemple : Amateur 1,10 m{{en}}For example: 1.10 m classes{{/}}">
+          </div>
+          <div class="dv-field">
+            <label for="dv-cheval">{{fr}}Le cavalier a-t-il son propre cheval ?{{en}}Does the rider have their own horse?{{/}}</label>
+            <select id="dv-cheval" name="chevaux">
+              <option value="">{{fr}}Choisir{{en}}Select{{/}}</option>
+              <option value="Propre cheval : oui">{{fr}}Oui{{en}}Yes{{/}}</option>
+              <option value="Propre cheval : non">{{fr}}Non{{en}}No{{/}}</option>
+            </select>
+          </div>
+          <div class="dv-field">
+            <label for="dv-contact-nom">{{fr}}Votre nom, si vous êtes le parent{{en}}Your name, if you are the parent{{/}}</label>
+            <input type="text" id="dv-contact-nom" name="responsable_nom" autocomplete="name" maxlength="200">
+          </div>
+          <div class="dv-field">
+            <label for="dv-pays">{{fr}}Pays de résidence{{en}}Country of residence{{/}}</label>
+            <input type="text" id="dv-pays" name="pays" autocomplete="country-name" maxlength="100">
+          </div>
+          <div class="dv-field">
+            <label for="dv-email">Email</label>
+            <input type="email" id="dv-email" name="email" autocomplete="email" maxlength="200" required>
+          </div>
+          <div class="dv-field">
+            <label for="dv-tel">{{fr}}Téléphone{{en}}Phone, with country code{{/}}</label>
+            <input type="tel" id="dv-tel" name="telephone" autocomplete="tel" maxlength="50">
+          </div>
+          <div class="dv-field dv-field-wide">
+            <label for="dv-message">{{fr}}Le projet du cavalier, vos questions{{en}}The rider’s project, your questions{{/}}</label>
+            <textarea id="dv-message" name="message" rows="4" maxlength="5000"></textarea>
+          </div>
+          <label class="dv-check" for="dv-rgpd">
+            <input type="checkbox" id="dv-rgpd" name="rgpd" value="1" required>
+            <span>{{fr}}J’accepte que l’Académie Delaveau utilise ces informations pour répondre à ma demande. <a href="https://www.academiedelaveau.com/politique-de-confidentialite/">Politique de confidentialité</a>{{en}}I agree that Académie Delaveau may use this information to reply to my request. <a href="https://www.academiedelaveau.com/politique-de-confidentialite/" hreflang="fr">Privacy policy (in French)</a>{{/}}</span>
+          </label>
+          <p class="dv-form-alert" data-alert role="alert" tabindex="-1" hidden></p>
+          <div class="dv-form-end">
+            <button class="dv-btn dv-btn-light" type="submit" data-submit>{{fr}}Envoyer ma demande{{en}}Send my request{{/}}</button>
+            <p class="dv-form-note">{{fr}}Prénom, nom et email suffisent pour envoyer.{{en}}First name, last name and email are enough to send.{{/}}</p>
+          </div>
+        </form>

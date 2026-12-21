@@ -1,0 +1,335 @@
+<!-- Académie Delaveau French Riviera · {{fr}}version française{{en}}English version{{/}}. Page complète (en-tête et pied compris), sans le menu [adl_smart_menu]. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@500;600;700&family=Spectral:ital,wght@1,300&display=swap">
+<style>
+{{> partials/base.css}}
+
+/* ---------- Page French Riviera ---------- */
+
+/* L'Académie */
+#adl-page .dv-about-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(20px, 2.4vw, 40px); row-gap: 28px; }
+#adl-page .dv-about-grid .dv-lead { grid-column: 1 / span 6; }
+#adl-page .dv-about-grid > div { grid-column: 8 / -1; }
+#adl-page .dv-facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 clamp(16px, 2vw, 32px); margin-top: clamp(52px, 7vw, 108px); }
+#adl-page .dv-facts div { padding-top: 16px; border-top: 2px solid var(--dv-marine); }
+#adl-page .dv-facts dt { font-size: 15px; color: var(--dv-gris); }
+#adl-page .dv-facts dd { margin-top: 10px; font: 600 clamp(26px, 2.5vw, 38px)/1.04 var(--dv-display); text-transform: uppercase; text-wrap: balance; }
+@media (max-width: 1000px) {
+  #adl-page .dv-about-grid .dv-lead,
+  #adl-page .dv-about-grid > div { grid-column: 1 / -1; }
+  #adl-page .dv-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+}
+@media (max-width: 440px) {
+  #adl-page .dv-facts { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Bandeau photo, bord à bord */
+#adl-page .dv-band .dv-photo { width: 100%; aspect-ratio: 21 / 9; max-height: 88vh; }
+#adl-page .dv-band img { object-position: 50% 58%; }
+#adl-page .dv-band figcaption { padding-block: 14px 0; font-size: 14px; font-style: normal; text-align: left; color: var(--dv-gris); }
+@media (max-width: 700px) {
+  #adl-page .dv-band .dv-photo { aspect-ratio: 4 / 3; }
+}
+
+/* Les lieux : deux adresses, et la navette qui va de l'une à l'autre */
+#adl-page .dv-places { margin-top: var(--dv-space); }
+#adl-page .dv-route { display: grid; grid-template-columns: minmax(0, 1fr) clamp(150px, 20vw, 340px) minmax(0, 1fr); align-items: start; gap: 40px clamp(28px, 4vw, 72px); }
+#adl-page .dv-place h3 { margin-top: 14px; font-size: clamp(46px, 5.6vw, 96px); line-height: 0.86; text-wrap: balance; }
+#adl-page .dv-place-where { margin-top: 12px; font-size: clamp(21px, 1.9vw, 27px); color: var(--dv-voix); }
+#adl-page .dv-place .dv-text { margin-top: 24px; max-width: 40ch; color: var(--dv-doux); }
+#adl-page .dv-shuttle { padding-top: clamp(58px, 6.4vw, 104px); text-align: center; }
+#adl-page .dv-shuttle-track { position: relative; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--dv-accent-vif) 0 20%, #fff 20% 40%, var(--dv-accent-vif) 40% 60%, #fff 60% 80%, var(--dv-accent-vif) 80%); }
+#adl-page .dv-shuttle-track i { position: absolute; left: 0; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.16); }
+#adl-page .dv-shuttle p { margin-top: 22px; font: italic 300 19px/1.35 var(--dv-serif); color: var(--dv-voix); text-wrap: balance; }
+@media (prefers-reduced-motion: no-preference) {
+  #adl-page .dv-shuttle-track i { animation: dv-shuttle 5.5s var(--dv-ease-io) infinite alternate; }
+}
+@keyframes dv-shuttle { from { left: 0; } to { left: 100%; } }
+@media (max-width: 900px) {
+  #adl-page .dv-route { grid-template-columns: minmax(0, 1fr); }
+  #adl-page .dv-shuttle { padding-top: 0; }
+  #adl-page .dv-shuttle p { text-align: left; }
+}
+</style>
+
+<div id="adl-page" class="alignfull" data-campus="riviera" lang="{{lang}}">
+  <div class="dv-curtain" aria-hidden="true">
+    <div class="dv-curtain-in">
+      <p class="dv-curtain-brand">Académie Delaveau</p>
+      <p class="dv-curtain-name"><span data-curtain-name>{{fr}}Côte d’Azur{{en}}French Riviera{{/}}</span></p>
+      <p class="dv-curtain-lat"><span data-curtain-place>Biot</span>, <span data-curtain-lat>43°37′ N</span></p>
+    </div>
+  </div>
+  <script>
+{{> partials/early.js}}
+  </script>
+
+  <a class="dv-skip" href="#academie">{{fr}}Aller au contenu{{en}}Skip to content{{/}}</a>
+
+  <header class="dv-header" data-header>
+    <div class="dv-wrap dv-header-in">
+      <a class="dv-brand" href="https://www.academiedelaveau.com/french-riviera{{fr}}{{en}}-en{{/}}/" aria-label="Académie Delaveau French Riviera">
+        <img src="data:image/png;base64,{{b64 assets/logo-white.png}}" width="485" height="200" alt="Académie Delaveau">
+      </a>
+      <nav class="dv-campus" aria-label="{{fr}}Choisir le campus{{en}}Choose a campus{{/}}">
+        <a href="https://www.academiedelaveau.com/" data-campus-go="normandie"{{fr}}{{en}} hreflang="fr"{{/}}>{{fr}}Normandie{{en}}Normandy{{/}}</a>
+        <a href="https://www.academiedelaveau.com/french-riviera{{fr}}{{en}}-en{{/}}/" data-campus-go="riviera" aria-current="page">{{fr}}Côte d’Azur{{en}}Riviera{{/}}</a>
+        <i aria-hidden="true"></i>
+      </nav>
+      <nav class="dv-nav" aria-label="{{fr}}Navigation principale{{en}}Main navigation{{/}}">
+        <a href="#academie">{{fr}}L’Académie{{en}}The Academy{{/}}</a>
+        <a href="#lieux">{{fr}}Les lieux{{en}}Campus and stables{{/}}</a>
+        <a href="#encadrement">{{fr}}L’encadrement{{en}}Coaching{{/}}</a>
+      </nav>
+      <div class="dv-header-end">
+        <a class="dv-lang" href="{{fr}}https://www.academiedelaveau.com/french-riviera-en/{{en}}https://www.academiedelaveau.com/french-riviera/{{/}}" hreflang="{{fr}}en{{en}}fr{{/}}" lang="{{fr}}en{{en}}fr{{/}}">{{fr}}English{{en}}Français{{/}}</a>
+        <a class="dv-btn dv-btn-small" href="#contact">{{fr}}Demander des informations{{en}}Request information{{/}}</a>
+      </div>
+      <button class="dv-burger" type="button" data-burger aria-expanded="false" aria-controls="dv-menu"><b>Menu</b><i aria-hidden="true"></i></button>
+    </div>
+  </header>
+
+  <div class="dv-menu" id="dv-menu" data-menu hidden>
+    <nav class="dv-menu-links" aria-label="{{fr}}Navigation{{en}}Navigation{{/}}">
+      <a href="#academie">{{fr}}L’Académie{{en}}The Academy{{/}}</a>
+      <a href="#lieux">{{fr}}Les lieux{{en}}Campus and stables{{/}}</a>
+      <a href="#encadrement">{{fr}}L’encadrement{{en}}Coaching{{/}}</a>
+      <a href="https://www.academiedelaveau.com/" data-campus-go="normandie"{{fr}}{{en}} hreflang="fr"{{/}}>{{fr}}Campus Normandie{{en}}Normandy campus{{/}}</a>
+    </nav>
+    <div class="dv-menu-end">
+      <a class="dv-btn" href="#contact">{{fr}}Demander des informations{{en}}Request information{{/}}</a>
+      <a class="dv-link" href="{{fr}}https://www.academiedelaveau.com/french-riviera-en/{{en}}https://www.academiedelaveau.com/french-riviera/{{/}}" hreflang="{{fr}}en{{en}}fr{{/}}" lang="{{fr}}en{{en}}fr{{/}}">{{fr}}English version{{en}}Version française{{/}}</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="dv-hero" aria-labelledby="dv-hero-name">
+      <div class="dv-hero-media" aria-hidden="true">
+        <img src="https://www.academiedelaveau.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-21-at-19.04.55-1.jpeg" width="1600" height="1066" alt="" fetchpriority="high" decoding="async" style="object-position: 42% 50%">
+        <video data-video data-src="https://www.academiedelaveau.com/wp-content/uploads/2025/10/Rose-et-Bleu-Clair-Fond-decran-Paris-Simple-1.mp4" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture></video>
+      </div>
+      <div class="dv-wrap dv-hero-in">
+        <h1 class="dv-hero-name" id="dv-hero-name"><span class="dv-line"><span>Académie Delaveau French Riviera</span></span></h1>
+        <p class="dv-mega">
+          <span class="dv-line" style="--i:1"><span>{{fr}}La même passion.{{en}}The same passion.{{/}}</span></span>
+          <span class="dv-line" style="--i:2"><span>{{fr}}La même exigence.{{en}}The same standards.{{/}}</span></span>
+          <span class="dv-line dv-voix dv-mega-voix" style="--i:3"><span>{{fr}}De nouveaux horizons.{{en}}New horizons.{{/}}</span></span>
+        </p>
+        <div class="dv-barre" aria-hidden="true"></div>
+        <div class="dv-hero-foot">
+          <p class="dv-hero-date"><span>{{fr}}Ouverture{{en}}Opening{{/}}</span>{{fr}}Rentrée de septembre 2027{{en}}September 2027{{/}}<em>{{fr}}Biot, Côte d’Azur, 43°37′ N{{en}}Biot, French Riviera, 43°37′ N{{/}}</em></p>
+          <p class="dv-hero-copy">{{fr}}L’Académie Delaveau ouvre une seconde académie sur la Côte d’Azur : un sport-études équestre à dimension internationale, pour concilier ambition sportive et réussite scolaire.{{en}}Académie Delaveau is opening a second academy on the French Riviera: an international equestrian sport-and-study programme where sporting ambition and academic success go hand in hand.{{/}}</p>
+          <div class="dv-hero-actions">
+            <a class="dv-btn" href="#contact">{{fr}}Demander des informations{{en}}Request information{{/}}</a>
+            <a class="dv-link" href="#academie">{{fr}}Découvrir l’Académie{{en}}Discover the Academy{{/}}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="dv-ticker" data-ticker>
+      <div class="dv-ticker-track">
+        <ul>
+          <li>{{fr}}Rentrée de septembre 2027{{en}}Opening September 2027{{/}}</li>
+          <li>{{fr}}Biot, Côte d’Azur{{en}}Biot, French Riviera{{/}}</li>
+          <li>{{fr}}Sport-études équestre{{en}}Equestrian sport and study{{/}}</li>
+          <li>{{fr}}Collège et lycée{{en}}Middle and high school{{/}}</li>
+          <li>{{fr}}Cursus français ou américain{{en}}French or American curriculum{{/}}</li>
+          <li>{{fr}}Internat{{en}}Boarding{{/}}</li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="academie" class="dv-section dv-about" aria-labelledby="dv-about-title">
+      <div class="dv-wrap">
+        <div class="dv-head">
+          <h2 class="dv-h2" id="dv-about-title" data-reveal="up">{{fr}}Un sport-études équestre, du collège au lycée{{en}}Equestrian sport and study, from middle school to high school{{/}}</h2>
+        </div>
+        <div class="dv-about-grid">
+          <p class="dv-lead" data-reveal>{{fr}}Depuis 2019, l’Académie Delaveau accompagne de jeunes cavaliers au Pôle International du Cheval Longines de Deauville. À la rentrée de septembre 2027, elle ouvre une seconde académie sur la Côte d’Azur.{{en}}Since 2019, Académie Delaveau has been training young riders at the Pôle International du Cheval Longines in Deauville. In September 2027, it opens a second academy on the French Riviera.{{/}}</p>
+          <div data-reveal style="--i:1">
+            <p class="dv-text">{{fr}}L’Académie Delaveau French Riviera s’adresse aux jeunes cavaliers, français et internationaux, qui portent un projet sportif ambitieux, tourné vers la compétition et le haut niveau, sans rien céder sur leurs études.{{en}}Académie Delaveau French Riviera is for young riders, from France and abroad, with an ambitious sporting project aimed at competition and the top level, and no compromise on their studies.{{/}}</p>
+            <p class="dv-text">{{fr}}Elle associe l’expertise équestre de l’Académie Delaveau à l’environnement scolaire et sportif de la Mouratoglou Academy. L’académie reste à taille humaine : chaque cavalier bénéficie d’un accompagnement sportif individualisé.{{en}}It brings together the equestrian expertise of Académie Delaveau and the academic and sporting environment of the Mouratoglou Academy. The academy stays deliberately small: every rider receives individual sporting support.{{/}}</p>
+          </div>
+        </div>
+        <dl class="dv-facts">
+          <div data-reveal style="--i:0"><dt>{{fr}}Ouverture{{en}}Opening{{/}}</dt><dd>{{fr}}Rentrée de septembre 2027{{en}}September 2027{{/}}</dd></div>
+          <div data-reveal style="--i:1"><dt>{{fr}}Niveaux{{en}}Year groups{{/}}</dt><dd>{{fr}}Collège et lycée{{en}}Middle and high school{{/}}</dd></div>
+          <div data-reveal style="--i:2"><dt>{{fr}}Cursus scolaire{{en}}Curriculum{{/}}</dt><dd>{{fr}}Français ou américain{{en}}French or American{{/}}</dd></div>
+          <div data-reveal style="--i:3"><dt>{{fr}}Scolarité et internat{{en}}School and boarding{{/}}</dt><dd>Mouratoglou Academy, Biot</dd></div>
+          <div data-reveal style="--i:4"><dt>{{fr}}Équitation{{en}}Riding{{/}}</dt><dd>{{fr}}Écuries de Fleur Picasso{{en}}Fleur Picasso’s stables{{/}}</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <figure class="dv-band">
+      <div class="dv-photo" data-reveal="wipe" data-parallax>
+        <img src="https://www.academiedelaveau.com/wp-content/uploads/2024/10/IMG-20241014-WA0036.jpg" width="1600" height="1320" alt="{{fr}}Au petit matin, un coach s’adresse à trois cavaliers à cheval{{en}}Early morning: a coach talks to three riders on horseback{{/}}" loading="lazy" decoding="async">
+      </div>
+      <figcaption class="dv-wrap">{{fr}}À l’entraînement avec l’Académie Delaveau, en Normandie.{{en}}Training with Académie Delaveau in Normandy.{{/}}</figcaption>
+    </figure>
+
+    <section id="lieux" class="dv-section dv-dark dv-places" aria-labelledby="dv-places-title">
+      <div class="dv-wrap">
+        <div class="dv-head">
+          <h2 class="dv-h2" id="dv-places-title" data-reveal="up">{{fr}}Un campus pour étudier, des écuries pour monter{{en}}A campus to study, stables to ride{{/}}</h2>
+        </div>
+        <div class="dv-route">
+          <article class="dv-place" data-reveal="rise">
+            <p class="dv-tag">{{fr}}Scolarité et internat{{en}}School and boarding{{/}}</p>
+            <h3>Mouratoglou Academy</h3>
+            <p class="dv-place-where dv-voix">{{fr}}Biot, Côte d’Azur{{en}}Biot, French Riviera{{/}}</p>
+            <p class="dv-text">{{fr}}Les cavaliers suivent leur scolarité et vivent en internat sur le campus de la Mouratoglou Academy, à Biot. Deux cursus sont proposés : français ou américain.{{en}}Riders study and board on the Mouratoglou Academy campus in Biot. Two curricula are offered: French or American.{{/}}</p>
+          </article>
+          <div class="dv-shuttle" data-reveal style="--i:1">
+            <div class="dv-shuttle-track" aria-hidden="true"><i></i></div>
+            <p>{{fr}}Une navette relie le campus et les écuries{{en}}A shuttle links the campus and the stables{{/}}</p>
+          </div>
+          <article class="dv-place" data-reveal="rise" style="--i:2">
+            <p class="dv-tag">{{fr}}Équitation{{en}}Riding{{/}}</p>
+            <h3>{{fr}}Écuries de Fleur Picasso{{en}}Fleur Picasso’s stables{{/}}</h3>
+            <p class="dv-place-where dv-voix">{{fr}}Côte d’Azur{{en}}French Riviera{{/}}</p>
+            <p class="dv-text">{{fr}}Le travail à cheval se déroule aux écuries de Fleur Picasso : saut d’obstacles, dressage et travail sur le plat, avec un coach présent sur place au quotidien.{{en}}Riding takes place at Fleur Picasso’s stables: show jumping, dressage and flatwork, with a coach on site every day.{{/}}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="encadrement" class="dv-section dv-team" aria-labelledby="dv-team-title">
+      <div class="dv-wrap">
+        <div class="dv-head">
+          <h2 class="dv-h2" id="dv-team-title" data-reveal="up">{{fr}}L’encadrement sportif{{en}}The coaching team{{/}}</h2>
+          <p class="dv-text dv-muted" data-reveal>{{fr}}Trois cavaliers et entraîneurs de haut niveau transmettent leur expérience. Un coach permanent suit les cavaliers au quotidien.{{en}}Three top-level riders and trainers pass on their experience. A permanent coach works with the riders day to day.{{/}}</p>
+        </div>
+        <ul class="dv-team-grid">
+          <li class="dv-person" data-reveal="rise" style="--i:0">
+            <figure class="dv-person-photo"><img src="https://www.academiedelaveau.com/wp-content/uploads/2025/10/patrice-delaveau-683x1024-1.jpg" width="683" height="1024" alt="Patrice Delaveau" loading="lazy" decoding="async" style="object-position: 50% 12%"></figure>
+            <h3>Patrice Delaveau</h3>
+            <p class="dv-tag">{{fr}}Saut d’obstacles{{en}}Show jumping{{/}}</p>
+            <p class="dv-person-text">{{fr}}Triple vice-champion du monde, il transmet aux cavaliers son expérience du haut niveau international.{{en}}A three-time World Championship silver medallist, he passes on his experience of top-level international sport.{{/}}</p>
+          </li>
+          <li class="dv-person" data-reveal="rise" style="--i:1">
+            <figure class="dv-person-photo"><img src="https://www.academiedelaveau.com/wp-content/uploads/2025/11/Bertrand-Lebarbier-Lucile-2.jpg" width="1200" height="900" alt="{{fr}}Bertrand Lebarbier à cheval{{en}}Bertrand Lebarbier on horseback{{/}}" loading="lazy" decoding="async" style="object-position: 52% 40%"></figure>
+            <h3>Bertrand Lebarbier</h3>
+            <p class="dv-tag">{{fr}}Dressage et travail sur le plat{{en}}Dressage and flatwork{{/}}</p>
+            <p class="dv-person-text">{{fr}}Coach international de dressage, il dirige le dressage et le travail sur le plat.{{en}}An international dressage coach, he leads dressage and flatwork.{{/}}</p>
+          </li>
+          <li class="dv-person" data-reveal="rise" style="--i:2">
+            <figure class="dv-person-photo"><img src="https://www.academiedelaveau.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-21-at-18.50.54.jpeg" width="1066" height="1600" alt="Valentine Delaveau" loading="lazy" decoding="async" style="object-position: 50% 26%"></figure>
+            <h3>Valentine Delaveau</h3>
+            <p class="dv-tag">{{fr}}Cavalière internationale et coach{{en}}International rider and coach{{/}}</p>
+            <p class="dv-person-text">{{fr}}Cavalière professionnelle, elle partage son expérience de la compétition internationale.{{en}}A professional rider, she shares her experience of international competition.{{/}}</p>
+          </li>
+          <li class="dv-person" data-reveal="rise" style="--i:3">
+            <p class="dv-person-tile" aria-hidden="true">{{fr}}Sur place, au quotidien{{en}}On site, every day{{/}}</p>
+            <h3>{{fr}}Un coach permanent{{en}}A permanent coach{{/}}</h3>
+            <p class="dv-tag">{{fr}}Accompagnement quotidien{{en}}Day-to-day coaching{{/}}</p>
+            <p class="dv-person-text">{{fr}}Présent sur place, il assure l’accompagnement quotidien des cavaliers.{{en}}Based on site, the coach looks after the riders’ day-to-day training.{{/}}</p>
+          </li>
+        </ul>
+        <blockquote class="dv-quote" data-reveal>
+          <p>{{fr}}« L’excellence n’est pas un don, c’est une exigence. Je transmets 40 ans de haut niveau à la nouvelle génération. »{{en}}“Excellence is not a gift, it is a discipline. I am passing on 40 years at the top level to the next generation.”{{/}}</p>
+          <footer class="dv-tag">Patrice Delaveau</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="dv-section dv-dark dv-values" aria-labelledby="dv-values-title">
+      <div class="dv-wrap">
+        <h2 class="dv-h3 dv-tag" id="dv-values-title">{{fr}}Ce qui ne change pas{{en}}What stays the same{{/}}</h2>
+        <ul class="dv-values-list">
+          <li class="dv-value" data-reveal="fill"><h3>{{fr}}Excellence{{en}}Excellence{{/}}</h3><p>{{fr}}Le même niveau d’exigence en selle et en classe.{{en}}The same high standards in the saddle and in the classroom.{{/}}</p></li>
+          <li class="dv-value" data-reveal="fill"><h3>{{fr}}Transmission{{en}}Passing it on{{/}}</h3><p>{{fr}}L’expérience du haut niveau, transmise par ceux qui l’ont vécue.{{en}}Top-level experience, handed down by those who have lived it.{{/}}</p></li>
+          <li class="dv-value" data-reveal="fill"><h3>{{fr}}Performance{{en}}Performance{{/}}</h3><p>{{fr}}Un projet sportif construit pour la compétition.{{en}}A sporting project built for competition.{{/}}</p></li>
+          <li class="dv-value" data-reveal="fill"><h3>{{fr}}Respect du cheval{{en}}Respect for the horse{{/}}</h3><p>{{fr}}Le cheval est un partenaire : son bien-être guide chaque décision.{{en}}The horse is a partner: its welfare guides every decision.{{/}}</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="deauville" class="dv-section dv-mist dv-heritage" aria-labelledby="dv-heritage-title">
+      <div class="dv-wrap dv-split">
+        <figure class="dv-photo" data-reveal="wipe" data-parallax>
+          <img src="https://www.academiedelaveau.com/wp-content/uploads/2025/11/photo-groupe-a-cheval--scaled.jpg" width="2560" height="1707" alt="{{fr}}Les cavaliers de l’Académie Delaveau réunis à cheval dans le manège, à Deauville{{en}}Académie Delaveau riders gathered on horseback in the indoor arena in Deauville{{/}}" loading="lazy" decoding="async" style="object-position: 36% 50%">
+        </figure>
+        <div>
+          <h2 class="dv-h2" id="dv-heritage-title" data-reveal="up">{{fr}}Depuis 2019 à Deauville{{en}}In Deauville since 2019{{/}}</h2>
+          <p class="dv-text" data-reveal>{{fr}}L’Académie Delaveau French Riviera prolonge le travail mené depuis 2019 au Pôle International du Cheval Longines de Deauville, où l’Académie forme des cavaliers sur les plans sportif et scolaire.{{en}}Académie Delaveau French Riviera builds on the work carried out since 2019 at the Pôle International du Cheval Longines in Deauville, where the Academy trains riders both in sport and at school.{{/}}</p>
+          <ul class="dv-list" data-reveal>
+            <li><strong>Zoé Aernoult</strong><span>{{fr}}Championne de France Junior, étudiante en droit{{en}}French Junior Champion, now a law student{{/}}</span></li>
+            <li><strong>Aristide Huger</strong><span>{{fr}}Du niveau 1,10 m au Grand Prix 1,30 m{{en}}From 1.10 m classes to 1.30 m Grand Prix{{/}}</span></li>
+            <li><strong>Esteban Souchu</strong><span>{{fr}}Cavalier professionnel aux États-Unis{{en}}Professional rider in the United States{{/}}</span></li>
+          </ul>
+          <a class="dv-btn" href="https://www.academiedelaveau.com/" data-campus-go="normandie"{{fr}}{{en}} hreflang="fr"{{/}}>{{fr}}Voir le campus de Normandie{{en}}See the Normandy campus (in French){{/}}</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="dv-section dv-contact" aria-labelledby="dv-contact-title">
+      <div class="dv-wrap dv-contact-grid">
+        <div>
+          <h2 class="dv-h2" id="dv-contact-title" data-reveal="up">{{fr}}Demander des informations{{en}}Request information{{/}}</h2>
+          <p class="dv-lead">{{fr}}Présentez-nous le cavalier et son projet pour la rentrée de septembre 2027. Nous vous répondrons personnellement.{{en}}Tell us about the rider and their project for September 2027. We will reply to you personally.{{/}}</p>
+          <div class="dv-contact-direct">
+            <p>{{fr}}Vous préférez nous parler ?{{en}}Prefer to talk to us?{{/}}</p>
+            <a href="tel:+33616017066">{{fr}}06 16 01 70 66{{en}}+33 6 16 01 70 66{{/}}</a>
+            <a href="mailto:contact@academiedelaveau.com">contact@academiedelaveau.com</a>
+          </div>
+        </div>
+{{> partials/form-riviera.html}}
+      </div>
+    </section>
+  </main>
+
+  <footer class="dv-footer">
+    <nav class="dv-doors" aria-label="{{fr}}Les deux campus{{en}}The two campuses{{/}}">
+      <a class="dv-door" href="https://www.academiedelaveau.com/" data-campus-go="normandie"{{fr}}{{en}} hreflang="fr"{{/}}>
+        <span class="dv-door-top"><span>{{fr}}Deauville, depuis 2019{{en}}Deauville, since 2019{{/}}</span><em>49°21′ N</em></span>
+        <span><strong>{{fr}}Normandie{{en}}Normandy{{/}}</strong><span class="dv-door-go">{{fr}}Voir ce campus{{en}}See this campus{{/}}</span></span>
+      </a>
+      <div class="dv-door" data-campus-go="riviera" aria-current="true">
+        <span class="dv-door-top"><span>{{fr}}Biot, rentrée de septembre 2027{{en}}Biot, opening September 2027{{/}}</span><em>43°37′ N</em></span>
+        <span><strong>{{fr}}Côte d’Azur{{en}}French Riviera{{/}}</strong><span class="dv-door-go">{{fr}}Vous êtes ici{{en}}You are here{{/}}</span></span>
+      </div>
+    </nav>
+    <div class="dv-wrap dv-footer-main">
+      <div class="dv-footer-grid">
+        <div class="dv-footer-brand">
+          <img src="data:image/png;base64,{{b64 assets/logo-white.png}}" width="485" height="200" alt="Académie Delaveau" loading="lazy">
+          <p>{{fr}}Sport-études équestre à Deauville depuis 2019, et sur la Côte d’Azur à la rentrée de septembre 2027.{{en}}Equestrian sport and study in Deauville since 2019, and on the French Riviera from September 2027.{{/}}</p>
+        </div>
+        <div>
+          <h2>French Riviera</h2>
+          <address>
+            {{fr}}Scolarité et internat{{en}}School and boarding{{/}}<br>Mouratoglou Academy, Biot<br><br>
+            {{fr}}Équitation{{en}}Riding{{/}}<br>{{fr}}Écuries de Fleur Picasso{{en}}Fleur Picasso’s stables{{/}}
+          </address>
+        </div>
+        <div>
+          <h2>Deauville</h2>
+          <address>Pôle International du Cheval Longines<br>14 avenue Ox and Bucks<br>14800 Saint-Arnoult, France</address>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:contact@academiedelaveau.com">contact@academiedelaveau.com</a></li>
+            <li><a href="tel:+33616017066">{{fr}}06 16 01 70 66{{en}}+33 6 16 01 70 66{{/}}</a></li>
+            <li><a href="https://www.instagram.com/academie_delaveau/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/AcademieDelaveau" target="_blank" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="dv-footer-legal">
+        <p>© <span data-year>2026</span> Académie Delaveau</p>
+        <ul>
+          <li><a href="https://www.academiedelaveau.com/mentions-legales/"{{fr}}{{en}} hreflang="fr"{{/}}>{{fr}}Mentions légales{{en}}Legal notice (in French){{/}}</a></li>
+          <li><a href="https://www.academiedelaveau.com/politique-de-confidentialite/"{{fr}}{{en}} hreflang="fr"{{/}}>{{fr}}Confidentialité{{en}}Privacy (in French){{/}}</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+{{> partials/site.js}}
+</script>

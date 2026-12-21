@@ -1,0 +1,509 @@
+<!-- Académie Delaveau · proposition de nouvelle page d'accueil (campus Normandie). Aperçu seulement : voir PREVIEW_ONLY dans scripts/build_pages.py. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@500;600;700&family=Spectral:ital,wght@1,300&display=swap">
+<style>
+{{> partials/base.css}}
+
+/* ---------- Page d'accueil (campus Normandie) ---------- */
+
+/* Ouverture : les lignes sont courtes, elles peuvent être plus grandes sur mobile */
+@media (max-width: 700px) {
+  #adl-page .dv-mega { font-size: min(21vw, 17vh); }
+}
+
+/* Les parcours : quatre portes d'entrée */
+#adl-page .dv-progs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 20px); }
+#adl-page .dv-prog { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; min-height: clamp(470px, 43vw, 660px); padding: clamp(18px, 1.8vw, 28px); overflow: hidden; color: #fff; background: var(--dv-marine); }
+#adl-page .dv-prog img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06); transition: transform 1.3s var(--dv-ease); }
+#adl-page .dv-prog::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(5, 13, 24, 0.5) 0%, rgba(5, 13, 24, 0.05) 26%, rgba(5, 13, 24, 0.55) 52%, rgba(5, 13, 24, 0.95) 84%); }
+#adl-page .dv-prog::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: linear-gradient(90deg, var(--dv-accent-vif) 0 20%, #fff 20% 40%, var(--dv-accent-vif) 40% 60%, #fff 60% 80%, var(--dv-accent-vif) 80%); transform: scaleX(0); transform-origin: left; transition: transform 0.7s var(--dv-ease-io); }
+#adl-page .dv-prog:hover img,
+#adl-page .dv-prog:focus-visible img { transform: scale(1.06); }
+#adl-page .dv-prog:hover::after,
+#adl-page .dv-prog:focus-visible::after { transform: scaleX(1); }
+#adl-page .dv-prog-when { position: absolute; left: clamp(18px, 1.8vw, 28px); top: clamp(20px, 2vw, 30px); color: #fff; }
+#adl-page .dv-prog h3 { font-size: clamp(42px, 3.9vw, 66px); line-height: 0.86; text-wrap: balance; }
+#adl-page .dv-prog-text { margin-top: 14px; font-size: 16px; line-height: 1.5; color: rgba(255, 255, 255, 0.86); }
+#adl-page .dv-prog-need { margin-top: 10px; font: italic 300 17px/1.4 var(--dv-serif); color: var(--dv-voix); }
+#adl-page .dv-prog .dv-link { align-self: flex-start; margin-top: 20px; font-size: 19px; }
+#adl-page .dv-prog:hover .dv-link::after { transform: scaleX(0.35); }
+@media (max-width: 1180px) {
+  #adl-page .dv-progs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #adl-page .dv-prog { min-height: clamp(420px, 62vw, 560px); }
+}
+@media (max-width: 600px) {
+  #adl-page .dv-progs { grid-template-columns: minmax(0, 1fr); }
+  #adl-page .dv-prog { min-height: 430px; }
+}
+
+/* Le double cursus : rangées plus serrées que les valeurs */
+#adl-page .dv-values-compact .dv-value h3 { font-size: clamp(40px, 5vw, 84px); line-height: 0.9; }
+#adl-page .dv-values-compact .dv-values-list { margin-top: 0; }
+
+/* Deauville : photo bord à bord, texte posé dessus */
+#adl-page .dv-place-band { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: min(92vh, 860px); overflow: hidden; color: #fff; background: var(--dv-encre); }
+#adl-page .dv-place-band .dv-photo { position: absolute; z-index: -2; inset: 0; background: var(--dv-encre); }
+#adl-page .dv-place-band .dv-photo img { object-position: 50% 62%; }
+#adl-page .dv-place-band::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(5, 13, 24, 0.2) 0%, rgba(5, 13, 24, 0.1) 40%, rgba(5, 13, 24, 0.9) 100%); }
+#adl-page .dv-place-band-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 24px clamp(28px, 4vw, 72px); padding-block: clamp(48px, 7vw, 104px); }
+#adl-page .dv-place-band .dv-link { margin-top: 22px; }
+@media (max-width: 900px) {
+  #adl-page .dv-place-band-in { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* L'équipe : trois portraits, chacun sa phrase */
+#adl-page .dv-team-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#adl-page .dv-team-3 .dv-person-photo { aspect-ratio: 4 / 5; }
+#adl-page .dv-team-3 .dv-person-text { font: italic 300 clamp(19px, 1.5vw, 22px)/1.4 var(--dv-serif); color: var(--dv-marine); }
+@media (max-width: 1000px) {
+  #adl-page .dv-team-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  #adl-page .dv-team-3 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Les stages : trois formules, le prix en grand */
+#adl-page .dv-offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px clamp(20px, 3vw, 56px); }
+#adl-page .dv-offer { display: flex; flex-direction: column; height: 100%; padding-top: 22px; border-top: 2px solid #fff; }
+#adl-page .dv-offer h3 { margin-top: 8px; font-size: clamp(34px, 3vw, 48px); }
+#adl-page .dv-offer-price { margin-top: clamp(20px, 2.4vw, 36px); font: 600 clamp(84px, 9vw, 156px)/0.8 var(--dv-display); white-space: nowrap; }
+#adl-page .dv-offer-price span { margin-left: 0.5em; font: 400 17px/1.3 var(--dv-sans); color: var(--dv-doux); }
+#adl-page .dv-offer-note { margin-top: 18px; min-height: 2.8em; font: italic 300 19px/1.4 var(--dv-serif); color: var(--dv-voix); }
+#adl-page .dv-offer ul { margin: 18px 0 30px; border-bottom: 1px solid var(--dv-trait-clair); }
+#adl-page .dv-offer li { padding: 11px 0 10px; border-top: 1px solid var(--dv-trait-clair); font-size: 16px; line-height: 1.45; color: rgba(255, 255, 255, 0.86); }
+#adl-page .dv-offer .dv-btn { align-self: flex-start; margin-top: auto; }
+#adl-page .dv-offers-foot { margin-top: clamp(36px, 4vw, 60px); color: var(--dv-doux); }
+#adl-page .dv-offers-foot a { color: #fff; border-bottom: 1px solid currentColor; }
+@media (max-width: 980px) {
+  #adl-page .dv-offers { grid-template-columns: minmax(0, 1fr); }
+  #adl-page .dv-offer-note { min-height: 0; }
+}
+
+/* Côte d'Azur : l'annonce du second campus, dans ses couleurs */
+#adl-page .dv-new { --dv-voix: #fffaf0; color: #fff; background: linear-gradient(160deg, #0b76c8 0%, #07508f 100%); }
+#adl-page .dv-new .dv-tag { color: #fff; }
+#adl-page .dv-new-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 32px clamp(28px, 4vw, 72px); }
+#adl-page .dv-new .dv-h2 { margin-top: 18px; }
+#adl-page .dv-new-voix { font-size: clamp(30px, 3.4vw, 54px); line-height: 1.1; color: var(--dv-voix); }
+#adl-page .dv-new .dv-text { margin: 18px 0 30px; }
+@media (max-width: 900px) {
+  #adl-page .dv-new-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Questions */
+#adl-page .dv-faq-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 36px clamp(28px, 4vw, 72px); }
+#adl-page .dv-faq-grid .dv-text { margin: 24px 0 26px; }
+#adl-page .dv-faq { border-bottom: 1px solid var(--dv-trait); }
+#adl-page .dv-faq details { border-top: 1px solid var(--dv-trait); }
+#adl-page .dv-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0 18px; font: 600 clamp(25px, 2.3vw, 36px)/1 var(--dv-display); text-transform: uppercase; cursor: pointer; list-style: none; }
+#adl-page .dv-faq summary::-webkit-details-marker { display: none; }
+#adl-page .dv-faq summary::after { content: ""; flex: none; width: 20px; height: 20px; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; transition: transform 0.4s var(--dv-ease); }
+#adl-page .dv-faq details[open] summary::after { transform: rotate(45deg); }
+#adl-page .dv-faq summary:hover { color: var(--dv-accent); }
+#adl-page .dv-faq details > div { padding-bottom: 26px; max-width: 64ch; color: var(--dv-gris); }
+#adl-page .dv-faq details a { color: var(--dv-accent); border-bottom: 1px solid currentColor; }
+#adl-page .dv-faq details p + p { margin-top: 12px; }
+@media (max-width: 900px) {
+  #adl-page .dv-faq-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Candidater */
+#adl-page .dv-join-actions { display: flex; flex-wrap: wrap; gap: 14px 18px; margin-top: 30px; }
+</style>
+
+<div id="adl-page" class="alignfull" data-campus="normandie" lang="fr">
+  <div class="dv-curtain" aria-hidden="true">
+    <div class="dv-curtain-in">
+      <p class="dv-curtain-brand">Académie Delaveau</p>
+      <p class="dv-curtain-name"><span data-curtain-name>Normandie</span></p>
+      <p class="dv-curtain-lat"><span data-curtain-place>Deauville</span>, <span data-curtain-lat>49°21′ N</span></p>
+    </div>
+  </div>
+  <script>
+{{> partials/early.js}}
+  </script>
+
+  <a class="dv-skip" href="#parcours">Aller au contenu</a>
+
+  <header class="dv-header" data-header>
+    <div class="dv-wrap dv-header-in">
+      <a class="dv-brand" href="https://www.academiedelaveau.com/" aria-label="Académie Delaveau, accueil">
+        <img src="data:image/png;base64,{{b64 assets/logo-white.png}}" width="485" height="200" alt="Académie Delaveau">
+      </a>
+      <nav class="dv-campus" aria-label="Choisir le campus">
+        <a href="https://www.academiedelaveau.com/" data-campus-go="normandie" aria-current="page">Normandie</a>
+        <a href="https://www.academiedelaveau.com/french-riviera/" data-campus-go="riviera">Côte d’Azur</a>
+        <i aria-hidden="true"></i>
+      </nav>
+      <nav class="dv-nav" aria-label="Navigation principale">
+        <a href="#parcours">Les parcours</a>
+        <a href="#stages">Les stages</a>
+        <a href="#equipe">L’équipe</a>
+        <a href="#questions">Questions</a>
+      </nav>
+      <div class="dv-header-end">
+        <a class="dv-btn dv-btn-small" href="https://www.academiedelaveau.com/pre-inscription-2027-2028/">Candidater</a>
+      </div>
+      <button class="dv-burger" type="button" data-burger aria-expanded="false" aria-controls="dv-menu"><b>Menu</b><i aria-hidden="true"></i></button>
+    </div>
+  </header>
+
+  <div class="dv-menu" id="dv-menu" data-menu hidden>
+    <nav class="dv-menu-links" aria-label="Navigation">
+      <a href="#parcours">Les parcours</a>
+      <a href="#stages">Les stages</a>
+      <a href="#equipe">L’équipe</a>
+      <a href="#questions">Questions</a>
+      <a href="https://www.academiedelaveau.com/french-riviera/" data-campus-go="riviera">Campus Côte d’Azur</a>
+    </nav>
+    <div class="dv-menu-end">
+      <a class="dv-btn" href="https://www.academiedelaveau.com/pre-inscription-2027-2028/">Candidater</a>
+      <a class="dv-link" href="https://www.academiedelaveau.com/contactez-nous/">Nous contacter</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="dv-hero" aria-labelledby="dv-hero-name">
+      <div class="dv-hero-media" aria-hidden="true">
+        <img src="https://www.academiedelaveau.com/wp-content/uploads/2024/10/IMG-20241014-WA0036.jpg" width="1600" height="1320" alt="" fetchpriority="high" decoding="async" style="object-position: 50% 60%">
+        <video data-video data-src="https://www.academiedelaveau.com/wp-content/uploads/2025/10/Rose-et-Bleu-Clair-Fond-decran-Paris-Simple-1.mp4" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture></video>
+      </div>
+      <div class="dv-wrap dv-hero-in">
+        <h1 class="dv-hero-name" id="dv-hero-name"><span class="dv-line"><span>Académie Delaveau, sport-études équestre à Deauville</span></span></h1>
+        <p class="dv-mega">
+          <span class="dv-line" style="--i:1"><span>Former les</span></span>
+          <span class="dv-line" style="--i:2"><span>champions</span></span>
+          <span class="dv-line dv-voix dv-mega-voix" style="--i:3"><span>de demain.</span></span>
+        </p>
+        <div class="dv-barre" aria-hidden="true"></div>
+        <div class="dv-hero-foot">
+          <p class="dv-hero-date"><span>Depuis 2019</span>Pôle International du Cheval Longines<em>Deauville, Normandie, 49°21′ N</em></p>
+          <p class="dv-hero-copy">Une formation d’exception alliant excellence équestre internationale et réussite académique, au cœur du Pôle International du Cheval Longines.</p>
+          <div class="dv-hero-actions">
+            <a class="dv-btn" href="https://www.academiedelaveau.com/pre-inscription-2027-2028/">Candidater</a>
+            <a class="dv-link" href="#parcours">Voir les parcours</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="dv-ticker" data-ticker>
+      <div class="dv-ticker-track">
+        <ul>
+          <li>Sport-études équestre</li>
+          <li>Deauville, Normandie</li>
+          <li>De la 6e à la Terminale</li>
+          <li>Le Lab, après le bac</li>
+          <li>Stages d’hiver, février 2027</li>
+          <li>Côte d’Azur, septembre 2027</li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="parcours" class="dv-section" aria-labelledby="dv-progs-title">
+      <div class="dv-wrap">
+        <div class="dv-head">
+          <h2 class="dv-h2" id="dv-progs-title" data-reveal="up">Une formation d’exception</h2>
+          <p class="dv-text dv-muted" data-reveal>Notre sport-études allie rigueur académique et perfectionnement équestre jusqu’au haut niveau international.</p>
+        </div>
+        <ul class="dv-progs">
+          <li data-reveal="rise" style="--i:0">
+            <a class="dv-prog" href="https://www.academiedelaveau.com/academie-delaveau/">
+              <img src="https://www.academiedelaveau.com/wp-content/uploads/2025/11/Aristide-a-cheval-5-scaled.jpg" width="2560" height="1707" alt="" loading="lazy" decoding="async" style="object-position: 46% 50%">
+              <p class="dv-tag dv-prog-when">Pendant la scolarité</p>
+              <h3>Académie Delaveau</h3>
+              <p class="dv-prog-text">Programme Excellence, pour les confirmés : coaching quotidien, suivi en compétition et gestion de carrière.</p>
+              <p class="dv-prog-need">De la 6e à la Terminale. Votre propre cheval et un niveau déjà acquis à l’obstacle sont requis.</p>
+              <span class="dv-link">Découvrir le programme</span>
+            </a>
+          </li>
+          <li data-reveal="rise" style="--i:1">
+            <a class="dv-prog" href="https://www.academiedelaveau.com/academie-espoir/">
+              <img src="https://www.academiedelaveau.com/wp-content/uploads/2025/11/Ame-a-cheval-3-scaled.jpg" width="2560" height="1707" alt="" loading="lazy" decoding="async" style="object-position: 50% 50%">
+              <p class="dv-tag dv-prog-when">Pendant la scolarité</p>
+              <h3>Académie Espoir</h3>
+              <p class="dv-prog-text">Programme Tremplin, pour les jeunes talents : réussite scolaire et progression équestre, sur le plat et à l’obstacle.</p>
+              <p class="dv-prog-need">De la 6e à la Terminale. Pas besoin d’avoir votre propre cheval.</p>
+              <span class="dv-link">Découvrir le programme</span>
+            </a>
+          </li>
+          <li data-reveal="rise" style="--i:2">
+            <a class="dv-prog" href="https://www.academiedelaveau.com/le-lab/">
+              <img src="https://www.academiedelaveau.com/wp-content/uploads/2025/11/481913363_1302734021001171_8137354363800779853_n.jpg" width="1080" height="564" alt="" loading="lazy" decoding="async" style="object-position: 50% 40%">
+              <p class="dv-tag dv-prog-when">Après le bac</p>
+              <h3>Le Lab</h3>
+              <p class="dv-prog-text">L’incubateur du haut niveau : cheval et performance, projet sur mesure, concours et coaching.</p>
+              <p class="dv-prog-need">18 ans et plus. Pour continuer à progresser sans entrer dans un cursus scolaire classique.</p>
+              <span class="dv-link">Découvrir Le Lab</span>
+            </a>
+          </li>
+          <li data-reveal="rise" style="--i:3">
+            <a class="dv-prog" href="#stages">
+              <img src="https://www.academiedelaveau.com/wp-content/uploads/2024/10/IMG-20241014-WA0033.jpg" width="1600" height="1282" alt="" loading="lazy" decoding="async" style="object-position: 62% 50%">
+              <p class="dv-tag dv-prog-when">Le temps d’un stage</p>
+              <h3>Les stages</h3>
+              <p class="dv-prog-text">L’Académie ouvre ses portes pendant les vacances scolaires : Immersion, Stage Intensif ou Stage Prestige.</p>
+              <p class="dv-prog-need">Prochaines sessions : 8-12 et 22-26 février 2027.</p>
+              <span class="dv-link">Voir les formules</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="dv-section dv-dark dv-values dv-values-compact" aria-labelledby="dv-cursus-title">
+      <div class="dv-wrap">
+        <div class="dv-head">
+          <h2 class="dv-h2" id="dv-cursus-title" data-reveal="up">Un double cursus</h2>
+          <p class="dv-text dv-muted" data-reveal>Ne choisissez plus entre passion et raison. Nous avons créé l’environnement idéal pour exceller sur les deux tableaux.</p>
+        </div>
+        <ul class="dv-values-list">
+          <li class="dv-value" data-reveal="fill"><h3>Excellence sportive</h3><p>Programme intensif avec Patrice et Valentine Delaveau, Bertrand Lebarbier et d’autres intervenants au Pôle International.</p></li>
+          <li class="dv-value" data-reveal="fill"><h3>Réussite académique</h3><p>Un partenariat avec la Cité Scolaire André Maurois : des horaires aménagés pour concilier études et entraînements.</p></li>
+          <li class="dv-value" data-reveal="fill"><h3>Physique et vie</h3><p>Préparation mentale et physique, et logements de standing à Deauville.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="dv-place-band" aria-labelledby="dv-place-title">
+      <figure class="dv-photo" data-reveal="wipe" data-parallax>
+        <img src="https://www.academiedelaveau.com/wp-content/uploads/2024/10/IMG-20241014-WA0035.jpg" width="1600" height="1316" alt="Des cavaliers de l’Académie au travail sur la carrière, sous les arbres" loading="lazy" decoding="async">
+      </figure>
+      <div class="dv-wrap dv-place-band-in">
+        <h2 class="dv-h2" id="dv-place-title" data-reveal="up">Au cœur de Deauville</h2>
+        <div data-reveal>
+          <p class="dv-lead">Plus qu’une école, un lieu de vie. Entre plages, planches et écuries, vivez votre passion dans un cadre unique au monde.</p>
+          <a class="dv-link" href="https://www.academiedelaveau.com/contactez-nous/">Venir nous rencontrer</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipe" class="dv-section" aria-labelledby="dv-team-title">
+      <div class="dv-wrap">
+        <div class="dv-head">
+          <h2 class="dv-h2" id="dv-team-title" data-reveal="up">L’encadrement</h2>
+          <p class="dv-text dv-muted" data-reveal>L’Académie Delaveau incarne l’exigence dans sa forme la plus pure. Fondée par Sabrine Delaveau, elle porte les couleurs et la philosophie de Patrice Delaveau, triple vice-champion du monde.</p>
+        </div>
+        <ul class="dv-team-grid dv-team-3">
+          <li class="dv-person" data-reveal="rise" style="--i:0">
+            <figure class="dv-person-photo"><img src="https://www.academiedelaveau.com/wp-content/uploads/2025/10/patrice-delaveau-683x1024-1.jpg" width="683" height="1024" alt="Patrice Delaveau" loading="lazy" decoding="async" style="object-position: 50% 14%"></figure>
+            <h3>Patrice Delaveau</h3>
+            <p class="dv-tag">Triple vice-champion du monde, coach et mentor</p>
+            <p class="dv-person-text">« L’excellence n’est pas un don, c’est une exigence. Je transmets 40 ans de haut niveau à la nouvelle génération. »</p>
+          </li>
+          <li class="dv-person" data-reveal="rise" style="--i:1">
+            <figure class="dv-person-photo"><img src="https://www.academiedelaveau.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-21-at-18.50.54.jpeg" width="1066" height="1600" alt="Valentine Delaveau" loading="lazy" decoding="async" style="object-position: 50% 30%"></figure>
+            <h3>Valentine Delaveau</h3>
+            <p class="dv-tag">Coach</p>
+            <p class="dv-person-text">« La réussite naît de la confiance. Je suis là pour transformer le doute en force et la technique en instinct pur. »</p>
+          </li>
+          <li class="dv-person" data-reveal="rise" style="--i:2">
+            <figure class="dv-person-photo"><img src="https://www.academiedelaveau.com/wp-content/uploads/2025/11/Bertrand-Lebarbier-Lucile-2.jpg" width="1200" height="900" alt="Bertrand Lebarbier à cheval" loading="lazy" decoding="async" style="object-position: 52% 40%"></figure>
+            <h3>Bertrand Lebarbier</h3>
+            <p class="dv-tag">Coach international de dressage</p>
+            <p class="dv-person-text">« Le dressage est la poésie du mouvement. La maîtrise de soi pour la maîtrise du cheval. »</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="dv-section dv-mist" aria-labelledby="dv-alumni-title">
+      <div class="dv-wrap dv-split">
+        <figure class="dv-photo" data-reveal="wipe" data-parallax>
+          <img src="https://www.academiedelaveau.com/wp-content/uploads/2025/11/230177081_368258164665250_4627515005425297488_n-e1627900779244-1080x675-1.jpg" width="1080" height="675" alt="Zoé Aernoult, écharpe de championne, tout sourire après sa victoire" loading="lazy" decoding="async" style="object-position: 30% 50%">
+        </figure>
+        <div>
+          <h2 class="dv-h2" id="dv-alumni-title" data-reveal="up">Ils sont passés par l’Académie</h2>
+          <p class="dv-text" data-reveal>Chaque jour, nous façonnons des athlètes complets.</p>
+          <ul class="dv-list" data-reveal>
+            <li><strong>Zoé Aernoult</strong><span>Championne de France Junior. Double projet : étudiante en droit.</span></li>
+            <li><strong>Aristide Huger</strong><span>Du niveau 1,10 m au Grand Prix 1,30 m 1★.</span></li>
+            <li><strong>Esteban Souchu</strong><span>Cavalier professionnel aux États-Unis, cavalier maison pour Simon Delestre.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="stages" class="dv-section dv-dark" aria-labelledby="dv-stages-title">
+      <div class="dv-wrap">
+        <div class="dv-head">
+          <h2 class="dv-h2" id="dv-stages-title" data-reveal="up">Stages d’hiver, février 2027</h2>
+          <p class="dv-text dv-muted" data-reveal>Deux sessions : du 8 au 12 février (vacances de Paris) et du 22 au 26 février 2027 (vacances de Normandie). Deux séances par jour, une analyse technique poussée, des moments d’échange rares.</p>
+        </div>
+        <ul class="dv-offers">
+          <li data-reveal="rise" style="--i:0">
+            <article class="dv-offer">
+              <p class="dv-tag">De 2 à 4 jours</p>
+              <h3>Immersion</h3>
+              <p class="dv-offer-price">169 €<span>par jour</span></p>
+              <p class="dv-offer-note">À partir de 2 jours. Hébergement du cavalier et repas non inclus.</p>
+              <ul>
+                <li>2 cours par jour</li>
+                <li>Accompagnement complet par l’Académie</li>
+                <li>Hébergement de votre cheval en boxes spacieux</li>
+                <li>Idéal pour découvrir l’ambiance et progresser</li>
+              </ul>
+              <a class="dv-btn dv-btn-ghost" href="mailto:contact@academiedelaveau.com?subject=Stages%20d%E2%80%99hiver%20%3A%20demande%20pour%20la%20formule%20Immersion">Demander une place</a>
+            </article>
+          </li>
+          <li data-reveal="rise" style="--i:1">
+            <article class="dv-offer">
+              <p class="dv-tag">Du lundi au vendredi</p>
+              <h3>Stage Intensif</h3>
+              <p class="dv-offer-price">769 €<span>le stage</span></p>
+              <p class="dv-offer-note">Le choix d’excellence pour une progression visible.</p>
+              <ul>
+                <li>2 séances quotidiennes</li>
+                <li>Cours exclusif avec Patrice Delaveau : visionnage vidéo et débriefing</li>
+                <li>Suivi personnalisé cheval et cavalier : soins, conseils</li>
+                <li>Masterclass avec nos partenaires professionnels</li>
+                <li>Hébergement de votre cheval inclus</li>
+              </ul>
+              <a class="dv-btn dv-btn-ghost" href="mailto:contact@academiedelaveau.com?subject=Stages%20d%E2%80%99hiver%20%3A%20demande%20pour%20la%20formule%20Intensif">Demander une place</a>
+            </article>
+          </li>
+          <li data-reveal="rise" style="--i:2">
+            <article class="dv-offer">
+              <p class="dv-tag">La semaine entière</p>
+              <h3>Stage Prestige</h3>
+              <p class="dv-offer-price">789 €<span>le stage</span></p>
+              <p class="dv-offer-note">Le stage Intensif complet, plus le week-end.</p>
+              <ul>
+                <li>Le stage Intensif complet</li>
+                <li>2 séances quotidiennes la semaine</li>
+                <li>Cours exclusif avec Patrice Delaveau</li>
+                <li>Masterclass avec nos partenaires</li>
+              </ul>
+              <a class="dv-btn dv-btn-ghost" href="mailto:contact@academiedelaveau.com?subject=Stages%20d%E2%80%99hiver%20%3A%20demande%20pour%20la%20formule%20Prestige">Demander une place</a>
+            </article>
+          </li>
+        </ul>
+        <p class="dv-offers-foot">Pour toute question sur les stages, <a href="https://www.academiedelaveau.com/contactez-nous/">contactez-nous</a>.</p>
+      </div>
+    </section>
+
+    <section class="dv-section dv-new" aria-labelledby="dv-new-title">
+      <div class="dv-wrap dv-new-grid">
+        <div>
+          <p class="dv-tag">Rentrée de septembre 2027</p>
+          <h2 class="dv-h2" id="dv-new-title" data-reveal="up">Une seconde académie sur la Côte d’Azur</h2>
+        </div>
+        <div data-reveal>
+          <p class="dv-voix dv-new-voix">De nouveaux horizons.</p>
+          <p class="dv-text">L’Académie Delaveau French Riviera ouvre à Biot : scolarité et internat à la Mouratoglou Academy, équitation aux écuries de Fleur Picasso.</p>
+          <a class="dv-btn dv-btn-light" href="https://www.academiedelaveau.com/french-riviera/" data-campus-go="riviera">Découvrir le campus Côte d’Azur</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="questions" class="dv-section" aria-labelledby="dv-faq-title">
+      <div class="dv-wrap dv-faq-grid">
+        <div>
+          <h2 class="dv-h2" id="dv-faq-title" data-reveal="up">Questions</h2>
+          <p class="dv-text dv-muted">Sport-études et stages au Pôle International du Cheval Longines de Deauville.</p>
+          <a class="dv-link" href="https://www.academiedelaveau.com/contactez-nous/">Poser une autre question</a>
+        </div>
+        <div class="dv-faq">
+          <details>
+            <summary>Quelle formation correspond à mon projet ?</summary>
+            <div><p>Section Excellence pour le haut niveau ou Section Espoir pour construire vos fondations. Les deux académies accueillent toutes les classes, de la 6e à la Terminale. L’Académie Delaveau demande votre propre cheval et un niveau déjà acquis à l’obstacle. Pour Espoir, il n’est pas nécessaire d’avoir votre propre cheval.</p></div>
+          </details>
+          <details>
+            <summary>Je n’ai pas de cheval, puis-je candidater ?</summary>
+            <div><p>Oui, la Section Espoir est conçue pour les cavaliers sans cheval propriétaire. Le Pôle International du Cheval met à disposition une cavalerie de qualité adaptée à tous les niveaux.</p></div>
+          </details>
+          <details>
+            <summary>Comment s’organisent les études et l’hébergement ?</summary>
+            <div><p>Nous travaillons en étroite collaboration avec le Collège et le Lycée André Maurois pour proposer des emplois du temps compatibles avec l’entraînement équestre. Des études surveillées sont également organisées. Des solutions d’internat sont proposées au sein de l’établissement scolaire André Maurois, avec un encadrement adapté aux rythmes des académiciens.</p></div>
+          </details>
+          <details>
+            <summary>Quand ont lieu les prochains stages ?</summary>
+            <div><p>Deux sessions pendant les vacances d’hiver : du 8 au 12 février 2027 (vacances de Paris) et du 22 au 26 février 2027 (vacances de Normandie).</p></div>
+          </details>
+          <details>
+            <summary>Quels sont les tarifs des stages ?</summary>
+            <div><p>Immersion : 169 € par jour, à partir de 2 jours. Stage Intensif : 769 €. Stage Prestige : 789 €. Pour Immersion, l’hébergement du cavalier et les repas ne sont pas inclus.</p></div>
+          </details>
+          <details>
+            <summary>Comment rejoindre l’Académie ?</summary>
+            <div><p>Remplissez le dossier de candidature en ligne avec la présentation de votre parcours équestre et scolaire. <a href="https://www.academiedelaveau.com/pre-inscription-2027-2028/">Accéder à la candidature</a></p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="dv-section dv-contact" aria-labelledby="dv-join-title">
+      <div class="dv-wrap dv-contact-grid">
+        <h2 class="dv-h2" id="dv-join-title" data-reveal="up">Intégrez la promotion 2027-2028</h2>
+        <div>
+          <p class="dv-lead" style="margin-top: 0">Former les champions de demain, sur les plans sportif et scolaire. Il ne manque que vous.</p>
+          <div class="dv-join-actions">
+            <a class="dv-btn dv-btn-light" href="https://www.academiedelaveau.com/pre-inscription-2027-2028/">Candidater</a>
+            <a class="dv-btn dv-btn-ghost" href="https://www.academiedelaveau.com/contactez-nous/">Nous contacter</a>
+          </div>
+          <div class="dv-contact-direct">
+            <p>Vous préférez nous parler ?</p>
+            <a href="tel:+33616017066">06 16 01 70 66</a>
+            <a href="mailto:contact@academiedelaveau.com">contact@academiedelaveau.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dv-footer">
+    <nav class="dv-doors" aria-label="Les deux campus">
+      <div class="dv-door" data-campus-go="normandie" aria-current="true">
+        <span class="dv-door-top"><span>Deauville, depuis 2019</span><em>49°21′ N</em></span>
+        <span><strong>Normandie</strong><span class="dv-door-go">Vous êtes ici</span></span>
+      </div>
+      <a class="dv-door" href="https://www.academiedelaveau.com/french-riviera/" data-campus-go="riviera">
+        <span class="dv-door-top"><span>Biot, rentrée de septembre 2027</span><em>43°37′ N</em></span>
+        <span><strong>Côte d’Azur</strong><span class="dv-door-go">Voir ce campus</span></span>
+      </a>
+    </nav>
+    <div class="dv-wrap dv-footer-main">
+      <div class="dv-footer-grid">
+        <div class="dv-footer-brand">
+          <img src="data:image/png;base64,{{b64 assets/logo-white.png}}" width="485" height="200" alt="Académie Delaveau" loading="lazy">
+          <p>Sport-études équestre à Deauville depuis 2019, et sur la Côte d’Azur à la rentrée de septembre 2027.</p>
+        </div>
+        <div>
+          <h2>Découvrir</h2>
+          <ul>
+            <li><a href="https://www.academiedelaveau.com/academie-delaveau/">Sport-études Excellence</a></li>
+            <li><a href="https://www.academiedelaveau.com/academie-espoir/">Sport-études Espoir</a></li>
+            <li><a href="https://www.academiedelaveau.com/le-lab/">Le Lab, après le bac</a></li>
+            <li><a href="#stages">Les stages</a></li>
+            <li><a href="https://www.academiedelaveau.com/pre-inscription-2027-2028/">Candidater</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Deauville</h2>
+          <address>Pôle International du Cheval Longines<br>14 avenue Ox and Bucks<br>14800 Saint-Arnoult, France</address>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:contact@academiedelaveau.com">contact@academiedelaveau.com</a></li>
+            <li><a href="tel:+33616017066">06 16 01 70 66</a></li>
+            <li><a href="https://www.instagram.com/academie_delaveau/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/AcademieDelaveau" target="_blank" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="dv-footer-legal">
+        <p>© <span data-year>2026</span> Académie Delaveau</p>
+        <ul>
+          <li><a href="https://www.academiedelaveau.com/mentions-legales/">Mentions légales</a></li>
+          <li><a href="https://www.academiedelaveau.com/politique-de-confidentialite/">Confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+{{> partials/site.js}}
+</script>
