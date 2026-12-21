@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Pré-inscriptions Académie Delaveau
- * Description: Reçoit les candidatures du formulaire de pré-inscription, les range dans l'admin (menu « Pré-inscriptions », export CSV) et envoie un email à chaque nouvelle demande.
- * Version: 1.0.0
+ * Description: Reçoit les candidatures du formulaire de pré-inscription et les demandes d'informations French Riviera, les range dans l'admin (menu « Pré-inscriptions », export CSV) et envoie un email à chaque nouvelle demande.
+ * Version: 1.1.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Académie Delaveau
@@ -10,7 +10,8 @@
  * Text Domain: adl-preinscriptions
  *
  * Source : dépôt GitHub du site, dossier wordpress/adl-preinscriptions.
- * Le formulaire de la page /pre-inscription-2027-2028/ envoie ses champs à POST /wp-json/adl/v1/preinscription.
+ * Les formulaires des pages /pre-inscription-2027-2028/, /french-riviera/ et /french-riviera-en/ envoient leurs champs
+ * à POST /wp-json/adl/v1/preinscription.
  * Désactiver ou supprimer l'extension ne supprime aucune candidature.
  */
 
@@ -18,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class ADL_Preinscriptions {
 
-	const VERSION   = '1.0.0';
+	const VERSION   = '1.1.0';
 	const CPT       = 'adl_preinscription';
 	const META      = 'adl_';
 	const OPTION    = 'adl_preinscriptions_settings';
@@ -50,13 +51,23 @@ final class ADL_Preinscriptions {
 			'objectifs'           => array( 'Objectifs sportifs', 'textarea', 5000 ),
 			'motivations'         => array( 'Motivations', 'textarea', 5000 ),
 			'lien_video'          => array( 'Lien des vidéos', 'url', 1000 ),
+			// Champs du formulaire French Riviera (1.1.0).
+			'pays'                => array( 'Pays de résidence', 'text', 100 ),
+			'cursus'              => array( 'Cursus scolaire souhaité', 'text', 50 ),
+			'message'             => array( 'Message', 'textarea', 5000 ),
+			'langue'              => array( 'Langue du formulaire', 'text', 20 ),
 			'newsletter'          => array( 'Newsletter', 'bool', 3 ),
 			'rgpd'                => array( 'Accord traitement des données', 'bool', 3 ),
 		);
 	}
 
 	public static function parcours() {
-		return array( 'Élite', 'Espoir', 'Le Lab' );
+		return array( 'Élite', 'Espoir', 'Le Lab', 'French Riviera' );
+	}
+
+	/** Parcours dont le formulaire est une demande d'informations, pas une candidature. */
+	public static function demandes_infos() {
+		return array( 'French Riviera' );
 	}
 
 	/** Droits : seuls les administrateurs et les éditeurs voient les candidatures. */
@@ -355,7 +366,8 @@ final class ADL_Preinscriptions {
 	}
 
 	private static function notify( $post_id, $data, $suspect ) {
-		$lines = array( 'Nouvelle pré-inscription' . ( $suspect ? ' (à vérifier : ' . $suspect . ')' : '' ), '' );
+		$infos = in_array( $data['formation'], self::demandes_infos(), true );
+		$lines = array( ( $infos ? 'Nouvelle demande d’informations' : 'Nouvelle pré-inscription' ) . ( $suspect ? ' (à vérifier : ' . $suspect . ')' : '' ), '' );
 		foreach ( self::fields() as $name => $field ) {
 			if ( '' !== $data[ $name ] && 'rgpd' !== $name ) {
 				$lines[] = $field[0] . ' : ' . $data[ $name ];
@@ -363,9 +375,9 @@ final class ADL_Preinscriptions {
 		}
 		$lines[] = '';
 		$lines[] = 'Toutes les candidatures : ' . admin_url( 'edit.php?post_type=' . self::CPT );
-		$lines[] = 'Cette candidature : ' . admin_url( 'post.php?post=' . $post_id . '&action=edit' );
+		$lines[] = ( $infos ? 'Cette demande : ' : 'Cette candidature : ' ) . admin_url( 'post.php?post=' . $post_id . '&action=edit' );
 
-		$subject = ( $suspect ? '[à vérifier] ' : '' ) . 'Pré-inscription : ' . $data['formation'] . ' - ' . $data['prenom'] . ' ' . $data['nom'];
+		$subject = ( $suspect ? '[à vérifier] ' : '' ) . ( $infos ? 'Demande d\'informations : ' : 'Pré-inscription : ' ) . $data['formation'] . ' - ' . $data['prenom'] . ' ' . $data['nom'];
 		$headers = array( 'Content-Type: text/plain; charset=UTF-8' );
 		if ( is_email( $data['email'] ) ) {
 			$name      = trim( str_replace( array( '"', '<', '>' ), '', $data['prenom'] . ' ' . $data['nom'] ) );

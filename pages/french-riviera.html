@@ -1,0 +1,1278 @@
+<!-- wp:html -->
+<!-- Généré par scripts/build_pages.py depuis src/french-riviera.html : ne pas modifier ici. -->
+<!-- Académie Delaveau French Riviera · version française. Page complète (en-tête et pied compris), sans le menu [adl_smart_menu]. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@500;600;700&family=Spectral:ital,wght@1,300&display=swap">
+<style>
+/* Académie Delaveau · direction 2027, « sport-chic » : fonds sombres, grandes capitales condensées
+   (Sofia Sans Extra Condensed), textes en Sofia Sans, contre-voix en Spectral italique.
+   Deux campus, une même feuille : data-campus="normandie" ou "riviera" sur #adl-page change l'accent.
+   Feuille commune aux pages fabriquées depuis src/ (scripts/build_pages.py). Tout est limité à #adl-page. */
+
+/* Pop-up newsletter Brevo : masquée comme sur les autres pages (voir components/brevo-masque.html). */
+#wpiam-message, .wpiam-message { display: none !important; visibility: hidden !important; pointer-events: none !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+#adl-page {
+  --dv-encre: #050d18;
+  --dv-marine: #0b1c30;
+  --dv-blanc: #fff;
+  --dv-brume: #eef2f6;
+  --dv-gris: #566373;
+  --dv-doux: rgba(255, 255, 255, 0.74);
+  --dv-trait: rgba(11, 28, 48, 0.16);
+  --dv-trait-clair: rgba(255, 255, 255, 0.22);
+  --dv-alerte: #ffd88a;
+  /* Campus Normandie (par défaut) : le bleu du logo, une lumière froide. */
+  --dv-accent: #0050a1;
+  --dv-accent-vif: #74b3ee;
+  --dv-voix: #cfdbe8;
+  --dv-teinte: linear-gradient(115deg, #0d2a4d 0%, #1c4f8a 100%);
+  --dv-rideau: linear-gradient(160deg, #0b2f5e 0%, #06162b 100%);
+  --dv-dir: -1;
+  --dv-display: "Sofia Sans Extra Condensed", "Arial Narrow", "Helvetica Neue", Impact, sans-serif;
+  --dv-sans: "Sofia Sans", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  --dv-serif: "Spectral", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --dv-gutter: clamp(20px, 4.4vw, 72px);
+  --dv-max: 1560px;
+  --dv-header: 88px;
+  --dv-space: clamp(84px, 11vw, 172px);
+  --dv-ease: cubic-bezier(0.19, 0.8, 0.16, 1);
+  --dv-ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  overflow-x: clip;
+  color: var(--dv-marine);
+  background: var(--dv-blanc);
+  font: 400 18px/1.6 var(--dv-sans);
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+/* Campus Côte d'Azur : un azur plus lumineux, le sable pour la contre-voix. */
+#adl-page[data-campus="riviera"] {
+  --dv-accent: #0b76c8;
+  --dv-accent-vif: #5cbcf7;
+  --dv-voix: #e0cda8;
+  --dv-teinte: linear-gradient(115deg, #0a4686 0%, #1689d8 58%, #d9b77c 100%);
+  --dv-dir: 1;
+}
+/* Le rideau prend la couleur du campus d'arrivée ; il monte vers le sud, descend vers le nord. */
+#adl-page[data-campus="riviera"]:not([data-to]),
+#adl-page[data-to="riviera"] { --dv-rideau: linear-gradient(160deg, #1290e0 0%, #0a5aa8 100%); --dv-dir: 1; }
+#adl-page[data-to="normandie"] { --dv-rideau: linear-gradient(160deg, #0b2f5e 0%, #06162b 100%); --dv-dir: -1; }
+
+#adl-page *,
+#adl-page *::before,
+#adl-page *::after { box-sizing: border-box; }
+#adl-page :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend) { margin: 0; padding: 0; }
+#adl-page :where(h1, h2, h3, h4) { color: inherit; font-family: var(--dv-display); font-weight: 600; letter-spacing: 0; line-height: 0.9; text-transform: uppercase; }
+#adl-page :where(a) { color: inherit; text-decoration: none; }
+#adl-page :where(ul, ol) { list-style: none; }
+#adl-page :where(img, svg, video) { display: block; max-width: 100%; }
+#adl-page :where(img) { height: auto; border: 0; border-radius: 0; box-shadow: none; }
+#adl-page :where(fieldset) { border: 0; min-width: 0; }
+#adl-page :where(button) { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; box-shadow: none; text-transform: none; letter-spacing: inherit; cursor: pointer; }
+#adl-page :where(button):hover,
+#adl-page :where(button):focus { background: none; color: inherit; }
+#adl-page :where(address) { font-style: normal; }
+#adl-page [hidden] { display: none !important; }
+#adl-page :where(a, button, summary, input, select, textarea):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+#adl-page :where(section[id], [data-anchor]) { scroll-margin-top: calc(68px + var(--wp-admin--admin-bar--height, 0px)); }
+#adl-page .dv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Grille, fonds, typographie ---------- */
+#adl-page .dv-wrap { width: 100%; max-width: var(--dv-max); margin-inline: auto; padding-inline: var(--dv-gutter); }
+#adl-page .dv-section { position: relative; padding-block: var(--dv-space); }
+#adl-page .dv-dark { color: var(--dv-blanc); background: var(--dv-encre); }
+#adl-page .dv-mist { background: var(--dv-brume); }
+#adl-page .dv-h2 { font-size: clamp(46px, 6.6vw, 112px); line-height: 0.88; max-width: 13em; text-wrap: balance; }
+#adl-page .dv-h3 { font-size: clamp(30px, 3vw, 46px); line-height: 0.94; }
+#adl-page .dv-lead { font-size: clamp(20px, 1.7vw, 26px); line-height: 1.45; text-wrap: pretty; }
+#adl-page .dv-text { max-width: 60ch; text-wrap: pretty; }
+#adl-page .dv-text + .dv-text { margin-top: 1.05em; }
+#adl-page .dv-muted { color: var(--dv-gris); }
+#adl-page .dv-dark .dv-muted { color: var(--dv-doux); }
+#adl-page .dv-tag { font: 600 18px/1.2 var(--dv-display); letter-spacing: 0.09em; text-transform: uppercase; color: var(--dv-accent); }
+#adl-page :where(.dv-dark, .dv-contact, .dv-hero) .dv-tag { color: var(--dv-accent-vif); }
+#adl-page .dv-voix { font-family: var(--dv-serif); font-style: italic; font-weight: 300; text-transform: none; letter-spacing: -0.01em; }
+#adl-page .dv-head { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: end; gap: 28px clamp(28px, 4vw, 72px); margin-bottom: clamp(44px, 6vw, 96px); }
+#adl-page .dv-head > p { padding-bottom: 0.5em; }
+#adl-page .dv-photo { position: relative; overflow: hidden; background: var(--dv-marine); }
+#adl-page .dv-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06); }
+/* La barre : la barre d'obstacle, à bandes, sert de filet. */
+#adl-page .dv-barre { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--dv-accent-vif) 0 20%, #fff 20% 40%, var(--dv-accent-vif) 40% 60%, #fff 60% 80%, var(--dv-accent-vif) 80%); }
+@media (max-width: 900px) {
+  #adl-page .dv-head { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Boutons et liens ---------- */
+#adl-page .dv-btn {
+  --b-bg: var(--dv-accent); --b-fg: #fff; --b-hbg: var(--dv-encre); --b-hfg: #fff;
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 56px; padding: 6px 30px 4px;
+  font: 600 20px/1.1 var(--dv-display); letter-spacing: 0.07em; text-transform: uppercase; text-align: center; white-space: nowrap;
+  color: var(--b-fg); border: 0; border-radius: 0;
+  background: linear-gradient(var(--b-hbg), var(--b-hbg)) no-repeat left / 0% 100%, var(--b-bg);
+  transition: background-size 0.5s var(--dv-ease), color 0.3s;
+}
+#adl-page .dv-btn:hover,
+#adl-page .dv-btn:focus-visible { color: var(--b-hfg); background: linear-gradient(var(--b-hbg), var(--b-hbg)) no-repeat left / 100% 100%, var(--b-bg); }
+#adl-page :where(.dv-dark, .dv-hero, .dv-header, .dv-menu, .dv-footer) .dv-btn { --b-hbg: #fff; --b-hfg: var(--dv-encre); }
+#adl-page .dv-btn.dv-btn-light { --b-bg: #fff; --b-fg: var(--dv-encre); --b-hbg: var(--dv-encre); --b-hfg: #fff; }
+#adl-page .dv-btn.dv-btn-ghost { --b-bg: transparent; --b-fg: #fff; --b-hbg: #fff; --b-hfg: var(--dv-encre); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55); }
+#adl-page .dv-btn-small { min-height: 44px; padding-inline: 20px; font-size: 18px; }
+#adl-page .dv-btn[disabled] { opacity: 0.6; cursor: progress; }
+#adl-page .dv-link { position: relative; display: inline-block; padding: 4px 0 6px; font: 600 20px/1.1 var(--dv-display); letter-spacing: 0.07em; text-transform: uppercase; }
+#adl-page .dv-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: currentColor; transform-origin: right; transition: transform 0.45s var(--dv-ease); }
+#adl-page .dv-link:hover::after { transform: scaleX(0.35); }
+#adl-page .dv-skip { position: absolute; left: var(--dv-gutter); top: 8px; z-index: 9500; padding: 10px 16px; color: var(--dv-encre); background: #fff; transform: translateY(-300%); }
+#adl-page .dv-skip:focus { transform: none; }
+
+/* ---------- En-tête ---------- */
+#adl-page .dv-header {
+  position: fixed; z-index: 9000; left: 0; right: 0; top: var(--wp-admin--admin-bar--height, 0px);
+  height: var(--dv-header); display: flex; align-items: center; color: #fff;
+  transition: transform 0.5s var(--dv-ease), background-color 0.35s, height 0.35s var(--dv-ease);
+}
+#adl-page .dv-header::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; background: rgba(5, 13, 24, 0.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: opacity 0.35s; }
+#adl-page .dv-header.is-stuck { height: 68px; }
+#adl-page .dv-header.is-stuck::before { opacity: 1; }
+#adl-page .dv-header.is-hidden { transform: translateY(-110%); }
+#adl-page .dv-header-in { display: flex; align-items: center; gap: clamp(14px, 2vw, 32px); }
+#adl-page .dv-brand { flex: none; }
+#adl-page .dv-brand img { width: auto; height: 48px; transition: height 0.35s var(--dv-ease); }
+#adl-page .dv-header.is-stuck .dv-brand img { height: 40px; }
+#adl-page .dv-nav { display: flex; align-items: center; gap: clamp(16px, 1.9vw, 32px); margin-left: auto; }
+#adl-page .dv-nav a { position: relative; padding: 10px 0 8px; font: 500 19px/1 var(--dv-display); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+#adl-page .dv-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: var(--dv-accent-vif); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--dv-ease); }
+#adl-page .dv-nav a:hover::after,
+#adl-page .dv-nav a:focus-visible::after { transform: scaleX(1); }
+#adl-page .dv-header-end { display: flex; align-items: center; gap: clamp(14px, 1.6vw, 26px); flex: none; }
+#adl-page .dv-lang { padding: 10px 0 8px; font: 500 19px/1 var(--dv-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dv-doux); transition: color 0.2s; }
+#adl-page .dv-lang:hover { color: #fff; }
+#adl-page .dv-burger { display: none; align-items: center; gap: 12px; min-height: 44px; margin-left: auto; font: 600 19px/1 var(--dv-display); letter-spacing: 0.08em; text-transform: uppercase; color: #fff; }
+#adl-page .dv-burger:hover,
+#adl-page .dv-burger:focus { color: #fff; }
+#adl-page .dv-burger i { position: relative; width: 26px; height: 10px; }
+#adl-page .dv-burger i::before,
+#adl-page .dv-burger i::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: currentColor; transition: transform 0.4s var(--dv-ease); }
+#adl-page .dv-burger i::before { top: 0; }
+#adl-page .dv-burger i::after { bottom: 0; }
+#adl-page .dv-burger[aria-expanded="true"] i::before { transform: translateY(4px) rotate(45deg); }
+#adl-page .dv-burger[aria-expanded="true"] i::after { transform: translateY(-4px) rotate(-45deg); }
+
+/* ---------- Sélecteur de campus ---------- */
+#adl-page .dv-campus { position: relative; display: grid; grid-template-columns: 1fr 1fr; flex: none; padding: 3px; border-radius: 999px; background: rgba(5, 13, 24, 0.38); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+#adl-page .dv-campus a { position: relative; z-index: 1; display: grid; place-items: center; min-height: 36px; padding: 2px 18px 0; font: 600 17px/1 var(--dv-display); letter-spacing: 0.09em; text-transform: uppercase; white-space: nowrap; color: rgba(255, 255, 255, 0.82); transition: color 0.45s; }
+#adl-page .dv-campus a:hover { color: #fff; }
+#adl-page .dv-campus i { position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: #fff; transition: transform 0.6s var(--dv-ease-io); }
+#adl-page[data-campus="normandie"]:not([data-to]) .dv-campus a[data-campus-go="normandie"],
+#adl-page[data-campus="riviera"]:not([data-to]) .dv-campus a[data-campus-go="riviera"],
+#adl-page[data-to="normandie"] .dv-campus a[data-campus-go="normandie"],
+#adl-page[data-to="riviera"] .dv-campus a[data-campus-go="riviera"] { color: var(--dv-encre); }
+#adl-page[data-campus="riviera"]:not([data-to]) .dv-campus i,
+#adl-page[data-to="riviera"] .dv-campus i { transform: translateX(100%); }
+
+/* ---------- Rideau : passage d'un campus à l'autre ---------- */
+#adl-page .dv-curtain { position: fixed; z-index: 99990; inset: 0; display: grid; place-items: center; visibility: hidden; overflow: hidden; color: #fff; background: var(--dv-rideau); pointer-events: none; }
+#adl-page .dv-curtain::before,
+#adl-page .dv-curtain::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; background: linear-gradient(90deg, #fff 0 20%, transparent 20% 40%, #fff 40% 60%, transparent 60% 80%, #fff 80%); }
+#adl-page .dv-curtain::before { top: 0; }
+#adl-page .dv-curtain::after { bottom: 0; }
+#adl-page .dv-curtain-in { width: 100%; padding-inline: var(--dv-gutter); text-align: center; }
+#adl-page .dv-curtain-brand { font: 500 clamp(16px, 1.5vw, 22px)/1 var(--dv-display); letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.86; }
+#adl-page .dv-curtain-name { overflow: hidden; margin: 0.1em 0 0.06em; padding-top: 0.14em; font: 700 clamp(84px, 19vw, 340px)/0.8 var(--dv-display); text-transform: uppercase; white-space: nowrap; }
+#adl-page .dv-curtain-name span { display: block; }
+#adl-page .dv-curtain-lat { font: italic 300 clamp(22px, 2.6vw, 40px)/1.2 var(--dv-serif); font-variant-numeric: tabular-nums; }
+#adl-page.is-leaving .dv-curtain { visibility: visible; pointer-events: auto; animation: dv-curtain-in 0.85s var(--dv-ease-io) both; }
+#adl-page.is-leaving .dv-curtain-name span { animation: dv-line-up 0.9s var(--dv-ease) 0.4s both; }
+#adl-page.is-leaving main { transform: translateY(calc(var(--dv-dir) * -9vh)); transition: transform 0.85s var(--dv-ease-io); }
+#adl-page.is-arriving .dv-curtain { visibility: visible; }
+#adl-page.is-arriving.is-arrived .dv-curtain { animation: dv-curtain-out 0.95s var(--dv-ease-io) both; }
+#adl-page.is-arriving.is-arrived .dv-curtain-in { animation: dv-curtain-drift 0.95s var(--dv-ease-io) both; }
+@keyframes dv-curtain-in { from { transform: translateY(calc(var(--dv-dir) * 100%)); } to { transform: none; } }
+@keyframes dv-curtain-out { from { transform: none; } to { transform: translateY(calc(var(--dv-dir) * -100%)); } }
+@keyframes dv-curtain-drift { from { transform: none; } to { transform: translateY(calc(var(--dv-dir) * 45%)); } }
+@keyframes dv-line-up { from { transform: translateY(110%); } to { transform: none; } }
+
+/* ---------- Menu plein écran (mobile) ---------- */
+#adl-page .dv-menu {
+  position: fixed; z-index: 8999; inset: 0; overflow-y: auto;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 36px;
+  padding: calc(var(--dv-header) + var(--wp-admin--admin-bar--height, 0px) + 20px) var(--dv-gutter) 32px;
+  color: #fff; background: var(--dv-encre);
+}
+#adl-page .dv-menu-links a { display: block; padding: 12px 0 8px; font: 600 clamp(44px, 13vw, 76px)/0.92 var(--dv-display); text-transform: uppercase; border-bottom: 1px solid var(--dv-trait-clair); }
+#adl-page .dv-menu-end { display: grid; gap: 22px; justify-items: start; }
+#adl-page .dv-menu-end .dv-btn { width: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  #adl-page .dv-menu:not([hidden]) { animation: dv-fade 0.35s both; }
+  #adl-page .dv-menu:not([hidden]) .dv-menu-links a { animation: dv-rise 0.7s var(--dv-ease) both; animation-delay: calc(var(--i, 0) * 60ms + 80ms); }
+}
+@keyframes dv-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dv-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 1240px) {
+  #adl-page .dv-nav,
+  #adl-page .dv-header-end { display: none; }
+  #adl-page .dv-burger { display: inline-flex; }
+}
+@media (max-width: 560px) {
+  #adl-page { --dv-header: 72px; font-size: 17px; }
+  #adl-page .dv-brand img { height: 40px; }
+  #adl-page .dv-header.is-stuck { height: 62px; }
+  #adl-page .dv-header.is-stuck .dv-brand img { height: 36px; }
+  #adl-page .dv-campus a { min-height: 34px; padding-inline: 11px; font-size: 15px; letter-spacing: 0.06em; }
+  #adl-page .dv-burger b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+/* ---------- Ouverture : vidéo plein écran ---------- */
+#adl-page .dv-hero { position: relative; z-index: 0; display: flex; align-items: flex-end; overflow: hidden; min-height: max(600px, 100svh); padding-top: calc(var(--dv-header) + 20px); color: #fff; background: var(--dv-encre); }
+#adl-page .dv-hero-media { position: absolute; z-index: -1; inset: 0; }
+#adl-page .dv-hero-media :where(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; filter: grayscale(1) contrast(1.12) brightness(0.96); }
+#adl-page .dv-hero-media video { opacity: 0; transition: opacity 1.6s; }
+#adl-page .dv-hero-media video.is-playing { opacity: 1; }
+#adl-page .dv-hero-media::before { content: ""; position: absolute; z-index: 1; inset: 0; background: var(--dv-teinte); mix-blend-mode: color; opacity: 0.62; }
+#adl-page .dv-hero-media::after { content: ""; position: absolute; z-index: 2; inset: 0; background: linear-gradient(180deg, rgba(5, 13, 24, 0.66) 0%, rgba(5, 13, 24, 0.16) 30%, rgba(5, 13, 24, 0.34) 56%, rgba(5, 13, 24, 0.94) 100%); }
+#adl-page .dv-hero-in { padding-bottom: clamp(26px, 4.6vh, 52px); }
+#adl-page .dv-hero-name { font: 600 clamp(17px, 1.5vw, 22px)/1.2 var(--dv-display); letter-spacing: 0.2em; color: #fff; text-shadow: 0 1px 16px rgba(5, 13, 24, 0.6); }
+#adl-page .dv-mega { margin-top: 0.13em; font: 600 min(13.4vw, 22.5vh)/0.84 var(--dv-display); text-transform: uppercase; }
+#adl-page .dv-line { display: block; overflow: hidden; margin-top: -0.14em; padding-top: 0.14em; }
+#adl-page .dv-line > span { display: block; }
+#adl-page .dv-mega-voix { margin-top: 0; padding: 0.3em 0 0.16em; font-size: 0.42em; line-height: 1.1; color: var(--dv-voix); }
+#adl-page .dv-hero .dv-barre { margin-block: clamp(16px, 2.8vh, 30px) clamp(18px, 3vh, 30px); transform-origin: left; }
+#adl-page .dv-hero-foot { display: grid; grid-template-columns: auto minmax(0, 46ch) auto; align-items: end; justify-content: space-between; gap: 24px clamp(28px, 5vw, 88px); }
+#adl-page .dv-hero-date { font: 600 clamp(26px, 2.5vw, 38px)/0.96 var(--dv-display); text-transform: uppercase; }
+#adl-page .dv-hero-date span { display: block; margin-bottom: 8px; font: 400 15px/1.3 var(--dv-sans); letter-spacing: 0.01em; text-transform: none; color: var(--dv-doux); }
+#adl-page .dv-hero-date em { display: block; margin-top: 8px; font: italic 300 19px/1.3 var(--dv-serif); text-transform: none; color: var(--dv-voix); font-variant-numeric: tabular-nums; }
+#adl-page .dv-hero-copy { font-size: 18px; line-height: 1.5; color: rgba(255, 255, 255, 0.9); text-wrap: pretty; }
+#adl-page .dv-hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 16px 28px; }
+@media (prefers-reduced-motion: no-preference) {
+  #adl-page .dv-hero-media img { animation: dv-kenburns 16s ease-out both; }
+  /* États de départ posés seulement si le script tourne (classe dv-js), levés par la classe is-on. */
+  #adl-page.dv-js .dv-hero .dv-line > span { transform: translateY(112%); }
+  #adl-page.dv-js .dv-hero .dv-barre { transform: scaleX(0); }
+  #adl-page.dv-js .dv-hero-foot > * { opacity: 0; transform: translateY(18px); }
+  #adl-page.dv-js.is-on .dv-hero .dv-line > span { transform: none; transition: transform 1.15s var(--dv-ease) calc(var(--i, 0) * 110ms + 80ms); }
+  #adl-page.dv-js.is-on .dv-hero .dv-barre { transform: none; transition: transform 1.5s var(--dv-ease-io) 0.45s; }
+  #adl-page.dv-js.is-on .dv-hero-foot > * { opacity: 1; transform: none; transition: opacity 0.9s 0.9s, transform 0.9s var(--dv-ease) 0.9s; }
+  #adl-page.dv-js.is-on .dv-hero-foot > :nth-child(2) { transition-delay: 1s; }
+  #adl-page.dv-js.is-on .dv-hero-foot > :nth-child(3) { transition-delay: 1.1s; }
+}
+@keyframes dv-kenburns { from { transform: scale(1.1); } to { transform: none; } }
+@media (max-width: 1080px) {
+  #adl-page .dv-hero-foot { grid-template-columns: auto minmax(0, 1fr); }
+  #adl-page .dv-hero-actions { grid-column: 1 / -1; justify-content: flex-start; }
+}
+@media (max-width: 700px) {
+  #adl-page .dv-mega { margin-top: 0.24em; font-size: min(15vw, 15vh); }
+  #adl-page .dv-mega-voix { font-size: 0.46em; }
+  #adl-page .dv-hero-foot { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  #adl-page .dv-hero-copy { font-size: 17px; }
+  #adl-page .dv-hero-actions .dv-btn { flex: 1 1 100%; }
+}
+
+/* ---------- Bandeau défilant ---------- */
+#adl-page .dv-ticker { overflow: hidden; padding-block: clamp(16px, 1.8vw, 26px) clamp(13px, 1.5vw, 22px); color: #fff; background: var(--dv-encre); border-block: 1px solid var(--dv-trait-clair); }
+#adl-page .dv-ticker-track { display: flex; width: max-content; }
+#adl-page .dv-ticker ul { display: flex; flex: none; align-items: center; }
+#adl-page .dv-ticker li { display: flex; align-items: center; font: 600 clamp(30px, 3.9vw, 60px)/1 var(--dv-display); text-transform: uppercase; white-space: nowrap; }
+#adl-page .dv-ticker li:nth-child(even) { color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.78); }
+#adl-page .dv-ticker li::after { content: ""; flex: none; width: clamp(30px, 3.4vw, 54px); height: 5px; margin: 0 clamp(20px, 2.4vw, 40px) 0.12em; border-radius: 3px; background: linear-gradient(90deg, var(--dv-accent-vif) 0 34%, #fff 34% 66%, var(--dv-accent-vif) 66%); transform: skewX(-24deg); }
+@media (prefers-reduced-motion: no-preference) {
+  #adl-page .dv-ticker.is-running .dv-ticker-track { animation: dv-ticker 46s linear infinite; }
+  #adl-page .dv-ticker.is-running:hover .dv-ticker-track { animation-play-state: paused; }
+}
+@keyframes dv-ticker { to { transform: translateX(-33.3333%); } }
+@media (prefers-reduced-motion: reduce) {
+  #adl-page .dv-ticker-track { width: auto; }
+  #adl-page .dv-ticker ul { flex-wrap: wrap; row-gap: 10px; padding-inline: var(--dv-gutter); }
+}
+
+/* ---------- Apparitions au défilement ----------
+   Le masque (clip-path) est posé sur un enfant, jamais sur l'élément observé : un élément entièrement masqué
+   ne serait pas vu par l'IntersectionObserver. */
+@media (prefers-reduced-motion: no-preference) {
+  #adl-page.dv-js [data-reveal] { opacity: 0; transition: opacity 1s var(--dv-ease), transform 1.1s var(--dv-ease); transition-delay: calc(var(--i, 0) * 90ms); }
+  #adl-page.dv-js [data-reveal="rise"] { transform: translateY(28px); }
+  #adl-page.dv-js [data-reveal].is-in { opacity: 1; transform: none; }
+  #adl-page.dv-js :where([data-reveal="up"], [data-reveal="wipe"], [data-reveal="fill"]) { opacity: 1; }
+  /* Titres : le texte monte derrière un masque (l'enfant .dv-in est ajouté par le script). */
+  #adl-page.dv-js [data-reveal="up"] > .dv-in { display: block; clip-path: inset(-0.3em -0.1em 100% -0.1em); transform: translateY(0.34em); transition: clip-path 1.2s var(--dv-ease-io), transform 1.2s var(--dv-ease-io); }
+  #adl-page.dv-js [data-reveal="up"].is-in > .dv-in { clip-path: inset(-0.3em -0.1em -0.3em -0.1em); transform: none; }
+  /* Photos : dévoilées de gauche à droite, pendant que l'image se pose. */
+  #adl-page.dv-js [data-reveal="wipe"] { background: transparent; }
+  #adl-page.dv-js [data-reveal="wipe"] img { clip-path: inset(0 100% 0 0); transform: scale(1.14); transition: clip-path 1.3s var(--dv-ease-io), transform 1.9s var(--dv-ease); }
+  #adl-page.dv-js [data-reveal="wipe"].is-in img { clip-path: inset(0 0 0 0); transform: none; }
+  /* Parallaxe : la photo dépasse de son cadre et glisse (--dv-py est posé par le script). */
+  #adl-page.dv-js [data-parallax] img,
+  #adl-page.dv-js [data-parallax].is-in img { position: absolute; left: 0; top: -9%; height: 118%; transform: translate3d(0, var(--dv-py, 0px), 0); transition: clip-path 1.3s var(--dv-ease-io); will-change: transform; }
+}
+
+/* ---------- Encadrement ---------- */
+#adl-page .dv-team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px clamp(14px, 1.6vw, 28px); }
+#adl-page .dv-person-photo { position: relative; overflow: hidden; aspect-ratio: 3 / 4; background: var(--dv-marine); }
+#adl-page .dv-person-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06); transition: transform 1.2s var(--dv-ease); }
+#adl-page .dv-person-photo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, var(--dv-accent-vif) 0 20%, #fff 20% 40%, var(--dv-accent-vif) 40% 60%, #fff 60% 80%, var(--dv-accent-vif) 80%); transform: scaleX(0); transform-origin: left; transition: transform 0.7s var(--dv-ease-io); }
+#adl-page .dv-person:hover .dv-person-photo img { transform: scale(1.05); }
+#adl-page .dv-person:hover .dv-person-photo::after { transform: scaleX(1); }
+#adl-page .dv-person-tile { display: flex; align-items: flex-end; aspect-ratio: 3 / 4; padding: clamp(18px, 1.8vw, 28px); color: #fff; background: var(--dv-accent); font: 600 clamp(38px, 4vw, 66px)/0.88 var(--dv-display); text-transform: uppercase; }
+#adl-page .dv-person h3 { margin-top: 20px; font-size: clamp(30px, 2.5vw, 40px); }
+#adl-page .dv-person .dv-tag { margin-top: 6px; font-size: 17px; }
+#adl-page .dv-person-text { margin-top: 12px; font-size: 16px; line-height: 1.55; color: var(--dv-gris); }
+#adl-page .dv-dark .dv-person-text { color: var(--dv-doux); }
+#adl-page .dv-quote { margin-top: clamp(64px, 8vw, 128px); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 20px clamp(28px, 4vw, 72px); align-items: start; padding-top: clamp(28px, 3vw, 44px); border-top: 1px solid var(--dv-trait); }
+#adl-page .dv-dark .dv-quote { border-top-color: var(--dv-trait-clair); }
+#adl-page .dv-quote p { max-width: 21em; font: italic 300 clamp(27px, 3.5vw, 56px)/1.18 var(--dv-serif); letter-spacing: -0.014em; text-wrap: balance; }
+#adl-page .dv-quote footer { order: -1; padding-top: 0.5em; }
+@media (max-width: 1000px) {
+  #adl-page .dv-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #adl-page .dv-quote { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 440px) {
+  #adl-page .dv-team-grid { grid-template-columns: minmax(0, 1fr); }
+  #adl-page .dv-person-photo { aspect-ratio: 4 / 5; }
+  #adl-page .dv-person-tile { aspect-ratio: 16 / 10; }
+}
+
+/* ---------- Valeurs : quatre mots, en grand ---------- */
+#adl-page .dv-values-list { margin-top: clamp(36px, 5vw, 72px); border-bottom: 1px solid var(--dv-trait-clair); }
+#adl-page .dv-value { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: end; gap: 10px clamp(28px, 4vw, 72px); padding: clamp(20px, 2.4vw, 36px) 0 clamp(14px, 1.8vw, 26px); border-top: 1px solid var(--dv-trait-clair); }
+#adl-page .dv-value h3 { font-size: clamp(54px, 10.2vw, 176px); line-height: 0.84; transition: transform 0.7s var(--dv-ease), color 0.6s; }
+#adl-page .dv-value p { padding-bottom: 0.5em; max-width: 30ch; color: var(--dv-doux); }
+#adl-page .dv-value:hover h3 { color: var(--dv-accent-vif); transform: translateX(0.07em); }
+@media (prefers-reduced-motion: no-preference) {
+  #adl-page.dv-js .dv-value h3 { color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6); transition: transform 0.7s var(--dv-ease), color 1.1s 0.15s, -webkit-text-stroke-color 1.1s 0.15s; }
+  #adl-page.dv-js .dv-value.is-in h3 { color: #fff; -webkit-text-stroke-color: transparent; }
+  #adl-page.dv-js .dv-value.is-in:hover h3 { color: var(--dv-accent-vif); }
+}
+@media (max-width: 800px) {
+  #adl-page .dv-value { grid-template-columns: minmax(0, 1fr); }
+  #adl-page .dv-value p { padding-bottom: 0; }
+}
+
+/* ---------- Deux colonnes : photo et texte ---------- */
+#adl-page .dv-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(36px, 6vw, 112px); }
+#adl-page .dv-split .dv-photo { aspect-ratio: 4 / 5; }
+#adl-page .dv-split .dv-text { margin-top: 26px; }
+#adl-page .dv-list { margin: 34px 0 38px; border-bottom: 1px solid var(--dv-trait); }
+#adl-page .dv-list li { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr); align-items: baseline; gap: 2px 24px; padding: 14px 0 12px; border-top: 1px solid var(--dv-trait); }
+#adl-page .dv-list strong { font: 600 clamp(24px, 2vw, 30px)/1 var(--dv-display); text-transform: uppercase; }
+#adl-page .dv-list span { font-size: 16px; color: var(--dv-gris); }
+#adl-page .dv-dark .dv-list,
+#adl-page .dv-dark .dv-list li { border-color: var(--dv-trait-clair); }
+#adl-page .dv-dark .dv-list span { color: var(--dv-doux); }
+@media (max-width: 900px) {
+  #adl-page .dv-split { grid-template-columns: minmax(0, 1fr); }
+  #adl-page .dv-split .dv-photo { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 520px) {
+  #adl-page .dv-list li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Contact et formulaire (champs soulignés, sur l'accent du campus) ---------- */
+#adl-page .dv-contact { color: #fff; background: var(--dv-accent); }
+#adl-page .dv-contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(44px, 6vw, 112px); }
+#adl-page .dv-contact .dv-lead { margin-top: 26px; max-width: 24em; }
+#adl-page .dv-contact-direct { margin-top: clamp(32px, 4vw, 56px); padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.4); }
+#adl-page .dv-contact-direct p { font-size: 15px; color: rgba(255, 255, 255, 0.9); }
+#adl-page .dv-contact-direct a { display: block; width: fit-content; margin-top: 8px; font: 600 clamp(30px, 2.8vw, 42px)/1 var(--dv-display); letter-spacing: 0.01em; text-transform: uppercase; border-bottom: 2px solid transparent; transition: border-color 0.2s; }
+#adl-page .dv-contact-direct a[href^="mailto"] { text-transform: none; }
+#adl-page .dv-contact-direct a:hover { border-bottom-color: currentColor; }
+#adl-page .dv-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px clamp(24px, 3vw, 48px); }
+#adl-page .dv-field { display: grid; gap: 6px; align-content: start; }
+#adl-page .dv-field-wide { grid-column: 1 / -1; }
+#adl-page .dv-field label,
+#adl-page .dv-field legend { font: 400 15px/1.4 var(--dv-sans); color: rgba(255, 255, 255, 0.92); }
+#adl-page .dv-field :where(input, select, textarea) {
+  width: 100%; min-height: 46px; margin: 0; padding: 8px 0;
+  font: 400 18px/1.4 var(--dv-sans); color: #fff;
+  background: transparent; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.5); border-radius: 0; box-shadow: none;
+  appearance: none; -webkit-appearance: none; transition: border-color 0.2s;
+}
+#adl-page .dv-field :where(input, select, textarea),
+#adl-page .dv-check input,
+#adl-page .dv-form-alert,
+#adl-page .dv-form-done { scroll-margin-top: calc(var(--dv-header) + var(--wp-admin--admin-bar--height, 0px) + 64px); }
+#adl-page .dv-field textarea { min-height: 112px; resize: vertical; }
+#adl-page .dv-field select { padding-right: 28px; background: no-repeat right 4px center / 12px 8px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E"); cursor: pointer; }
+#adl-page .dv-field select option { color: var(--dv-marine); background: #fff; }
+#adl-page .dv-field :where(input, select, textarea):hover { border-bottom-color: #fff; }
+#adl-page .dv-field :where(input, select, textarea):focus { outline: 0; border-bottom-color: #fff; box-shadow: 0 2px 0 0 #fff; }
+#adl-page .dv-field :where(input, textarea)::placeholder { color: rgba(255, 255, 255, 0.62); }
+#adl-page .dv-field.is-invalid :where(input, select, textarea) { border-bottom-color: var(--dv-alerte); box-shadow: 0 2px 0 0 var(--dv-alerte); }
+#adl-page .dv-field-error { font-size: 14px; line-height: 1.4; color: var(--dv-alerte); }
+#adl-page .dv-check { grid-column: 1 / -1; display: grid; grid-template-columns: 22px 1fr; gap: 14px; align-items: start; font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, 0.92); cursor: pointer; }
+#adl-page .dv-check input { width: 22px; height: 22px; margin: 1px 0 0; appearance: none; -webkit-appearance: none; background: transparent; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 0; cursor: pointer; }
+#adl-page .dv-check input:checked { background: #fff no-repeat center / 14px 11px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 11'%3E%3Cpath d='M1 5.5l4 4 8-8.5' fill='none' stroke='%23050d18' stroke-width='1.8'/%3E%3C/svg%3E"); border-color: #fff; }
+#adl-page .dv-check.is-invalid input { border-color: var(--dv-alerte); }
+#adl-page .dv-check a { border-bottom: 1px solid currentColor; }
+#adl-page .dv-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+#adl-page .dv-form-end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
+#adl-page .dv-form-note { font-size: 14px; color: rgba(255, 255, 255, 0.86); }
+#adl-page .dv-form-alert { grid-column: 1 / -1; padding: 16px 20px; font-size: 15px; line-height: 1.55; color: var(--dv-encre); background: var(--dv-alerte); }
+#adl-page .dv-form-alert a { border-bottom: 1px solid currentColor; }
+#adl-page .dv-form-done { padding: clamp(28px, 4vw, 52px) 0; border-top: 1px solid rgba(255, 255, 255, 0.4); border-bottom: 1px solid rgba(255, 255, 255, 0.4); }
+#adl-page .dv-form-done h3 { font-size: clamp(40px, 4.4vw, 68px); margin-bottom: 14px; }
+@media (max-width: 980px) {
+  #adl-page .dv-contact-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  #adl-page .dv-form { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+}
+
+/* ---------- Pied de page : les deux campus, puis les adresses ---------- */
+#adl-page .dv-footer { color: #fff; background: var(--dv-encre); font-size: 15px; line-height: 1.6; }
+#adl-page .dv-doors { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--dv-trait-clair); }
+#adl-page .dv-door { position: relative; display: grid; align-content: space-between; gap: clamp(36px, 6vw, 96px); min-height: clamp(260px, 30vw, 440px); padding: clamp(24px, 3.4vw, 56px) var(--dv-gutter); overflow: hidden; isolation: isolate; }
+#adl-page .dv-door + .dv-door { border-left: 1px solid var(--dv-trait-clair); }
+#adl-page .dv-door::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--dv-door, #0b2f5e); transform: translateY(101%); transition: transform 0.7s var(--dv-ease-io); }
+#adl-page .dv-door[data-campus-go="riviera"] { --dv-door: linear-gradient(160deg, #1290e0 0%, #0a5aa8 100%); }
+#adl-page .dv-door[data-campus-go="riviera"]::before { transform: translateY(101%); }
+#adl-page .dv-door[data-campus-go="normandie"]::before { transform: translateY(-101%); }
+#adl-page a.dv-door:hover::before,
+#adl-page a.dv-door:focus-visible::before { transform: none; }
+#adl-page .dv-door-top { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; color: var(--dv-doux); }
+#adl-page .dv-door-top em { font: italic 300 19px/1.3 var(--dv-serif); font-variant-numeric: tabular-nums; color: #fff; }
+#adl-page .dv-door strong { display: block; font: 600 clamp(56px, 9.6vw, 168px)/0.82 var(--dv-display); text-transform: uppercase; }
+#adl-page .dv-door-go { display: inline-block; margin-top: 16px; font: 600 20px/1.1 var(--dv-display); letter-spacing: 0.07em; text-transform: uppercase; }
+#adl-page .dv-door[aria-current] strong { color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5); }
+#adl-page .dv-door[aria-current] .dv-door-go { color: var(--dv-doux); }
+#adl-page .dv-footer-main { padding-block: clamp(48px, 5.4vw, 84px) 30px; }
+#adl-page .dv-footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 40px clamp(24px, 3vw, 56px); }
+#adl-page .dv-footer-brand img { width: auto; height: 78px; }
+#adl-page .dv-footer-brand p { margin-top: 20px; max-width: 30ch; color: var(--dv-doux); }
+#adl-page .dv-footer h2 { margin-bottom: 14px; font: 600 20px/1.2 var(--dv-display); letter-spacing: 0.09em; color: var(--dv-accent-vif); }
+#adl-page .dv-footer-grid li + li { margin-top: 6px; }
+#adl-page .dv-footer-grid a { border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+#adl-page .dv-footer-grid a:hover { border-bottom-color: currentColor; }
+#adl-page .dv-footer address { color: var(--dv-doux); }
+#adl-page .dv-footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; margin-top: clamp(40px, 5vw, 72px); padding-top: 22px; border-top: 1px solid var(--dv-trait-clair); font-size: 14px; color: var(--dv-doux); }
+#adl-page .dv-footer-legal ul { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+#adl-page .dv-footer-legal a:hover { color: #fff; }
+@media (max-width: 980px) {
+  #adl-page .dv-footer-grid { grid-template-columns: 1fr 1fr; }
+  #adl-page .dv-footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  #adl-page .dv-doors { grid-template-columns: 1fr; }
+  #adl-page .dv-door { min-height: 0; gap: 28px; }
+  #adl-page .dv-door + .dv-door { border-left: 0; border-top: 1px solid var(--dv-trait-clair); }
+  #adl-page .dv-door strong { font-size: clamp(64px, 21vw, 120px); }
+}
+@media (max-width: 560px) {
+  #adl-page .dv-footer-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Page French Riviera ---------- */
+
+/* L'Académie */
+#adl-page .dv-about-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(20px, 2.4vw, 40px); row-gap: 28px; }
+#adl-page .dv-about-grid .dv-lead { grid-column: 1 / span 6; }
+#adl-page .dv-about-grid > div { grid-column: 8 / -1; }
+#adl-page .dv-facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 clamp(16px, 2vw, 32px); margin-top: clamp(52px, 7vw, 108px); }
+#adl-page .dv-facts div { padding-top: 16px; border-top: 2px solid var(--dv-marine); }
+#adl-page .dv-facts dt { font-size: 15px; color: var(--dv-gris); }
+#adl-page .dv-facts dd { margin-top: 10px; font: 600 clamp(26px, 2.5vw, 38px)/0.96 var(--dv-display); text-transform: uppercase; text-wrap: balance; }
+@media (max-width: 1000px) {
+  #adl-page .dv-about-grid .dv-lead,
+  #adl-page .dv-about-grid > div { grid-column: 1 / -1; }
+  #adl-page .dv-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+}
+@media (max-width: 440px) {
+  #adl-page .dv-facts { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Bandeau photo, bord à bord */
+#adl-page .dv-band .dv-photo { width: 100%; aspect-ratio: 21 / 9; max-height: 88vh; }
+#adl-page .dv-band img { object-position: 50% 58%; }
+#adl-page .dv-band figcaption { padding-block: 14px 0; font-size: 14px; font-style: normal; text-align: left; color: var(--dv-gris); }
+@media (max-width: 700px) {
+  #adl-page .dv-band .dv-photo { aspect-ratio: 4 / 3; }
+}
+
+/* Les lieux : deux adresses, et la navette qui va de l'une à l'autre */
+#adl-page .dv-places { margin-top: var(--dv-space); }
+#adl-page .dv-route { display: grid; grid-template-columns: minmax(0, 1fr) clamp(150px, 20vw, 340px) minmax(0, 1fr); align-items: start; gap: 40px clamp(28px, 4vw, 72px); }
+#adl-page .dv-place h3 { margin-top: 14px; font-size: clamp(46px, 5.6vw, 96px); line-height: 0.86; text-wrap: balance; }
+#adl-page .dv-place-where { margin-top: 12px; font-size: clamp(21px, 1.9vw, 27px); color: var(--dv-voix); }
+#adl-page .dv-place .dv-text { margin-top: 24px; max-width: 40ch; color: var(--dv-doux); }
+#adl-page .dv-shuttle { padding-top: clamp(58px, 6.4vw, 104px); text-align: center; }
+#adl-page .dv-shuttle-track { position: relative; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--dv-accent-vif) 0 20%, #fff 20% 40%, var(--dv-accent-vif) 40% 60%, #fff 60% 80%, var(--dv-accent-vif) 80%); }
+#adl-page .dv-shuttle-track i { position: absolute; left: 0; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.16); }
+#adl-page .dv-shuttle p { margin-top: 22px; font: italic 300 19px/1.35 var(--dv-serif); color: var(--dv-voix); text-wrap: balance; }
+@media (prefers-reduced-motion: no-preference) {
+  #adl-page .dv-shuttle-track i { animation: dv-shuttle 5.5s var(--dv-ease-io) infinite alternate; }
+}
+@keyframes dv-shuttle { from { left: 0; } to { left: 100%; } }
+@media (max-width: 900px) {
+  #adl-page .dv-route { grid-template-columns: minmax(0, 1fr); }
+  #adl-page .dv-shuttle { padding-top: 0; }
+  #adl-page .dv-shuttle p { text-align: left; }
+}
+</style>
+
+<div id="adl-page" class="alignfull" data-campus="riviera" lang="fr">
+  <div class="dv-curtain" aria-hidden="true">
+    <div class="dv-curtain-in">
+      <p class="dv-curtain-brand">Académie Delaveau</p>
+      <p class="dv-curtain-name"><span data-curtain-name>Côte d’Azur</span></p>
+      <p class="dv-curtain-lat"><span data-curtain-place>Biot</span>, <span data-curtain-lat>43°37′ N</span></p>
+    </div>
+  </div>
+  <script>
+/* Posé juste après le rideau, avant le contenu : signale que le script tourne (classe dv-js, qui autorise les états
+   de départ des animations) et, si l'on arrive de l'autre campus, garde le rideau fermé dès le premier affichage.
+   Rappel WordPress : pas de signe « inférieur à » dans ce script. */
+(() => {
+  const root = document.getElementById("adl-page");
+  if (!root) return;
+  root.classList.add("dv-js");
+  try {
+    const move = JSON.parse(sessionStorage.getItem("dv-campus") || "null");
+    sessionStorage.removeItem("dv-campus");
+    const still = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still && move && move.to === root.dataset.campus && 15000 > Date.now() - move.at) root.classList.add("is-arriving");
+  } catch (_) { /* stockage indisponible : la page s'ouvre sans rideau */ }
+  /* Si le script principal ne démarre pas, rien ne doit rester masqué. */
+  window.setTimeout(() => { if (!root.dataset.dvReady) root.classList.remove("dv-js", "is-arriving"); }, 5000);
+})();
+  </script>
+
+  <a class="dv-skip" href="#academie">Aller au contenu</a>
+
+  <header class="dv-header" data-header>
+    <div class="dv-wrap dv-header-in">
+      <a class="dv-brand" href="https://www.academiedelaveau.com/french-riviera/" aria-label="Académie Delaveau French Riviera">
+        <img src="data:image/png;base64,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" width="485" height="200" alt="Académie Delaveau">
+      </a>
+      <nav class="dv-campus" aria-label="Choisir le campus">
+        <a href="https://www.academiedelaveau.com/" data-campus-go="normandie">Normandie</a>
+        <a href="https://www.academiedelaveau.com/french-riviera/" data-campus-go="riviera" aria-current="page">Côte d’Azur</a>
+        <i aria-hidden="true"></i>
+      </nav>
+      <nav class="dv-nav" aria-label="Navigation principale">
+        <a href="#academie">L’Académie</a>
+        <a href="#lieux">Les lieux</a>
+        <a href="#encadrement">L’encadrement</a>
+      </nav>
+      <div class="dv-header-end">
+        <a class="dv-lang" href="https://www.academiedelaveau.com/french-riviera-en/" hreflang="en" lang="en">English</a>
+        <a class="dv-btn dv-btn-small" href="#contact">Demander des informations</a>
+      </div>
+      <button class="dv-burger" type="button" data-burger aria-expanded="false" aria-controls="dv-menu"><b>Menu</b><i aria-hidden="true"></i></button>
+    </div>
+  </header>
+
+  <div class="dv-menu" id="dv-menu" data-menu hidden>
+    <nav class="dv-menu-links" aria-label="Navigation">
+      <a href="#academie">L’Académie</a>
+      <a href="#lieux">Les lieux</a>
+      <a href="#encadrement">L’encadrement</a>
+      <a href="https://www.academiedelaveau.com/" data-campus-go="normandie">Campus Normandie</a>
+    </nav>
+    <div class="dv-menu-end">
+      <a class="dv-btn" href="#contact">Demander des informations</a>
+      <a class="dv-link" href="https://www.academiedelaveau.com/french-riviera-en/" hreflang="en" lang="en">English version</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="dv-hero" aria-labelledby="dv-hero-name">
+      <div class="dv-hero-media" aria-hidden="true">
+        <img src="https://www.academiedelaveau.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-21-at-19.04.55-1.jpeg" width="1600" height="1066" alt="" fetchpriority="high" decoding="async" style="object-position: 42% 50%">
+        <video data-video data-src="https://www.academiedelaveau.com/wp-content/uploads/2025/10/Rose-et-Bleu-Clair-Fond-decran-Paris-Simple-1.mp4" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture></video>
+      </div>
+      <div class="dv-wrap dv-hero-in">
+        <h1 class="dv-hero-name" id="dv-hero-name"><span class="dv-line"><span>Académie Delaveau French Riviera</span></span></h1>
+        <p class="dv-mega">
+          <span class="dv-line" style="--i:1"><span>La même passion.</span></span>
+          <span class="dv-line" style="--i:2"><span>La même exigence.</span></span>
+          <span class="dv-line dv-voix dv-mega-voix" style="--i:3"><span>De nouveaux horizons.</span></span>
+        </p>
+        <div class="dv-barre" aria-hidden="true"></div>
+        <div class="dv-hero-foot">
+          <p class="dv-hero-date"><span>Ouverture</span>Rentrée de septembre 2027<em>Biot, Côte d’Azur, 43°37′ N</em></p>
+          <p class="dv-hero-copy">L’Académie Delaveau ouvre une seconde académie sur la Côte d’Azur : un sport-études équestre à dimension internationale, pour concilier ambition sportive et réussite scolaire.</p>
+          <div class="dv-hero-actions">
+            <a class="dv-btn" href="#contact">Demander des informations</a>
+            <a class="dv-link" href="#academie">Découvrir l’Académie</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="dv-ticker" data-ticker>
+      <div class="dv-ticker-track">
+        <ul>
+          <li>Rentrée de septembre 2027</li>
+          <li>Biot, Côte d’Azur</li>
+          <li>Sport-études équestre</li>
+          <li>Collège et lycée</li>
+          <li>Cursus français ou américain</li>
+          <li>Internat</li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="academie" class="dv-section dv-about" aria-labelledby="dv-about-title">
+      <div class="dv-wrap">
+        <div class="dv-head">
+          <h2 class="dv-h2" id="dv-about-title" data-reveal="up">Un sport-études équestre, du collège au lycée</h2>
+        </div>
+        <div class="dv-about-grid">
+          <p class="dv-lead" data-reveal>Depuis 2019, l’Académie Delaveau accompagne de jeunes cavaliers au Pôle International du Cheval Longines de Deauville. À la rentrée de septembre 2027, elle ouvre une seconde académie sur la Côte d’Azur.</p>
+          <div data-reveal style="--i:1">
+            <p class="dv-text">L’Académie Delaveau French Riviera s’adresse aux jeunes cavaliers, français et internationaux, qui portent un projet sportif ambitieux, tourné vers la compétition et le haut niveau, sans rien céder sur leurs études.</p>
+            <p class="dv-text">Elle associe l’expertise équestre de l’Académie Delaveau à l’environnement scolaire et sportif de la Mouratoglou Academy. L’académie reste à taille humaine : chaque cavalier bénéficie d’un accompagnement sportif individualisé.</p>
+          </div>
+        </div>
+        <dl class="dv-facts">
+          <div data-reveal style="--i:0"><dt>Ouverture</dt><dd>Rentrée de septembre 2027</dd></div>
+          <div data-reveal style="--i:1"><dt>Niveaux</dt><dd>Collège et lycée</dd></div>
+          <div data-reveal style="--i:2"><dt>Cursus scolaire</dt><dd>Français ou américain</dd></div>
+          <div data-reveal style="--i:3"><dt>Scolarité et internat</dt><dd>Mouratoglou Academy, Biot</dd></div>
+          <div data-reveal style="--i:4"><dt>Équitation</dt><dd>Écuries de Fleur Picasso</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <figure class="dv-band">
+      <div class="dv-photo" data-reveal="wipe" data-parallax>
+        <img src="https://www.academiedelaveau.com/wp-content/uploads/2024/10/IMG-20241014-WA0036.jpg" width="1600" height="1320" alt="Au petit matin, un coach s’adresse à trois cavaliers à cheval" loading="lazy" decoding="async">
+      </div>
+      <figcaption class="dv-wrap">À l’entraînement avec l’Académie Delaveau, en Normandie.</figcaption>
+    </figure>
+
+    <section id="lieux" class="dv-section dv-dark dv-places" aria-labelledby="dv-places-title">
+      <div class="dv-wrap">
+        <div class="dv-head">
+          <h2 class="dv-h2" id="dv-places-title" data-reveal="up">Un campus pour étudier, des écuries pour monter</h2>
+        </div>
+        <div class="dv-route">
+          <article class="dv-place" data-reveal="rise">
+            <p class="dv-tag">Scolarité et internat</p>
+            <h3>Mouratoglou Academy</h3>
+            <p class="dv-place-where dv-voix">Biot, Côte d’Azur</p>
+            <p class="dv-text">Les cavaliers suivent leur scolarité et vivent en internat sur le campus de la Mouratoglou Academy, à Biot. Deux cursus sont proposés : français ou américain.</p>
+          </article>
+          <div class="dv-shuttle" data-reveal style="--i:1">
+            <div class="dv-shuttle-track" aria-hidden="true"><i></i></div>
+            <p>Une navette relie le campus et les écuries</p>
+          </div>
+          <article class="dv-place" data-reveal="rise" style="--i:2">
+            <p class="dv-tag">Équitation</p>
+            <h3>Écuries de Fleur Picasso</h3>
+            <p class="dv-place-where dv-voix">Côte d’Azur</p>
+            <p class="dv-text">Le travail à cheval se déroule aux écuries de Fleur Picasso : saut d’obstacles, dressage et travail sur le plat, avec un coach présent sur place au quotidien.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="encadrement" class="dv-section dv-team" aria-labelledby="dv-team-title">
+      <div class="dv-wrap">
+        <div class="dv-head">
+          <h2 class="dv-h2" id="dv-team-title" data-reveal="up">L’encadrement sportif</h2>
+          <p class="dv-text dv-muted" data-reveal>Trois cavaliers et entraîneurs de haut niveau transmettent leur expérience. Un coach permanent suit les cavaliers au quotidien.</p>
+        </div>
+        <ul class="dv-team-grid">
+          <li class="dv-person" data-reveal="rise" style="--i:0">
+            <figure class="dv-person-photo"><img src="https://www.academiedelaveau.com/wp-content/uploads/2025/10/patrice-delaveau-683x1024-1.jpg" width="683" height="1024" alt="Patrice Delaveau" loading="lazy" decoding="async" style="object-position: 50% 12%"></figure>
+            <h3>Patrice Delaveau</h3>
+            <p class="dv-tag">Saut d’obstacles</p>
+            <p class="dv-person-text">Triple vice-champion du monde, il transmet aux cavaliers son expérience du haut niveau international.</p>
+          </li>
+          <li class="dv-person" data-reveal="rise" style="--i:1">
+            <figure class="dv-person-photo"><img src="https://www.academiedelaveau.com/wp-content/uploads/2025/11/Bertrand-Lebarbier-Lucile-2.jpg" width="1200" height="900" alt="Bertrand Lebarbier à cheval" loading="lazy" decoding="async" style="object-position: 52% 40%"></figure>
+            <h3>Bertrand Lebarbier</h3>
+            <p class="dv-tag">Dressage et travail sur le plat</p>
+            <p class="dv-person-text">Coach international de dressage, il dirige le dressage et le travail sur le plat.</p>
+          </li>
+          <li class="dv-person" data-reveal="rise" style="--i:2">
+            <figure class="dv-person-photo"><img src="https://www.academiedelaveau.com/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-21-at-18.50.54.jpeg" width="1066" height="1600" alt="Valentine Delaveau" loading="lazy" decoding="async" style="object-position: 50% 26%"></figure>
+            <h3>Valentine Delaveau</h3>
+            <p class="dv-tag">Cavalière internationale et coach</p>
+            <p class="dv-person-text">Cavalière professionnelle, elle partage son expérience de la compétition internationale.</p>
+          </li>
+          <li class="dv-person" data-reveal="rise" style="--i:3">
+            <p class="dv-person-tile" aria-hidden="true">Sur place, au quotidien</p>
+            <h3>Un coach permanent</h3>
+            <p class="dv-tag">Accompagnement quotidien</p>
+            <p class="dv-person-text">Présent sur place, il assure l’accompagnement quotidien des cavaliers.</p>
+          </li>
+        </ul>
+        <blockquote class="dv-quote" data-reveal>
+          <p>« L’excellence n’est pas un don, c’est une exigence. Je transmets 40 ans de haut niveau à la nouvelle génération. »</p>
+          <footer class="dv-tag">Patrice Delaveau</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="dv-section dv-dark dv-values" aria-labelledby="dv-values-title">
+      <div class="dv-wrap">
+        <h2 class="dv-h3 dv-tag" id="dv-values-title">Ce qui ne change pas</h2>
+        <ul class="dv-values-list">
+          <li class="dv-value" data-reveal="fill"><h3>Excellence</h3><p>Le même niveau d’exigence en selle et en classe.</p></li>
+          <li class="dv-value" data-reveal="fill"><h3>Transmission</h3><p>L’expérience du haut niveau, transmise par ceux qui l’ont vécue.</p></li>
+          <li class="dv-value" data-reveal="fill"><h3>Performance</h3><p>Un projet sportif construit pour la compétition.</p></li>
+          <li class="dv-value" data-reveal="fill"><h3>Respect du cheval</h3><p>Le cheval est un partenaire : son bien-être guide chaque décision.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="deauville" class="dv-section dv-mist dv-heritage" aria-labelledby="dv-heritage-title">
+      <div class="dv-wrap dv-split">
+        <figure class="dv-photo" data-reveal="wipe" data-parallax>
+          <img src="https://www.academiedelaveau.com/wp-content/uploads/2025/11/photo-groupe-a-cheval--scaled.jpg" width="2560" height="1707" alt="Les cavaliers de l’Académie Delaveau réunis à cheval dans le manège, à Deauville" loading="lazy" decoding="async" style="object-position: 36% 50%">
+        </figure>
+        <div>
+          <h2 class="dv-h2" id="dv-heritage-title" data-reveal="up">Depuis 2019 à Deauville</h2>
+          <p class="dv-text" data-reveal>L’Académie Delaveau French Riviera prolonge le travail mené depuis 2019 au Pôle International du Cheval Longines de Deauville, où l’Académie forme des cavaliers sur les plans sportif et scolaire.</p>
+          <ul class="dv-list" data-reveal>
+            <li><strong>Zoé Aernoult</strong><span>Championne de France Junior, étudiante en droit</span></li>
+            <li><strong>Aristide Huger</strong><span>Du niveau 1,10 m au Grand Prix 1,30 m</span></li>
+            <li><strong>Esteban Souchu</strong><span>Cavalier professionnel aux États-Unis</span></li>
+          </ul>
+          <a class="dv-btn" href="https://www.academiedelaveau.com/" data-campus-go="normandie">Voir le campus de Normandie</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="dv-section dv-contact" aria-labelledby="dv-contact-title">
+      <div class="dv-wrap dv-contact-grid">
+        <div>
+          <h2 class="dv-h2" id="dv-contact-title" data-reveal="up">Demander des informations</h2>
+          <p class="dv-lead">Présentez-nous le cavalier et son projet pour la rentrée de septembre 2027. Nous vous répondrons personnellement.</p>
+          <div class="dv-contact-direct">
+            <p>Vous préférez nous parler ?</p>
+            <a href="tel:+33616017066">06 16 01 70 66</a>
+            <a href="mailto:contact@academiedelaveau.com">contact@academiedelaveau.com</a>
+          </div>
+        </div>
+        <form class="dv-form" data-form novalidate>
+          <input type="hidden" name="formation" value="French Riviera">
+          <input type="hidden" name="langue" value="Français">
+          <div class="dv-hp" aria-hidden="true"><label for="adl_site">Ne pas remplir ce champ</label><input type="text" name="adl_site" id="adl_site" tabindex="-1" autocomplete="off"></div>
+          <div class="dv-field">
+            <label for="dv-prenom">Prénom du cavalier</label>
+            <input type="text" id="dv-prenom" name="prenom" autocomplete="off" maxlength="100" required>
+          </div>
+          <div class="dv-field">
+            <label for="dv-nom">Nom du cavalier</label>
+            <input type="text" id="dv-nom" name="nom" autocomplete="off" maxlength="100" required>
+          </div>
+          <div class="dv-field">
+            <label for="dv-classe">Classe à la rentrée 2027</label>
+            <select id="dv-classe" name="niveau_actuel">
+              <option value="">Choisir</option>
+              <option value="Rentrée 2027 : 6e / Grade 6">6e (Grade 6)</option>
+              <option value="Rentrée 2027 : 5e / Grade 7">5e (Grade 7)</option>
+              <option value="Rentrée 2027 : 4e / Grade 8">4e (Grade 8)</option>
+              <option value="Rentrée 2027 : 3e / Grade 9">3e (Grade 9)</option>
+              <option value="Rentrée 2027 : Seconde / Grade 10">Seconde (Grade 10)</option>
+              <option value="Rentrée 2027 : Première / Grade 11">Première (Grade 11)</option>
+              <option value="Rentrée 2027 : Terminale / Grade 12">Terminale (Grade 12)</option>
+            </select>
+          </div>
+          <div class="dv-field">
+            <label for="dv-cursus">Cursus scolaire souhaité</label>
+            <select id="dv-cursus" name="cursus">
+              <option value="">Choisir</option>
+              <option value="Français">Français</option>
+              <option value="Américain">Américain</option>
+              <option value="À définir">À définir ensemble</option>
+            </select>
+          </div>
+          <div class="dv-field">
+            <label for="dv-niveau">Niveau en compétition</label>
+            <input type="text" id="dv-niveau" name="niveau_competition" maxlength="100" placeholder="Par exemple : Amateur 1,10 m">
+          </div>
+          <div class="dv-field">
+            <label for="dv-cheval">Le cavalier a-t-il son propre cheval ?</label>
+            <select id="dv-cheval" name="chevaux">
+              <option value="">Choisir</option>
+              <option value="Propre cheval : oui">Oui</option>
+              <option value="Propre cheval : non">Non</option>
+            </select>
+          </div>
+          <div class="dv-field">
+            <label for="dv-contact-nom">Votre nom, si vous êtes le parent</label>
+            <input type="text" id="dv-contact-nom" name="responsable_nom" autocomplete="name" maxlength="200">
+          </div>
+          <div class="dv-field">
+            <label for="dv-pays">Pays de résidence</label>
+            <input type="text" id="dv-pays" name="pays" autocomplete="country-name" maxlength="100">
+          </div>
+          <div class="dv-field">
+            <label for="dv-email">Email</label>
+            <input type="email" id="dv-email" name="email" autocomplete="email" maxlength="200" required>
+          </div>
+          <div class="dv-field">
+            <label for="dv-tel">Téléphone</label>
+            <input type="tel" id="dv-tel" name="telephone" autocomplete="tel" maxlength="50">
+          </div>
+          <div class="dv-field dv-field-wide">
+            <label for="dv-message">Le projet du cavalier, vos questions</label>
+            <textarea id="dv-message" name="message" rows="4" maxlength="5000"></textarea>
+          </div>
+          <label class="dv-check" for="dv-rgpd">
+            <input type="checkbox" id="dv-rgpd" name="rgpd" value="1" required>
+            <span>J’accepte que l’Académie Delaveau utilise ces informations pour répondre à ma demande. <a href="https://www.academiedelaveau.com/politique-de-confidentialite/">Politique de confidentialité</a></span>
+          </label>
+          <p class="dv-form-alert" data-alert role="alert" tabindex="-1" hidden></p>
+          <div class="dv-form-end">
+            <button class="dv-btn dv-btn-light" type="submit" data-submit>Envoyer ma demande</button>
+            <p class="dv-form-note">Prénom, nom et email suffisent pour envoyer.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dv-footer">
+    <nav class="dv-doors" aria-label="Les deux campus">
+      <a class="dv-door" href="https://www.academiedelaveau.com/" data-campus-go="normandie">
+        <span class="dv-door-top"><span>Deauville, depuis 2019</span><em>49°21′ N</em></span>
+        <span><strong>Normandie</strong><span class="dv-door-go">Voir ce campus</span></span>
+      </a>
+      <div class="dv-door" data-campus-go="riviera" aria-current="true">
+        <span class="dv-door-top"><span>Biot, rentrée de septembre 2027</span><em>43°37′ N</em></span>
+        <span><strong>Côte d’Azur</strong><span class="dv-door-go">Vous êtes ici</span></span>
+      </div>
+    </nav>
+    <div class="dv-wrap dv-footer-main">
+      <div class="dv-footer-grid">
+        <div class="dv-footer-brand">
+          <img src="data:image/png;base64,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" width="485" height="200" alt="Académie Delaveau" loading="lazy">
+          <p>Sport-études équestre à Deauville depuis 2019, et sur la Côte d’Azur à la rentrée de septembre 2027.</p>
+        </div>
+        <div>
+          <h2>French Riviera</h2>
+          <address>
+            Scolarité et internat<br>Mouratoglou Academy, Biot<br><br>
+            Équitation<br>Écuries de Fleur Picasso
+          </address>
+        </div>
+        <div>
+          <h2>Deauville</h2>
+          <address>Pôle International du Cheval Longines<br>14 avenue Ox and Bucks<br>14800 Saint-Arnoult, France</address>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:contact@academiedelaveau.com">contact@academiedelaveau.com</a></li>
+            <li><a href="tel:+33616017066">06 16 01 70 66</a></li>
+            <li><a href="https://www.instagram.com/academie_delaveau/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/AcademieDelaveau" target="_blank" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="dv-footer-legal">
+        <p>© <span data-year>2026</span> Académie Delaveau</p>
+        <ul>
+          <li><a href="https://www.academiedelaveau.com/mentions-legales/">Mentions légales</a></li>
+          <li><a href="https://www.academiedelaveau.com/politique-de-confidentialite/">Confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* Académie Delaveau · direction 2027 : en-tête, menu, vidéo d'ouverture, apparitions au défilement,
+   passage d'un campus à l'autre (rideau) et formulaire de demande d'informations.
+   Rappel WordPress : pas de signe « inférieur à » dans ce script (voir scripts/check_inline_scripts.py). */
+(() => {
+  "use strict";
+  const T = {
+    menu: "Menu",
+    close: "Fermer",
+    send: "Envoyer ma demande",
+    sending: "Envoi en cours…",
+    required: "À renseigner.",
+    invalid: "À vérifier.",
+    email: "Cette adresse email semble incomplète.",
+    consent: "Votre accord est nécessaire pour envoyer la demande.",
+    check: "Certains champs sont à compléter.",
+    rate: "Trop d’envois depuis cette connexion. Réessayez dans une heure.",
+    failed: "Votre demande n’a pas pu être envoyée.",
+    offline: "L’envoi n’a pas abouti. Vérifiez votre connexion, puis réessayez.",
+    byMail: "Vous pouvez aussi nous l’envoyer par email",
+    orCall: "ou nous appeler au",
+    subject: "Académie Delaveau French Riviera : demande d’informations",
+    doneTitle: "Demande envoyée",
+    doneText: "Merci. Nous avons bien reçu votre demande et nous vous répondrons personnellement.",
+  };
+  const MAIL = "contact@academiedelaveau.com";
+  const PHONE = ["+33616017066", "06 16 01 70 66"];
+  /* Les deux campus. lat : latitude en minutes d'arc (Deauville 49°21′ N, Biot 43°37′ N), affichée par le rideau. */
+  const CAMPUS = {
+    normandie: { name: "Normandie", place: "Deauville", lat: 49 * 60 + 21 },
+    riviera: { name: "Côte d’Azur", place: "Biot", lat: 43 * 60 + 37 },
+  };
+  const KEY = "dv-campus"; // même clé que partials/early.js
+  const RECAPTCHA = "6Lf6oXopAAAAAOV1gnL0GkZGLOBV46_TKMr_CTOK"; // clé publique reCAPTCHA v3 du site (la clé secrète est vérifiée par l'extension)
+
+  function init() {
+    const root = document.getElementById("adl-page");
+    if (!root || root.dataset.dvReady) return;
+    root.dataset.dvReady = "true";
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* En-tête : fond sombre dès que la page défile, s'efface en descendant, revient en remontant. */
+    const header = root.querySelector("[data-header]");
+    const burger = root.querySelector("[data-burger]");
+    const burgerLabel = burger.querySelector("b");
+    const menu = root.querySelector("[data-menu]");
+    let lastY = window.scrollY;
+    let ticking = false;
+    const layers = reduced ? [] : Array.from(root.querySelectorAll("[data-parallax]"));
+    function frame() {
+      ticking = false;
+      const y = window.scrollY;
+      header.classList.toggle("is-stuck", y > 24);
+      if (menu.hidden) header.classList.toggle("is-hidden", y > lastY && y > 520);
+      lastY = y;
+      /* Parallaxe légère : la photo glisse un peu moins vite que son cadre. */
+      const vh = window.innerHeight;
+      layers.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom > -120 && vh + 120 > r.top) {
+          const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+          el.style.setProperty("--dv-py", (-p * 0.085 * r.height).toFixed(1) + "px");
+        }
+      });
+    }
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    header.addEventListener("focusin", () => header.classList.remove("is-hidden"));
+    frame();
+
+    /* Menu mobile. */
+    function setMenu(open) {
+      menu.hidden = !open;
+      burger.setAttribute("aria-expanded", String(open));
+      burgerLabel.textContent = open ? T.close : T.menu;
+      document.documentElement.style.overflow = open ? "hidden" : "";
+      if (open) header.classList.remove("is-hidden");
+    }
+    menu.querySelectorAll(".dv-menu-links a").forEach((link, index) => link.style.setProperty("--i", String(index)));
+    burger.addEventListener("click", () => setMenu(menu.hidden));
+    menu.addEventListener("click", (event) => { if (event.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !menu.hidden) { setMenu(false); burger.focus(); }
+    });
+    window.matchMedia("(min-width: 1241px)").addEventListener("change", (event) => { if (event.matches) setMenu(false); });
+
+    root.querySelectorAll("[data-year]").forEach((el) => { el.textContent = String(new Date().getFullYear()); });
+
+    /* Apparitions au défilement. Les titres reçoivent un enfant qui porte le masque. */
+    const targets = Array.from(root.querySelectorAll("[data-reveal]"));
+    root.querySelectorAll('[data-reveal="up"]').forEach((el) => {
+      const inner = document.createElement("span");
+      inner.className = "dv-in";
+      inner.append(...el.childNodes);
+      el.appendChild(inner);
+    });
+    if (reduced || !("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-in"));
+    } else {
+      const seen = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) { entry.target.classList.add("is-in"); seen.unobserve(entry.target); }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+      targets.forEach((el) => seen.observe(el));
+    }
+
+    /* Bandeau défilant : la liste est recopiée deux fois pour boucler sans raccord. */
+    if (!reduced) {
+      root.querySelectorAll("[data-ticker]").forEach((ticker) => {
+        const track = ticker.firstElementChild;
+        const list = track.firstElementChild;
+        [1, 2].forEach(() => {
+          const copy = list.cloneNode(true);
+          copy.setAttribute("aria-hidden", "true");
+          track.appendChild(copy);
+        });
+        ticker.classList.add("is-running");
+      });
+    }
+
+    /* Vidéo d'ouverture : chargée après la page, jamais en économie de données ni si les animations sont réduites.
+       La photo reste en place tant que la vidéo ne joue pas. */
+    const video = root.querySelector("[data-video]");
+    if (video && !reduced) {
+      const net = navigator.connection;
+      const slow = Boolean(net && (net.saveData || /2g|3g/.test(net.effectiveType || "")));
+      if (!slow) {
+        const play = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
+        const load = () => {
+          video.muted = true;
+          video.addEventListener("playing", () => video.classList.add("is-playing"), { once: true });
+          video.src = video.dataset.src;
+          play();
+          if ("IntersectionObserver" in window) {
+            new IntersectionObserver((entries) => {
+              entries.forEach((entry) => { if (entry.isIntersecting) play(); else video.pause(); });
+            }, { threshold: 0.05 }).observe(video);
+          }
+        };
+        if (document.readyState === "complete") load();
+        else window.addEventListener("load", load, { once: true });
+      }
+    }
+
+    /* Passage d'un campus à l'autre : le rideau couvre la page (il monte vers le sud, descend vers le nord),
+       la latitude défile, puis la page d'arrivée s'ouvre sous le même rideau (voir partials/early.js). */
+    const curtain = {
+      name: root.querySelector("[data-curtain-name]"),
+      lat: root.querySelector("[data-curtain-lat]"),
+      place: root.querySelector("[data-curtain-place]"),
+    };
+    const here = root.dataset.campus;
+    function latText(minutes) {
+      const total = Math.round(minutes);
+      const degrees = Math.floor(total / 60);
+      return degrees + "°" + String(total - degrees * 60).padStart(2, "0") + "′ N";
+    }
+    function roll(from, to) {
+      const t0 = performance.now();
+      const step = (now) => {
+        const k = Math.min(1, Math.max(0, (now - t0 - 250) / 950));
+        curtain.lat.textContent = latText(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+        if (1 > k) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+    function leave(to, url) {
+      if (root.classList.contains("is-leaving")) return;
+      try { sessionStorage.setItem(KEY, JSON.stringify({ from: here, to: to, at: Date.now() })); } catch (_) { /* navigation privée : pas de rideau à l'arrivée */ }
+      curtain.name.textContent = CAMPUS[to].name;
+      curtain.place.textContent = CAMPUS[to].place;
+      curtain.lat.textContent = latText(CAMPUS[here].lat);
+      root.classList.remove("is-arriving", "is-arrived");
+      root.dataset.to = to;
+      root.classList.add("is-leaving");
+      header.classList.remove("is-hidden");
+      roll(CAMPUS[here].lat, CAMPUS[to].lat);
+      window.setTimeout(() => { window.location.href = url; }, 1400);
+    }
+    root.addEventListener("click", (event) => {
+      const link = event.target.closest("a[data-campus-go]");
+      if (!link) return;
+      const to = link.dataset.campusGo;
+      if (to === here) {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+        return;
+      }
+      if (reduced || !curtain.name || !CAMPUS[to] || !CAMPUS[here] || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      leave(to, link.href);
+    });
+    /* Retour par le bouton « page précédente » : la page revient sans son rideau. */
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      try { sessionStorage.removeItem(KEY); } catch (_) { /* rien à effacer */ }
+      root.classList.remove("is-leaving", "is-arriving", "is-arrived");
+      delete root.dataset.to;
+      root.classList.add("is-on");
+    });
+
+    /* Entrée en scène : tout de suite, ou sous le rideau si l'on arrive de l'autre campus. Le rideau reste fermé
+       le temps de lire le nom du campus et que la page soit chargée (sans attendre plus de 1,4 s). */
+    const start = () => root.classList.add("is-on");
+    if (root.classList.contains("is-arriving")) {
+      let opened = false;
+      const open = () => {
+        if (opened) return;
+        opened = true;
+        root.classList.add("is-arrived");
+        window.setTimeout(start, 420);
+        window.setTimeout(() => root.classList.remove("is-arriving", "is-arrived"), 1150);
+      };
+      window.setTimeout(() => {
+        if (document.readyState === "complete") { open(); return; }
+        window.addEventListener("load", open, { once: true });
+        window.setTimeout(open, 840);
+      }, 560);
+    } else {
+      requestAnimationFrame(() => requestAnimationFrame(start));
+    }
+
+    const form = root.querySelector("[data-form]");
+    if (form) setupForm(form);
+  }
+
+  /* Demande d'informations : envoyée à l'extension « Pré-inscriptions Académie Delaveau »
+     (POST /wp-json/adl/v1/preinscription, parcours « French Riviera »). En cas d'échec, la personne
+     garde un moyen d'écrire : un lien email déjà rempli avec ce qu'elle a saisi. */
+  function setupForm(form) {
+    const submit = form.querySelector("[data-submit]");
+    const alertBox = form.querySelector("[data-alert]");
+    let sending = false;
+
+    const fieldOf = (el) => el.closest(".dv-field, .dv-check");
+    function setError(el, message) {
+      const box = fieldOf(el);
+      if (!box) return;
+      let note = box.querySelector(".dv-field-error");
+      box.classList.toggle("is-invalid", Boolean(message));
+      if (!message) {
+        if (note) note.remove();
+        el.removeAttribute("aria-invalid");
+        el.removeAttribute("aria-describedby");
+        return;
+      }
+      if (!note) {
+        note = document.createElement("span");
+        note.className = "dv-field-error";
+        note.id = el.id + "-error";
+        box.appendChild(note);
+      }
+      note.textContent = message;
+      el.setAttribute("aria-invalid", "true");
+      el.setAttribute("aria-describedby", note.id);
+    }
+    function problem(el) {
+      const value = el.type === "checkbox" ? (el.checked ? "1" : "") : el.value.trim();
+      if (el.required && !value) return el.type === "checkbox" ? T.consent : T.required;
+      if (el.type === "email" && value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return T.email;
+      return "";
+    }
+    function validate() {
+      let first = null;
+      Array.from(form.elements).forEach((el) => {
+        if (!el.name || el.type === "hidden" || el.name === "adl_site") return;
+        const message = problem(el);
+        setError(el, message);
+        if (message && !first) first = el;
+      });
+      if (first) first.focus();
+      return !first;
+    }
+    form.addEventListener("input", (event) => { if (fieldOf(event.target) && fieldOf(event.target).classList.contains("is-invalid")) setError(event.target, problem(event.target)); });
+    form.addEventListener("change", (event) => { if (fieldOf(event.target) && fieldOf(event.target).classList.contains("is-invalid")) setError(event.target, problem(event.target)); });
+
+    function showAlert(text, withFallback) {
+      alertBox.replaceChildren(document.createTextNode(text));
+      if (withFallback) {
+        const lines = [];
+        Array.from(form.elements).forEach((el) => {
+          if (!el.name || el.type === "hidden" || el.type === "checkbox" || el.name === "adl_site" || !el.value.trim()) return;
+          const label = form.querySelector('label[for="' + el.id + '"]');
+          lines.push((label ? label.textContent.replace(/\s+/g, " ").trim() : el.name) + " : " + el.value.trim());
+        });
+        const mail = document.createElement("a");
+        mail.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(T.subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+        mail.textContent = MAIL;
+        const phone = document.createElement("a");
+        phone.href = "tel:" + PHONE[0];
+        phone.textContent = PHONE[1];
+        alertBox.append(" " + T.byMail + " (", mail, ") " + T.orCall + " ", phone, ".");
+      }
+      alertBox.hidden = false;
+      alertBox.focus();
+    }
+
+    function loadRecaptcha() {
+      if (window.grecaptcha && typeof window.grecaptcha.ready === "function") return Promise.resolve(window.grecaptcha);
+      return new Promise((resolve) => {
+        const script = document.createElement("script");
+        script.src = "https://www.google.com/recaptcha/api.js?render=" + RECAPTCHA;
+        script.async = true;
+        script.onload = () => resolve(window.grecaptcha || null);
+        script.onerror = () => resolve(null);
+        document.head.appendChild(script);
+      });
+    }
+    async function captcha() {
+      const g = await loadRecaptcha();
+      if (!g || typeof g.ready !== "function") return "";
+      return new Promise((resolve) => {
+        const timer = setTimeout(() => resolve(""), 10000);
+        const done = (token) => { clearTimeout(timer); resolve(typeof token === "string" ? token : ""); };
+        try { g.ready(() => g.execute(RECAPTCHA, { action: "preinscription" }).then(done, () => done(""))); } catch (_) { done(""); }
+      });
+    }
+    function route(path) {
+      const link = document.querySelector('link[rel="https://api.w.org/"]');
+      const base = (link && link.href) || "/wp-json/";
+      return base.indexOf("?") === -1 ? base.replace(/\/?$/, "/") + path : base + path;
+    }
+    function done() {
+      const box = document.createElement("div");
+      box.className = "dv-form-done";
+      box.tabIndex = -1;
+      box.setAttribute("role", "status");
+      const title = document.createElement("h3");
+      title.textContent = T.doneTitle;
+      const text = document.createElement("p");
+      text.textContent = T.doneText;
+      box.append(title, text);
+      form.replaceWith(box);
+      box.focus({ preventScroll: true });
+      box.scrollIntoView({ block: "center" });
+    }
+
+    async function send() {
+      if (sending) return;
+      alertBox.hidden = true;
+      if (!validate()) return;
+      sending = true;
+      submit.disabled = true;
+      submit.textContent = T.sending;
+      try {
+        const data = new FormData(form);
+        data.set("source", window.location.href);
+        data.set("recaptcha", await captcha());
+        const controller = typeof AbortController === "function" ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 45000) : 0;
+        let response;
+        try {
+          response = await fetch(route("adl/v1/preinscription"), { method: "POST", body: data, headers: { Accept: "application/json" }, credentials: "same-origin", signal: controller ? controller.signal : undefined });
+        } finally {
+          clearTimeout(timer);
+        }
+        const answer = await response.json().catch(() => null);
+        if (answer && answer.ok) { done(); return; }
+        if (response.status === 429) { showAlert(T.rate, true); return; }
+        const errors = answer && answer.data && answer.data.errors;
+        let marked = 0;
+        if (errors) {
+          Object.keys(errors).forEach((name) => {
+            const el = form.elements[name];
+            if (el && el.name && el.type !== "hidden") { setError(el, problem(el) || T.invalid); marked += 1; }
+          });
+        }
+        if (marked) { showAlert(T.check, false); return; }
+        console.error("Demande French Riviera : réponse inattendue", response.status, answer);
+        showAlert(T.failed, true);
+      } catch (error) {
+        console.error("Demande French Riviera : échec de l’envoi", error);
+        showAlert(T.offline, true);
+      } finally {
+        sending = false;
+        if (submit.isConnected) { submit.disabled = false; submit.textContent = T.send; }
+      }
+    }
+    form.addEventListener("submit", (event) => { event.preventDefault(); send(); });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
+})();
+</script>
+<!-- /wp:html -->
