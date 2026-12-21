@@ -332,7 +332,7 @@
 #adl-page .dv-dark .dv-person-text { color: var(--dv-doux); }
 #adl-page .dv-quote { margin-top: clamp(64px, 8vw, 128px); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 20px clamp(28px, 4vw, 72px); align-items: start; padding-top: clamp(28px, 3vw, 44px); border-top: 1px solid var(--dv-trait); }
 #adl-page .dv-dark .dv-quote { border-top-color: var(--dv-trait-clair); }
-#adl-page .dv-quote p { max-width: 21em; font: italic 300 clamp(27px, 3.5vw, 56px)/1.18 var(--dv-serif); letter-spacing: -0.014em; text-wrap: balance; }
+#adl-page .dv-quote p { max-width: 21em; font: italic 300 clamp(27px, 3.5vw, 56px)/1.3 var(--dv-serif); letter-spacing: -0.014em; text-wrap: balance; }
 #adl-page .dv-quote footer { order: -1; padding-top: 0.5em; }
 @media (max-width: 1000px) {
   #adl-page .dv-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -384,7 +384,7 @@
 #adl-page .dv-contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(44px, 6vw, 112px); }
 #adl-page .dv-contact .dv-lead { margin-top: 26px; max-width: 24em; }
 #adl-page .dv-contact-direct { margin-top: clamp(32px, 4vw, 56px); padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.4); }
-#adl-page .dv-contact-direct p { font-size: 15px; color: rgba(255, 255, 255, 0.9); }
+#adl-page .dv-contact-direct p { font-size: 15px; color: #fff; }
 #adl-page .dv-contact-direct a { display: block; width: fit-content; margin-top: 8px; font: 600 clamp(30px, 2.8vw, 42px)/1 var(--dv-display); letter-spacing: 0.01em; text-transform: uppercase; border-bottom: 2px solid transparent; transition: border-color 0.2s; }
 #adl-page .dv-contact-direct a[href^="mailto"] { text-transform: none; }
 #adl-page .dv-contact-direct a:hover { border-bottom-color: currentColor; }
@@ -392,7 +392,7 @@
 #adl-page .dv-field { display: grid; gap: 6px; align-content: start; }
 #adl-page .dv-field-wide { grid-column: 1 / -1; }
 #adl-page .dv-field label,
-#adl-page .dv-field legend { font: 400 15px/1.4 var(--dv-sans); color: rgba(255, 255, 255, 0.92); }
+#adl-page .dv-field legend { font: 400 15px/1.4 var(--dv-sans); color: #fff; }
 #adl-page .dv-field :where(input, select, textarea) {
   width: 100%; min-height: 46px; margin: 0; padding: 8px 0;
   font: 400 18px/1.4 var(--dv-sans); color: #fff;
@@ -408,17 +408,17 @@
 #adl-page .dv-field select option { color: var(--dv-marine); background: #fff; }
 #adl-page .dv-field :where(input, select, textarea):hover { border-bottom-color: #fff; }
 #adl-page .dv-field :where(input, select, textarea):focus { outline: 0; border-bottom-color: #fff; box-shadow: 0 2px 0 0 #fff; }
-#adl-page .dv-field :where(input, textarea)::placeholder { color: rgba(255, 255, 255, 0.62); }
+#adl-page .dv-field :where(input, textarea)::placeholder { font-style: italic; color: rgba(255, 255, 255, 0.86); opacity: 1; }
 #adl-page .dv-field.is-invalid :where(input, select, textarea) { border-bottom-color: var(--dv-alerte); box-shadow: 0 2px 0 0 var(--dv-alerte); }
 #adl-page .dv-field-error { font-size: 14px; line-height: 1.4; color: var(--dv-alerte); }
-#adl-page .dv-check { grid-column: 1 / -1; display: grid; grid-template-columns: 22px 1fr; gap: 14px; align-items: start; font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, 0.92); cursor: pointer; }
+#adl-page .dv-check { grid-column: 1 / -1; display: grid; grid-template-columns: 22px 1fr; gap: 14px; align-items: start; font-size: 15px; line-height: 1.5; color: #fff; cursor: pointer; }
 #adl-page .dv-check input { width: 22px; height: 22px; margin: 1px 0 0; appearance: none; -webkit-appearance: none; background: transparent; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 0; cursor: pointer; }
 #adl-page .dv-check input:checked { background: #fff no-repeat center / 14px 11px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 11'%3E%3Cpath d='M1 5.5l4 4 8-8.5' fill='none' stroke='%23050d18' stroke-width='1.8'/%3E%3C/svg%3E"); border-color: #fff; }
 #adl-page .dv-check.is-invalid input { border-color: var(--dv-alerte); }
 #adl-page .dv-check a { border-bottom: 1px solid currentColor; }
 #adl-page .dv-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 #adl-page .dv-form-end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
-#adl-page .dv-form-note { font-size: 14px; color: rgba(255, 255, 255, 0.86); }
+#adl-page .dv-form-note { font-size: 14px; color: #fff; }
 #adl-page .dv-form-alert { grid-column: 1 / -1; padding: 16px 20px; font-size: 15px; line-height: 1.55; color: var(--dv-encre); background: var(--dv-alerte); }
 #adl-page .dv-form-alert a { border-bottom: 1px solid currentColor; }
 #adl-page .dv-form-done { padding: clamp(28px, 4vw, 52px) 0; border-top: 1px solid rgba(255, 255, 255, 0.4); border-bottom: 1px solid rgba(255, 255, 255, 0.4); }
@@ -436,11 +436,13 @@
 #adl-page .dv-door { position: relative; display: grid; align-content: space-between; gap: clamp(36px, 6vw, 96px); min-height: clamp(260px, 30vw, 440px); padding: clamp(24px, 3.4vw, 56px) var(--dv-gutter); overflow: hidden; isolation: isolate; }
 #adl-page .dv-door + .dv-door { border-left: 1px solid var(--dv-trait-clair); }
 #adl-page .dv-door::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--dv-door, #0b2f5e); transform: translateY(101%); transition: transform 0.7s var(--dv-ease-io); }
-#adl-page .dv-door[data-campus-go="riviera"] { --dv-door: linear-gradient(160deg, #1290e0 0%, #0a5aa8 100%); }
+#adl-page .dv-door[data-campus-go="riviera"] { --dv-door: linear-gradient(160deg, #0b76c8 0%, #07508f 100%); }
 #adl-page .dv-door[data-campus-go="riviera"]::before { transform: translateY(101%); }
 #adl-page .dv-door[data-campus-go="normandie"]::before { transform: translateY(-101%); }
 #adl-page a.dv-door:hover::before,
 #adl-page a.dv-door:focus-visible::before { transform: none; }
+#adl-page a.dv-door:hover .dv-door-top,
+#adl-page a.dv-door:focus-visible .dv-door-top { color: #fff; }
 #adl-page .dv-door-top { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; color: var(--dv-doux); }
 #adl-page .dv-door-top em { font: italic 300 19px/1.3 var(--dv-serif); font-variant-numeric: tabular-nums; color: #fff; }
 #adl-page .dv-door strong { display: block; font: 600 clamp(56px, 9.6vw, 168px)/0.82 var(--dv-display); text-transform: uppercase; }
@@ -482,7 +484,7 @@
 #adl-page .dv-facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 clamp(16px, 2vw, 32px); margin-top: clamp(52px, 7vw, 108px); }
 #adl-page .dv-facts div { padding-top: 16px; border-top: 2px solid var(--dv-marine); }
 #adl-page .dv-facts dt { font-size: 15px; color: var(--dv-gris); }
-#adl-page .dv-facts dd { margin-top: 10px; font: 600 clamp(26px, 2.5vw, 38px)/0.96 var(--dv-display); text-transform: uppercase; text-wrap: balance; }
+#adl-page .dv-facts dd { margin-top: 10px; font: 600 clamp(26px, 2.5vw, 38px)/1.04 var(--dv-display); text-transform: uppercase; text-wrap: balance; }
 @media (max-width: 1000px) {
   #adl-page .dv-about-grid .dv-lead,
   #adl-page .dv-about-grid > div { grid-column: 1 / -1; }
