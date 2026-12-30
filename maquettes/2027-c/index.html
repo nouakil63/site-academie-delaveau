@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Académie Delaveau, le tracé</title>
+<meta name="claude:search" content="Maquette de page d'accueil pour l'Académie Delaveau, sport-études équestre à Deauville. Photos en noir et blanc, bleu de l'Académie, titres en Barlow Condensed. Le titre passe derrière la cavalière en plein saut ; l'admission se parcourt comme un plan de piste. Formations, équipe, palmarès, stages, tarifs, questions.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Maquette 2027, direction C : le tracé.
+   Charte de l'Académie, sans rien ajouter : Barlow Condensed + Manrope, bleu, anthracite, blanc.
+   Un seul geste de transition dans toute la page : cinq barres qui coulissent, comme celles d'un obstacle. */
+:root {
+  --bleu: #0050a1; --encre: #101619; --blanc: #fff; --papier: #f4f5f6; --gris: #596268; --trait: #d9dfe3; --ciel: #9fc3ec;
+  --titre: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --marge: clamp(20px, 4.4vw, 84px);
+  --air: clamp(88px, 10.5vw, 184px);
+  --barre: cubic-bezier(.76, 0, .18, 1);
+  --doux: cubic-bezier(.2, .7, .15, 1);
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--blanc); color: var(--encre); font: 400 17px/1.62 Manrope, Arial, sans-serif; overflow-x: clip; color-scheme: light; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd, blockquote, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, .geant { font-family: var(--titre); font-weight: 600; text-transform: uppercase; line-height: .88; letter-spacing: -.018em; text-wrap: balance; }
+h2 { font-size: clamp(54px, 8vw, 152px); }
+h3 { font-family: var(--titre); font-weight: 600; text-transform: uppercase; font-size: clamp(28px, 2.5vw, 44px); line-height: 1; letter-spacing: -.008em; }
+.cadre { width: 100%; max-width: 1720px; margin-inline: auto; padding-inline: var(--marge); }
+.section { padding-block: var(--air); }
+.chapo { font-size: clamp(18px, 1.45vw, 23px); line-height: 1.52; font-weight: 500; max-width: 31em; text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--bleu); outline-offset: 4px; }
+.sombre :focus-visible, .bleu :focus-visible { outline-color: #fff; }
+.sombre { background: var(--encre); color: #fff; }
+.bleu { background: var(--bleu); color: #fff; }
+.passer { position: fixed; z-index: 99; left: 0; top: 0; padding: 14px 22px; background: var(--bleu); color: #fff; transform: translateY(-110%); }
+.passer:focus { transform: none; }
+
+.btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 34px; background: var(--bleu); color: #fff; font: 600 16px/1.2 Manrope, Arial, sans-serif; text-decoration: none; white-space: nowrap; transition: color .35s; }
+.btn::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--encre); transform: translateX(-101%); transition: transform .5s var(--barre); }
+.btn:hover::before { transform: none; }
+.btn.clair { background: #fff; color: var(--encre); }
+.btn.clair::before { background: var(--ciel); }
+.lien { display: inline-flex; align-items: center; min-height: 46px; font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 8px; }
+.lien:hover { text-decoration-thickness: 3px; }
+
+/* En-tête */
+header { position: fixed; z-index: 40; inset: 0 0 auto; transition: transform .5s var(--doux), background-color .35s; }
+header .cadre { max-width: none; height: 84px; display: flex; align-items: center; gap: clamp(18px, 2.4vw, 44px); }
+header img { width: auto; height: 54px; }
+header nav { margin-left: auto; display: flex; gap: clamp(16px, 2.2vw, 40px); }
+header nav a { padding: 12px 0; font-weight: 600; font-size: 15.5px; text-decoration: none; background: linear-gradient(var(--bleu), var(--bleu)) 0 calc(100% - 7px) / 0 2px no-repeat; transition: background-size .4s var(--barre); }
+header nav a:hover { background-size: 100% 2px; }
+header .btn { min-height: 46px; padding-inline: 24px; }
+.js header { opacity: 0; } .js.pret header { opacity: 1; transition: transform .5s var(--doux), background-color .35s, opacity .5s .9s; } .js.pret header.plein { transition-delay: 0s; }
+header.plein { background: #fff; box-shadow: 0 1px 0 var(--trait); }
+header.cache:not(:focus-within) { transform: translateY(-102%); }
+#burger { display: none; margin-left: auto; min-width: 60px; min-height: 46px; border: 0; background: none; color: inherit; font: 600 16px Manrope, Arial, sans-serif; cursor: pointer; }
+#menu { position: fixed; z-index: 39; inset: 0; padding: 104px var(--marge) 30px; overflow: auto; background: #fff; }
+#menu:not([hidden]) { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 28px; }
+#menu nav { width: 100%; }
+#menu nav a { display: block; padding: 11px 0 8px; border-bottom: 1px solid var(--trait); font: 600 clamp(40px, 12vw, 66px)/1 var(--titre); text-transform: uppercase; text-decoration: none; }
+@media (max-width: 1000px) { header nav, header .btn { display: none; } #burger { display: block; } header .cadre { height: 72px; } header img { height: 46px; } }
+
+/* Ouverture : le titre pris entre la photo et la cavalière */
+.ouverture { position: relative; height: 100vh; height: 100svh; min-height: 620px; display: flex; flex-direction: column; background: #fff; }
+.vue { position: relative; flex: 1; overflow: hidden; background: var(--papier); }
+.plan { position: absolute; inset: 0; transform-origin: 45% 60%; will-change: transform; }
+.plan img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 6%; }
+.plan .sol { position: absolute; inset: 40% 0 0; background: linear-gradient(0deg, #101619d9, #10161999 32%, #10161900); }
+.ouverture h1 { position: absolute; inset: 0; z-index: auto; font-size: 19.2vw; line-height: .8; letter-spacing: -.022em; }
+.ouverture h1 span { position: absolute; white-space: nowrap; will-change: transform; }
+.ouverture h1 i { display: block; font-style: normal; }
+.mot-1 { left: calc(var(--marge) - .8vw); top: clamp(84px, 10.4vh, 124px); color: var(--bleu); }
+.mot-2 { right: calc(var(--marge) - .6vw); bottom: clamp(14px, 3vh, 34px); color: #fff; }
+.dessus { z-index: 2; } .dessous { z-index: 1; }
+.pied { flex: none; background: #fff; }
+.pied .cadre { max-width: none; min-height: 124px; display: flex; align-items: center; justify-content: space-between; gap: 22px 60px; padding-block: 24px; }
+.pied div div { display: flex; flex: none; align-items: center; gap: 30px; }
+.rails { position: absolute; z-index: 5; inset: 0; display: grid; grid-template-rows: repeat(5, 1fr); pointer-events: none; }
+.rails b { background: var(--bleu); margin-bottom: -1px; }
+.js .rails b { transition: transform 1.15s var(--barre) calc(var(--i) * .075s + .12s); }
+.js.pret .rails b { transform: translateX(101%); } .js.pret .rails b:nth-child(even) { transform: translateX(-101%); }
+html:not(.js) .rails { display: none; }
+.js .ouverture h1 i { transform: translateY(30%); opacity: 0; }
+.js.pret .ouverture h1 i { transform: none; opacity: 1; transition: transform 1.3s var(--doux) .55s, opacity .5s .55s; }
+@media (max-width: 860px) {
+  .plan img { object-position: 33% 60%; } .mot-1 { top: 92px; }
+  .ouverture h1 { font-size: 19.3vw; } .pied .cadre { flex-direction: column; align-items: flex-start; gap: 14px; }
+}
+
+/* Manifeste */
+.manifeste { display: grid; grid-template-columns: 2.1fr 1fr; gap: 40px clamp(40px, 7vw, 140px); align-items: end; }
+@media (max-width: 860px) { .manifeste { grid-template-columns: 1fr; } }
+
+/* Formations */
+.formations { position: relative; background: #fff; }
+.scene { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; }
+.formations.pin { height: 420vh; }
+.pin .formation { position: absolute; inset: 0; pointer-events: none; }
+.pin .formation.actif { pointer-events: auto; }
+.pin .cliche { position: absolute; inset: 0 0 0 42%; clip-path: var(--coupe, none); }
+.cliche { overflow: hidden; background: var(--papier); }
+.cliche img { width: 100%; height: 100%; object-fit: cover; }
+.pin .cliche img { transform: scale(var(--zoom, 1.12)); }
+.pin .fiche { position: absolute; left: var(--marge); width: calc(42% - var(--marge) - clamp(28px, 3.4vw, 64px)); bottom: clamp(28px, 6vh, 66px); opacity: var(--vu, 0); transform: translateY(calc((1 - var(--vu, 0)) * 26px)); visibility: var(--vis, hidden); }
+.sommaire { position: absolute; z-index: 3; left: var(--marge); top: clamp(92px, 12vh, 128px); }
+.sommaire button { display: block; padding: 0; border: 0; background: none; cursor: pointer; font: 600 clamp(56px, min(7vw, 11.4vh), 124px)/.9 var(--titre); text-transform: uppercase; letter-spacing: -.018em; color: #c9d2d9; transition: color .4s; }
+.sommaire button:hover { color: var(--gris); }
+.sommaire button[aria-current="true"] { color: var(--bleu); }
+.formations:not(.pin) .sommaire { display: none; }
+.pin .fiche h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fiche dl { margin: 22px 0 28px; border-top: 1px solid var(--trait); }
+.fiche dl div { display: grid; grid-template-columns: 6.2em 1fr; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--trait); line-height: 1.42; font-size: 16px; }
+.fiche dt { color: var(--gris); }
+.fiche dd { font-weight: 600; }
+.formations:not(.pin) { padding-bottom: 20px; }
+.formations:not(.pin) .scene { position: static; height: auto; min-height: 0; overflow: visible; }
+.formations:not(.pin) .cliche { aspect-ratio: 4/3; }
+.formations:not(.pin) .fiche { padding: 28px var(--marge) 72px; }
+.formations:not(.pin) .fiche h2 { margin-bottom: 16px; color: var(--bleu); font-size: clamp(66px, 20vw, 120px); }
+
+/* Tableau */
+.compare { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: clamp(40px, 5vw, 84px); text-align: left; }
+.compare th, .compare td { padding: 20px 24px 20px 0; border-bottom: 1px solid var(--trait); vertical-align: top; line-height: 1.45; }
+.compare thead th { border-bottom: 2px solid var(--encre); font: 600 clamp(26px, 2.8vw, 48px)/1 var(--titre); text-transform: uppercase; color: var(--bleu); }
+.compare tbody th { width: 22%; font-weight: 400; color: var(--gris); }
+.compare td { width: 39%; font-weight: 600; }
+@media (max-width: 700px) { .compare tbody tr { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--trait); padding: 14px 0; } .compare th, .compare td { width: auto; padding: 2px 14px 2px 0; border: 0; } .compare tbody th { grid-column: 1 / -1; width: auto; } .compare thead tr { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 2px solid; padding-bottom: 10px; } .compare thead td { display: none; } .compare thead th { border: 0; } }
+
+/* Double cursus : une image, deux moitiés */
+.cursus { background: var(--papier); }
+.moities { position: relative; margin-top: clamp(40px, 5vw, 84px); height: min(74vh, 46vw); min-height: 300px; overflow: hidden; }
+.moities img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.moities .m1 { width: 70%; } .moities .m2 { left: 30%; width: 70%; clip-path: inset(0 0 0 calc((var(--part, 50) - 30) / 70 * 100%)); }
+.moities::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--part, 50) * 1%); width: 10px; margin-left: -5px; background: var(--bleu); }
+.colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 36px clamp(40px, 6vw, 110px); margin-top: 34px; }
+.colonnes p { margin-top: 12px; max-width: 34em; }
+@media (max-width: 700px) { .colonnes { grid-template-columns: 1fr; } }
+
+/* Patrice */
+.maitre { position: relative; overflow: hidden; }
+.maitre .cadre { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px clamp(30px, 5vw, 90px); align-items: end; }
+.maitre-texte { padding-block: var(--air); }
+.maitre blockquote { font-size: clamp(50px, 7.1vw, 136px); line-height: .9; }
+.maitre blockquote s { text-decoration: none; opacity: var(--l, 1); }
+.maitre .chapo { margin-top: 36px; }
+.maitre h3 { margin-top: 46px; }
+.maitre img { width: 100%; max-height: 96vh; object-fit: contain; object-position: 50% 100%; margin-top: 60px; transform: translateY(var(--mont, 0)); }
+@media (max-width: 860px) { .maitre .cadre { grid-template-columns: 1fr; } .maitre-texte { padding-bottom: 0; } .maitre img { margin-top: 0; } }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 72px); }
+.duo .photo { aspect-ratio: 4/3; overflow: hidden; }
+.duo .photo img { width: 100%; height: 100%; object-fit: cover; }
+.duo h3 { margin-top: 26px; }
+.duo small { display: block; margin-top: 4px; font-size: 16px; color: var(--gris); }
+.duo p { margin-top: 14px; max-width: 32em; font-size: 19px; line-height: 1.5; font-weight: 500; }
+@media (max-width: 700px) { .duo { grid-template-columns: 1fr; gap: 56px; } }
+
+/* Palmarès */
+.palmares ol { margin-top: clamp(40px, 5vw, 90px); border-top: 1px solid #3a4449; }
+.palmares li { display: grid; grid-template-columns: 1fr minmax(200px, 23vw); gap: 20px clamp(30px, 5vw, 90px); align-items: center; padding: clamp(24px, 2.6vw, 46px) 0; border-bottom: 1px solid #3a4449; }
+.palmares .geant { display: block; font-size: clamp(50px, 8.6vw, 164px); transform: translateX(calc(var(--dx, 0) * 1vw)); }
+.palmares p { margin-top: 18px; color: #c5ced7; max-width: 44em; }
+.palmares p strong { color: #fff; }
+.palmares .photo { aspect-ratio: 3/2; overflow: hidden; clip-path: var(--coupe, none); }
+.palmares .photo img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 700px) { .palmares li { grid-template-columns: 1fr; } }
+
+/* Deauville : la longe */
+.lieu { background: #fff; }
+.lieu.pin { height: 380vh; }
+.lieu .fenetre { overflow-x: auto; overscroll-behavior-x: contain; }
+.lieu.pin .fenetre { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+.longe { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 46px); width: max-content; height: min(100vh, 900px); height: min(100svh, 900px); padding-inline: var(--marge); will-change: transform; }
+.lieu.pin .longe { height: 100%; }
+.lieu:not(.pin) .longe { height: 540px; }
+.longe > div { width: min(76vw, 780px); padding-right: 3vw; }
+.longe > div p { margin-top: 28px; }
+.longe figure { overflow: hidden; flex: none; }
+.longe figure img { height: 100%; width: auto; max-width: none; }
+.longe figure:nth-of-type(1) { height: 78%; } .longe figure:nth-of-type(2) { height: 46%; align-self: flex-end; margin-bottom: 11vh; } .longe figure:nth-of-type(3) { height: 62%; align-self: flex-start; margin-top: 11vh; } .longe figure:nth-of-type(4) { height: 50%; align-self: flex-end; margin-bottom: 11vh; } .longe figure:nth-of-type(5) { height: 78%; }
+.lieu:not(.pin) .longe figure { height: 68%; align-self: center; margin: 0; }
+
+/* Stages */
+.dates { display: grid; grid-template-columns: 1fr 1fr; gap: 30px clamp(30px, 5vw, 90px); margin-top: clamp(40px, 5vw, 84px); padding-top: 34px; border-top: 2px solid #fff; }
+.dates strong { display: block; font: 600 clamp(80px, 14.6vw, 280px)/.8 var(--titre); letter-spacing: -.035em; white-space: nowrap; }
+.dates span { display: block; margin-top: 18px; font-size: 19px; font-weight: 600; }
+.offres { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(56px, 7vw, 120px); background: #fff; color: var(--encre); }
+.offre { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(26px, 2.6vw, 48px); }
+.offre + .offre { border-left: 1px solid var(--trait); }
+.offre strong { margin: 34px 0 2px; font: 600 clamp(78px, 8vw, 150px)/.84 var(--titre); letter-spacing: -.03em; color: var(--bleu); white-space: nowrap; }
+.offre ul { flex: 1; width: 100%; margin: 26px 0 32px; }
+.offre li { padding: 12px 0; border-top: 1px solid var(--trait); line-height: 1.45; font-size: 16px; }
+.offre .btn { width: 100%; }
+@media (max-width: 960px) { .offres { grid-template-columns: 1fr; } .offre + .offre { border-left: 0; border-top: 1px solid var(--trait); } }
+@media (max-width: 560px) { .dates { grid-template-columns: 1fr; } .dates strong { font-size: 32vw; } }
+
+/* Admission : le plan de piste */
+.piste { background: var(--papier); }
+.piste.pin { height: 360vh; }
+.piste-vue { padding-block: var(--air); }
+.piste.pin .piste-vue { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 620px; padding: 0; overflow: hidden; }
+.piste .titre-piste { position: relative; z-index: 2; }
+.piste.pin .titre-piste { position: absolute; left: 0; right: 0; top: clamp(90px, 11vh, 120px); max-width: none; }
+.plan-piste { position: absolute; inset: 0; width: 100%; height: 100%; }
+.piste:not(.pin) .plan-piste { display: none; }
+.plan-piste path { fill: none; }
+.trace-fond { stroke: #c4cdd6; stroke-width: 2.5; stroke-dasharray: 3 11; stroke-linecap: round; }
+.trace { stroke: var(--bleu); stroke-width: 7; }
+.saut-plan line { stroke: #a8b6c2; stroke-width: 7; transition: stroke .4s; } .saut-plan circle { fill: #a8b6c2; transition: fill .4s; }
+.saut-plan.fait line { stroke: var(--encre); } .saut-plan.fait circle { fill: var(--encre); }
+.saut-plan text { fill: #fff; font: 600 30px var(--titre); text-anchor: middle; }
+.piste.pin .etapes li { position: absolute; width: min(21vw, 340px); opacity: .28; transition: opacity .5s; }
+.piste.pin .etapes li.fait { opacity: 1; }
+.etapes p { margin-top: 10px; line-height: 1.5; }
+.piste:not(.pin) .etapes { width: auto; margin: 44px var(--marge) 0 calc(var(--marge) + 21px); padding: 0; counter-reset: e; border-left: 5px solid var(--bleu); }
+.piste:not(.pin) .etapes li { position: relative; counter-increment: e; padding: 0 0 40px 46px; }
+.piste:not(.pin) .etapes li:last-child { padding-bottom: 0; }
+.piste:not(.pin) .etapes li::before { content: counter(e); position: absolute; left: -23px; top: -4px; width: 41px; height: 41px; border-radius: 50%; background: var(--encre); color: #fff; font: 600 24px/40px var(--titre); text-align: center; }
+
+/* Portes ouvertes, questions, fin */
+.portes { display: grid; grid-template-columns: 1.25fr 1fr; background: var(--encre); color: #fff; }
+.portes img { width: 100%; height: 100%; object-fit: cover; }
+.portes > div { align-self: center; padding: clamp(56px, 7vw, 130px) var(--marge); }
+.portes h2 { font-size: clamp(50px, 5.8vw, 112px); } .portes p { margin: 26px 0 32px; }
+.questions { display: grid; grid-template-columns: 1fr 1.7fr; gap: 44px clamp(40px, 6vw, 120px); align-items: start; }
+.questions details { border-top: 1px solid var(--trait); } .questions details:last-child { border-bottom: 1px solid var(--trait); }
+.questions summary { display: flex; justify-content: space-between; align-items: center; gap: 26px; padding: 24px 0; font-size: clamp(18px, 1.5vw, 23px); font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; }
+.questions summary::-webkit-details-marker { display: none; }
+.questions summary::after { content: ""; flex: none; width: 26px; height: 15px; border-block: 3px solid var(--bleu); transition: height .35s var(--barre); }
+.questions details[open] summary::after { height: 6px; }
+.questions summary:hover { color: var(--bleu); }
+.questions details p { padding: 0 70px 28px 0; max-width: 44em; color: var(--gris); }
+@media (max-width: 860px) { .portes, .questions { grid-template-columns: 1fr; } .questions details p { padding-right: 0; } }
+.fin { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: end; overflow: hidden; color: #fff; background: var(--encre); }
+.fin > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; }
+.fin::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #101619eb, #10161980 50%, #10161914); }
+.fin .cadre { position: relative; z-index: 1; max-width: none; padding-block: 130px clamp(36px, 6vh, 70px); }
+.fin h2 { font-size: clamp(76px, 16.4vw, 330px); line-height: .8; margin-left: -.02em; }
+.fin .cadre div { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 36px; }
+footer { padding-block: 70px 30px; }
+footer .cadre { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr 1.2fr; gap: 42px; }
+footer img { width: 220px; } footer h3 { font-size: 24px; margin-bottom: 10px; }
+footer li a { display: inline-block; padding: 7px 0; text-decoration-color: #ffffff59; text-underline-offset: 5px; }
+footer small { grid-column: 1 / -1; font-size: 15px; color: #c5ced7; }
+@media (max-width: 1000px) { footer .cadre { grid-template-columns: 1fr 1fr; } } @media (max-width: 560px) { footer .cadre { grid-template-columns: 1fr; } }
+@media (max-height: 780px) and (min-width: 1001px) { .sommaire { top: 88px; } .sommaire button { font-size: min(6vw, 9.4vh); } .fiche .chapo { font-size: 17px; } .fiche dl { margin: 14px 0 18px; } .fiche dl div { padding: 7px 0; } .pin .fiche { bottom: 24px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+<a class="passer" href="#contenu">Aller au contenu</a>
+<header id="entete"><div class="cadre">
+  <a href="#haut" aria-label="Académie Delaveau, haut de page"><img src="media/logo-bleu.png" width="720" height="297" alt=""></a>
+  <nav aria-label="Navigation principale"><a href="#formations">Nos formations</a><a href="#equipe">L’encadrement</a><a href="#resultats">Résultats</a><a href="#stages">Les stages</a><a href="#admission">Admission</a></nav>
+  <a class="btn" href="https://www.academiedelaveau.com/pre-inscription-2027-2028/">Candidater</a>
+  <button id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</div></header>
+<div id="menu" hidden>
+  <nav aria-label="Menu"><a href="#formations">Nos formations</a><a href="#equipe">L’encadrement</a><a href="#resultats">Résultats</a><a href="#deauville">Deauville</a><a href="#stages">Les stages</a><a href="#admission">Admission</a></nav>
+  <a class="btn" href="https://www.academiedelaveau.com/pre-inscription-2027-2028/">Candidater</a>
+</div>
+
+<main id="contenu">
+  <section class="ouverture" id="haut">
+    <div class="vue" id="vue">
+      <div class="plan" id="plan"><img src="media/chantilly.webp" alt="Un couple franchit un obstacle devant le château de Chantilly" fetchpriority="high"></div>
+      <h1 aria-label="L’excellence par passion">
+        <span class="mot-1 dessous" id="mot1" aria-hidden="true"><i>L’excellence</i></span>
+        <div class="plan dessus" id="plan2" aria-hidden="true"><img src="media/cavaliere.webp" alt=""><div class="sol"></div></div>
+        <span class="mot-2" id="mot2" style="z-index:3" aria-hidden="true"><i>par passion</i></span>
+      </h1>
+      <div class="rails" aria-hidden="true"><b style="--i:0"></b><b style="--i:1"></b><b style="--i:2"></b><b style="--i:3"></b><b style="--i:4"></b></div>
+    </div>
+    <div class="pied"><div class="cadre"><p class="chapo">Sport-études et stages d’excellence au Pôle International du Cheval Longines, à Deauville.</p><div><a class="btn" href="https://www.academiedelaveau.com/pre-inscription-2027-2028/">Candidater</a><a class="lien" href="#formations">Voir les formations</a></div></div></div>
+  </section>
+
+  <section class="section"><div class="cadre manifeste">
+    <h2>Former les champions de demain</h2>
+    <p class="chapo">Notre sport-études allie rigueur académique et perfectionnement équestre jusqu’au haut niveau international. Chaque jour, nous façonnons des athlètes complets.</p>
+  </div></section>
+
+  <section class="formations" id="formations" aria-label="Nos formations"><div class="scene">
+    <div class="sommaire" id="sommaire" role="group" aria-label="Choisir une formation"><button type="button">Excellence</button><button type="button">Espoir</button><button type="button">Le Lab</button></div>
+    <article class="formation"><div class="cliche"><img src="media/excellence.webp" alt="Une cavalière au galop dans le manège" style="object-position:46% 50%"></div><div class="fiche"><h2>Excellence</h2><p class="chapo">Un encadrement de haut niveau pour les confirmés : coaching quotidien, suivi en compétition et gestion de carrière.</p><dl><div><dt>Classes</dt><dd>De la 6e à la Terminale</dd></div><div><dt>Cheval</dt><dd>Votre propre cheval est requis</dd></div><div><dt>Niveau</dt><dd>Déjà acquis à l’obstacle</dd></div></dl><a class="btn" href="https://www.academiedelaveau.com/academie-delaveau/">Section Excellence</a></div></article>
+    <article class="formation"><div class="cliche"><img src="media/espoir.webp" alt="Une cavalière franchit une barre au sol" loading="lazy" style="object-position:58% 50%"></div><div class="fiche"><h2>Espoir</h2><p class="chapo">Un parcours sport-études équilibré pour construire ses fondations, entre réussite scolaire et progression équestre.</p><dl><div><dt>Classes</dt><dd>De la 6e à la Terminale</dd></div><div><dt>Cheval</dt><dd>Pas besoin d’avoir le vôtre</dd></div><div><dt>Rythme</dt><dd>5 séances par semaine</dd></div></dl><a class="btn" href="https://www.academiedelaveau.com/academie-espoir/">Section Espoir</a></div></article>
+    <article class="formation"><div class="cliche"><img src="media/lab.webp" alt="Un cavalier et son équipe au bord de la piste" loading="lazy" style="object-position:24% 50%"></div><div class="fiche"><h2>Le Lab</h2><p class="chapo">L’incubateur du haut niveau, pour ceux qui ne veulent pas s’arrêter au bac et continuer à progresser à cheval.</p><dl><div><dt>Âge</dt><dd>18 ans et plus</dd></div><div><dt>Cheval</dt><dd>Le vôtre, ou un cheval de sport à disposition</dd></div><div><dt>Places</dt><dd>12, sur projet personnalisé</dd></div></dl><a class="btn" href="https://www.academiedelaveau.com/le-lab/">Découvrir Le Lab</a></div></article>
+  </div></section>
+
+  <section class="section"><div class="cadre">
+    <h2>Excellence ou Espoir</h2>
+    <table class="compare"><thead><tr><td></td><th scope="col">Excellence</th><th scope="col">Espoir</th></tr></thead><tbody>
+      <tr><th scope="row">Public</th><td>Cavaliers propriétaires visant la performance</td><td>Cavaliers en progression, sans cheval</td></tr>
+      <tr><th scope="row">Rythme</th><td>Entraînement quotidien et préparation physique</td><td>5 séances par semaine</td></tr>
+      <tr><th scope="row">Cavalerie</th><td>Cheval propriétaire</td><td>Chevaux du Pôle mis à disposition</td></tr>
+      <tr><th scope="row">Compétitions</th><td>Plus de 25 sorties par an, coaching en piste</td><td>Concours club et régionaux</td></tr>
+      <tr><th scope="row">Encadrement</th><td>Patrice et Valentine Delaveau, Bertrand Lebarbier</td><td>Équipe pédagogique du Pôle International du Cheval, supervision de Patrice</td></tr>
+    </tbody></table>
+  </div></section>
+
+  <section class="section cursus" id="cursus"><div class="cadre">
+    <h2>Ne choisissez plus entre passion et raison</h2>
+    <div class="moities" id="moities"><img class="m1" src="media/sport.webp" alt="Un cavalier en plein saut en concours" loading="lazy" style="object-position:50% 45%"><img class="m2" src="media/lycee.webp" alt="Le lycée-collège André Maurois" loading="lazy" style="object-position:60% 50%"></div>
+    <div class="colonnes"><div><h3>Excellence sportive</h3><p>Programme intensif avec Patrice et Valentine Delaveau, Bertrand Lebarbier et d’autres intervenants : entraînement technique, préparation mentale, suivi vétérinaire.</p></div><div><h3>95 % de réussite au bac</h3><p>Partenariat avec la Cité Scolaire André Maurois : horaires aménagés, suivi personnalisé, soutien scolaire et solutions d’internat.</p></div></div>
+  </div></section>
+
+  <section id="equipe">
+    <div class="maitre bleu" id="maitre"><div class="cadre">
+      <div class="maitre-texte"><blockquote class="geant" id="citation">L’excellence n’est pas un don, c’est une exigence.</blockquote><h3>Patrice Delaveau</h3><p>Triple vice-champion du monde, coach et mentor</p><p class="chapo">« Je transmets 40 ans de haut niveau à la nouvelle génération. »</p></div>
+      <img id="patrice" src="media/patrice.webp" width="683" height="1024" alt="Patrice Delaveau, bras levés après une victoire" loading="lazy">
+    </div></div>
+    <div class="section"><div class="cadre duo">
+      <article><div class="photo"><img src="media/valentine.webp" alt="Valentine Delaveau" loading="lazy" style="object-position:50% 40%"></div><h3>Valentine Delaveau</h3><small>Coach</small><p>« La réussite naît de la confiance. Je suis là pour transformer le doute en force et la technique en instinct pur. »</p></article>
+      <article><div class="photo"><img src="media/bertrand.webp" alt="Bertrand Lebarbier à cheval" loading="lazy" style="object-position:50% 20%"></div><h3>Bertrand Lebarbier</h3><small>Coach international de dressage</small><p>« Le dressage est la poésie du mouvement. La maîtrise de soi pour la maîtrise du cheval. »</p></article>
+    </div></div>
+  </section>
+
+  <section class="section sombre palmares" id="resultats"><div class="cadre">
+    <h2>Ils sont passés par l’Académie</h2>
+    <ol>
+      <li><div><span class="geant" data-sens="1">Championne de France</span><p><strong>Zoé Aernoult</strong>, titrée en Junior et étudiante en droit.</p></div><div class="photo"><img src="media/zoe.webp" alt="Zoé Aernoult, écharpe tricolore" loading="lazy"></div></li>
+      <li><div><span class="geant" data-sens="1.8">1,10&nbsp;m à 1,30&nbsp;m</span><p><strong>Aristide Huger</strong>, du niveau 110 au Grand Prix 130 1★.</p></div><div class="photo"><img src="media/aristide.webp" alt="Aristide Huger au galop" loading="lazy"></div></li>
+      <li><div><span class="geant" data-sens="1">Ranking 1,45&nbsp;m</span><p><strong>Alexandre Gauvin</strong>, progression jusqu’au niveau Ranking 145.</p></div><div class="photo"><img src="media/alexandre.webp" alt="Alexandre Gauvin à cheval" loading="lazy" style="object-position:55% 40%"></div></li>
+      <li style="grid-template-columns:1fr"><div><span class="geant" data-sens="1.8">Cavalier pro aux USA</span><p><strong>Esteban Souchu</strong>, aujourd’hui cavalier maison pour Simon Delestre.</p></div></li>
+    </ol>
+  </div></section>
+
+  <section class="lieu" id="deauville"><div class="fenetre" id="fenetre" tabindex="-1"><div class="longe" id="longe">
+    <div><h2>Au cœur de Deauville</h2><p class="chapo">Plus qu’une école, un lieu de vie. Entre plages, planches et écuries, vivez votre passion dans un cadre unique au monde.</p></div>
+    <figure><img src="media/pole.webp" width="2048" height="1150" alt="Le Pôle International du Cheval Longines vu du ciel"></figure>
+    <figure><img src="media/reprise.webp" width="1700" height="1134" alt="Une reprise dans le manège"></figure>
+    <figure><img src="media/matin.webp" width="1500" height="1234" alt="Travail à l’obstacle tôt le matin"></figure>
+    <figure><img src="media/reconnaissance.webp" width="1300" height="866" alt="Reconnaissance du parcours à pied"></figure>
+    <figure><img src="media/paddock.webp" width="1700" height="667" alt="Chevaux au pré devant les bâtiments du Pôle"></figure>
+  </div></div></section>
+
+  <section class="section bleu" id="stages"><div class="cadre">
+    <div class="manifeste"><h2>Stages d’excellence</h2><p class="chapo">Deux séances par jour pendant les vacances d’hiver, à Deauville (Saint-Arnoult). Pour cavaliers ayant une expérience de 1,10 m minimum.</p></div>
+    <div class="dates"><div><strong>8–12</strong><span>février 2027, vacances de Paris</span></div><div><strong>22–26</strong><span>février 2027, vacances de Normandie</span></div></div>
+    <div class="offres">
+      <article class="offre"><h3>Immersion</h3><strong>169&nbsp;€</strong><p>par jour, de 2 à 4 jours</p><ul><li>2 cours par jour</li><li>Accompagnement complet par l’Académie</li><li>Hébergement de votre cheval en box</li><li>Hébergement du cavalier et repas non inclus</li></ul><a class="btn" href="https://www.academiedelaveau.com/inscription-aux-stages/">Demander une place</a></article>
+      <article class="offre"><h3>Stage Intensif</h3><strong>769&nbsp;€</strong><p>du lundi au vendredi</p><ul><li>2 séances quotidiennes, réparties entre Patrice Delaveau, Bertrand Lebarbier et Valentine Delaveau</li><li>Suivi personnalisé du cheval et du cavalier</li><li>Masterclass avec nos partenaires</li><li>Hébergement de votre cheval inclus</li></ul><a class="btn" href="https://www.academiedelaveau.com/inscription-aux-stages/">Demander une place</a></article>
+      <article class="offre"><h3>Stage Prestige</h3><strong>789&nbsp;€</strong><p>la semaine entière</p><ul><li>Le stage Intensif complet</li><li>Le week-end en plus : 2 jours d’accès au Pôle International</li><li>Même équipe d’encadrement</li><li>Masterclass avec nos partenaires</li></ul><a class="btn" href="https://www.academiedelaveau.com/inscription-aux-stages/">Demander une place</a></article>
+    </div>
+  </div></section>
+
+  <section class="piste" id="admission"><div class="piste-vue">
+    <div class="cadre titre-piste"><h2>Votre parcours commence ici</h2></div>
+    <svg class="plan-piste" id="svg" aria-hidden="true"><path class="trace-fond" id="fond"/><path class="trace" id="trace"/><g id="sauts"></g></svg>
+    <ol class="etapes cadre" id="etapes">
+      <li><h3>Candidature</h3><p>Remplissez le dossier en ligne, avec votre parcours équestre et scolaire.</p></li>
+      <li><h3>Contact</h3><p>Nous échangeons sur votre projet, vos ambitions et vos expériences.</p></li>
+      <li><h3>Décision</h3><p>En cas d’admission, nous construisons un programme avec la famille.</p></li>
+      <li><h3>Intégration</h3><p>Avant la rentrée, vous rencontrez l’équipe et les autres académiciens.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="portes"><img src="media/equipe.webp" width="1800" height="1200" alt="L’équipe et les élèves de l’Académie dans les écuries" loading="lazy"><div class="sombre"><h2>Portes ouvertes 2027</h2><p class="chapo">La date sera annoncée très prochainement. Écrivez-nous, nous vous préviendrons dès qu’elle sera fixée.</p><a class="btn clair" href="https://www.academiedelaveau.com/portes-ouvertes/">Être informé</a></div></section>
+
+  <section class="section" id="questions"><div class="cadre questions">
+    <h2>Vos questions</h2>
+    <div>
+      <details open><summary>Quelle formation correspond à mon projet&nbsp;?</summary><p>La Section Excellence pour le haut niveau, avec votre propre cheval, ou la Section Espoir pour construire vos fondations. Les deux accueillent toutes les classes, de la 6e à la Terminale.</p></details>
+      <details><summary>Je n’ai pas de cheval, puis-je candidater&nbsp;?</summary><p>Oui, la Section Espoir est conçue pour les cavaliers sans cheval propriétaire. Le Pôle International du Cheval met à disposition une cavalerie de qualité, adaptée à tous les niveaux.</p></details>
+      <details><summary>Comment s’organisent les études et l’hébergement&nbsp;?</summary><p>Le Collège et le Lycée André Maurois proposent des emplois du temps compatibles avec l’entraînement, des études surveillées et des solutions d’internat, avec un encadrement adapté.</p></details>
+      <details><summary>Quand ont lieu les prochains stages&nbsp;?</summary><p>Du 8 au 12 février 2027 (vacances de Paris) et du 22 au 26 février 2027 (vacances de Normandie).</p></details>
+    </div>
+  </div></section>
+
+  <section class="fin"><img src="media/aube.webp" alt="" loading="lazy"><div class="cadre"><h2>Il ne manque que vous</h2><div><p class="chapo">Intégrez la promotion 2027-2028.</p><a class="btn clair" href="https://www.academiedelaveau.com/pre-inscription-2027-2028/">Candidater</a><a class="lien" href="https://www.academiedelaveau.com/contactez-nous/">Nous contacter</a></div></div></section>
+</main>
+
+<footer class="sombre"><div class="cadre">
+  <img src="media/logo-blanc.png" width="720" height="297" alt="Académie Delaveau" loading="lazy">
+  <div><h3>Découvrir</h3><ul><li><a href="https://www.academiedelaveau.com/academie-delaveau/">Section Excellence</a></li><li><a href="https://www.academiedelaveau.com/academie-espoir/">Section Espoir</a></li><li><a href="https://www.academiedelaveau.com/le-lab/">Le Lab</a></li><li><a href="https://www.academiedelaveau.com/les-stages/">Les stages</a></li></ul></div>
+  <div><h3>Nous trouver</h3><p>Pôle International du Cheval Longines Deauville<br>14 avenue Ox and Bucks<br>14800 Saint-Arnoult</p></div>
+  <div><h3>Nous joindre</h3><ul><li><a href="tel:+33616017066">06 16 01 70 66</a></li><li><a href="mailto:contact@academiedelaveau.com">contact@academiedelaveau.com</a></li><li><a href="https://www.instagram.com/academie_delaveau/">Instagram</a></li><li><a href="https://www.facebook.com/AcademieDelaveau">Facebook</a></li></ul></div>
+  <small>© 2026 Académie Delaveau. <a href="https://www.academiedelaveau.com/mentions-legales/">Mentions légales</a></small>
+</div></footer>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id), tous = (s) => [...document.querySelectorAll(s)], racine = document.documentElement;
+  const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const borne = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mel = (a, b, t) => a + (b - a) * t, lisse = (t) => t * t * (3 - 2 * t);
+  const avance = (el) => borne(-el.getBoundingClientRect().top / Math.max(1, el.offsetHeight - innerHeight));
+  const entree = (el) => { const r = el.getBoundingClientRect(); return borne((innerHeight - r.top) / (innerHeight + r.height)); };
+  const proche = (el) => { const r = el.getBoundingClientRect(); return r.bottom > -80 && innerHeight + 80 > r.top; };
+  const pose = (el, nom, v) => { if (el["_" + nom] !== v) { el["_" + nom] = v; el.style.setProperty(nom, v); } };
+
+  /* Les cinq barres : p de 0 (fermé) à 1 (ouvert), décalées l'une après l'autre. */
+  function barres(p) {
+    if (p >= 1) return "none";
+    const pts = ["100% 0%"];
+    for (let i = 0; i !== 5; i++) { const x = ((1 - lisse(borne(p * 1.8 - i * .2))) * 100).toFixed(2); pts.push(`${x}% ${i * 20}%`, `${x}% ${i * 20 + 20}%`); }
+    return `polygon(${pts.join(",")},100% 100%)`;
+  }
+
+  const large = matchMedia("(min-width: 1001px) and (min-height: 600px)");
+  const formations = $("formations"), fiches = tous(".formation"), boutons = tous("#sommaire button"), lieu = $("deauville"), longe = $("longe"), piste = $("admission");
+  const haut = $("haut"), maitre = $("maitre"), moities = $("moities"), entete = $("entete"), menu = $("menu"), burger = $("burger");
+
+  /* Citation découpée en mots, éclairés au défilement */
+  const citation = $("citation");
+  if (!calme) citation.innerHTML = citation.textContent.split(" ").map((m) => `<s>${m}</s>`).join(" ");
+  const mots = tous("#citation s");
+
+  /* Plan de piste : tracé calculé à la taille de l'écran, obstacles posés perpendiculairement */
+  const NS = "http://www.w3.org/2000/svg", COLONNES = [.13, .375, .62, .865]; let longueur = 1, sauts = [], reperes = [];
+  function dessinePiste() {
+    const w = innerWidth, h = $("svg").clientHeight, crete = h * .55, creux = Math.min(h * .75, h - 224);
+    /* Quatre courbes : obstacles 1 et 3 sur les crêtes, 2 et 4 dans les creux. */
+    const pts = [[-.1, creux], [.13, crete], [.375, creux], [.62, crete], [.865, creux], [1.1, crete]];
+    const d = pts.map(([x, y], i) => { if (!i) return `M${x * w} ${y}`; const [x0, y0] = pts[i - 1], m = (x - x0) * w * .52; return `C${x0 * w + m} ${y0} ${x * w - m} ${y} ${x * w} ${y}`; }).join(" ");
+    const trace = $("trace"); [$("fond"), trace].forEach((p) => p.setAttribute("d", d));
+    longueur = trace.getTotalLength(); trace.style.strokeDasharray = longueur;
+    $("sauts").replaceChildren(); reperes = COLONNES.map((c) => { let a = 0, b = longueur; for (let k = 0; k !== 24; k++) { const m = (a + b) / 2; if (c * w > trace.getPointAtLength(m).x) a = m; else b = m; } return a / longueur; });
+    sauts = reperes.map((r, i) => {
+      const a = trace.getPointAtLength(longueur * r), b = trace.getPointAtLength(longueur * r + 2), angle = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+      const g = document.createElementNS(NS, "g"); g.setAttribute("class", "saut-plan");
+      g.innerHTML = `<g transform="translate(${a.x} ${a.y}) rotate(${angle})"><line x1="-7" x2="-7" y1="-42" y2="42"/><line x1="7" x2="7" y1="-42" y2="42"/></g><circle cx="${a.x}" cy="${a.y}" r="23"/><text x="${a.x}" y="${a.y + 10.5}">${i + 1}</text>`;
+      $("sauts").append(g);
+      const li = $("etapes").children[i]; li.style.left = borne(a.x - 24, 24, w - Math.min(w * .21, 340) - 24) + "px";
+      li.style.top = (i % 2 ? a.y + 62 : a.y - li.offsetHeight - 62) + "px";
+      return g;
+    });
+  }
+
+  function agence() {
+    const pin = large.matches && !calme;
+    [formations, lieu, piste].forEach((s) => s.classList.toggle("pin", pin));
+    longe.style.transform = ""; [...$("etapes").children].forEach((li) => { li.style.left = li.style.top = ""; });
+    $("fenetre").tabIndex = pin ? -1 : 0;
+    if (pin) dessinePiste();
+  }
+
+  boutons.forEach((b, i) => b.addEventListener("click", () => scrollTo({ top: formations.offsetTop + (formations.offsetHeight - innerHeight) * [.06, .5, .97][i], behavior: "smooth" })));
+
+  let px = 0, sx = 0;
+  haut.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") px = e.clientX / innerWidth - .5; });
+
+  function peint() {
+    const pin = formations.classList.contains("pin");
+    if (!calme && proche(haut)) {
+      const p = borne(scrollY / haut.offsetHeight); sx += (px - sx) * .06;
+      const t = `scale(${(1.02 + p * .14).toFixed(4)}) translate3d(${(-sx * 10).toFixed(2)}px,0,0)`;
+      $("plan").style.transform = t; $("plan2").style.transform = t;
+      $("mot1").style.transform = `translate3d(${(-p * 22 + sx * 1.4).toFixed(3)}vw,0,0)`; $("mot2").style.transform = `translate3d(${(p * 22 - sx * .8).toFixed(3)}vw,0,0)`;
+    }
+    if (pin && proche(formations)) {
+      const p = avance(formations) * 3;                 /* trois temps : 0-1, 1-2, 2-3 */
+      const o = [1, borne((p - .72) / .56), borne((p - 1.72) / .56)], actif = o[2] >= .5 ? 2 : o[1] >= .5 ? 1 : 0;
+      fiches.forEach((f, i) => {
+        pose(f, "--coupe", barres(o[i])); pose(f, "--zoom", (1.14 - borne((p - i + .6) / 1.8) * .12).toFixed(4));
+        const sortie = i === 2 ? 0 : o[i + 1], vu = borne(o[i] * 2.4 - 1.4) * (1 - borne(sortie * 2.4));
+        pose(f, "--vu", vu.toFixed(3)); pose(f, "--vis", vu > 0 ? "visible" : "hidden"); f.classList.toggle("actif", i === actif);
+      });
+      boutons.forEach((b, i) => b.setAttribute("aria-current", i === actif));
+    }
+    if (proche(moities)) pose(moities, "--part", calme ? 50 : mel(84, 50, lisse(borne((entree(moities) - .18) / .34))).toFixed(2));
+    if (proche(maitre) && !calme) {
+      const r = citation.getBoundingClientRect(), p = borne((innerHeight * .86 - r.top) / (innerHeight * .5 + r.height * .5));
+      mots.forEach((m, i) => pose(m, "--l", mel(.26, 1, borne(p * (mots.length + 2) - i)).toFixed(2)));
+      pose($("patrice"), "--mont", ((1 - borne(entree(maitre) * 1.9)) * 16).toFixed(2) + "%");
+    }
+    if (!calme) tous(".palmares li").forEach((li) => {
+      if (!proche(li)) return; const e = entree(li), g = li.querySelector(".geant"), ph = li.querySelector(".photo");
+      pose(g, "--dx", innerWidth > 700 ? ((1 - lisse(borne(e * 2.2))) * 9 * g.dataset.sens).toFixed(3) : 0); if (ph) pose(ph, "--coupe", barres(borne((e - .1) / .3)));
+    });
+    if (pin && proche(lieu)) longe.style.transform = `translate3d(${(-avance(lieu) * Math.max(0, longe.scrollWidth - innerWidth)).toFixed(1)}px,0,0)`;
+    if (pin && proche(piste)) {
+      const p = borne((avance(piste) - .02) / .9); $("trace").style.strokeDashoffset = (longueur * (1 - p)).toFixed(1);
+      sauts.forEach((g, i) => { const f = p >= reperes[i]; g.classList.toggle("fait", f); $("etapes").children[i].classList.toggle("fait", f); });
+    }
+    requestAnimationFrame(peint);
+  }
+
+  let dernier = scrollY;
+  const majEntete = () => { const y = scrollY; entete.classList.toggle("plein", y > innerHeight * .5); if (menu.hidden && Math.abs(y - dernier) > 6) { entete.classList.toggle("cache", y > dernier && y > 160); dernier = y; } };
+  addEventListener("scroll", majEntete, { passive: true }); majEntete();
+  const ouvre = (o) => { menu.hidden = !o; burger.setAttribute("aria-expanded", o); burger.textContent = o ? "Fermer" : "Menu"; racine.style.overflow = o ? "hidden" : ""; };
+  burger.addEventListener("click", () => ouvre(menu.hidden));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) ouvre(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { ouvre(false); burger.focus(); } });
+  large.addEventListener("change", (e) => { if (e.matches) ouvre(false); });
+
+  agence(); addEventListener("resize", agence); document.fonts.ready.then(agence);
+  requestAnimationFrame(peint);
+  setTimeout(() => racine.classList.add("pret"), 120);
+}
+</script>
+</body>
+</html>
