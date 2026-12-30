@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="rideau" aria-hidden="true"><div><p>Académie Delaveau, <span class="ville"></span></p><p class="nom"><span></span></p><p class="lat"></p></div></div>
+<div id="passage" aria-hidden="true"><img class="normandie" src="media/pole.webp" alt=""><img class="riviera" src="media/antibes.webp" alt=""><p></p></div>
 <script>{ const r = document.documentElement; r.classList.add("js");
   try { let m = null; try { m = sessionStorage.getItem("campus"); sessionStorage.removeItem("campus"); } catch (_) {} if (!m && window.name.startsWith("campus")) { m = window.name.slice(6); window.name = ""; }
     m = JSON.parse(m); if (m && m.vers === r.dataset.campus && 15000 > Date.now() - m.a && !matchMedia("(prefers-reduced-motion: reduce)").matches) { r.classList.add("arrive"); setTimeout(() => r.classList.remove("arrive"), 5000); } } catch (_) {} }</script>
@@ -50,7 +50,7 @@
 <nav class="autres" aria-label="Autres formations"><a href="section-excellence.html"><span>Cavaliers propriétaires</span>Section Excellence</a><a href="section-espoir.html"><span>Sans cheval propriétaire</span>Section Espoir</a><a href="le-lab.html"><span>Après le bac</span>Le Lab</a></nav>
 </main>
 
-<nav class="portes-campus" aria-label="Les deux campus"><a href="index.html" data-vers="normandie" aria-current="true"><small><span>Deauville, depuis 2019</span><span>49°21′ N</span></small><span><strong>Normandie</strong><em>Vous êtes ici</em></span></a><a href="french-riviera.html" data-vers="riviera"><small><span>Biot, rentrée de septembre 2027</span><span>43°37′ N</span></small><span><strong>Côte d’Azur</strong><em>Voir ce campus</em></span></a></nav>
+<nav class="portes-campus" aria-label="Les deux campus"><a href="index.html" data-vers="normandie" aria-current="true"><img src="media/pole.webp" alt="" loading="lazy"><small><span>Deauville, depuis 2019</span></small><span><strong>Normandie</strong><em>Vous êtes ici</em></span></a><a href="french-riviera.html" data-vers="riviera"><img src="media/large.webp" alt="" loading="lazy"><small><span>Biot, rentrée de septembre 2027</span></small><span><strong>Côte d’Azur</strong><em>Voir ce campus</em></span></a></nav>
 
 <footer class="sombre"><div class="cadre">
   <img src="media/logo-blanc.png" width="720" height="297" alt="Académie Delaveau" loading="lazy">

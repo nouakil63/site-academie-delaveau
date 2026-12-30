@@ -11,9 +11,13 @@ Mélange des directions A (`maquettes/2027`) et C (`maquettes/2027-c`). Cinq pag
 
 ## French Riviera (`french-riviera.html`)
 
-Le campus Côte d'Azur dans la même direction, avec `riviera.css` et `riviera.js` en plus des fichiers communs.
+Le campus Côte d'Azur dans la même direction, avec `riviera.css` et `riviera.js` en plus des fichiers communs. Une règle visuelle : les chevaux et les visages restent en noir et blanc, la Méditerranée est en couleur.
 
-- **Ouverture** : le même saut, devant une affiche dessinée en CSS (ciel, soleil, mer en cinq barres). Il n'existe encore aucune photo du campus : rien ici ne montre Biot, et la photo de la fin est légendée « en Normandie ».
-- **Passage d'un campus à l'autre** (`campus.js`, sélecteur de l'en-tête et portes du pied de page) : le rideau des premières maquettes French Riviera (branche `claude/clever-fermi-ck45ef`), mêmes durées et mêmes sens, latitude qui défile. Il part de toutes les pages.
-- **Couleurs** : azur `#0b76c8` et sable `#f3ddb0`, repris eux aussi de ces maquettes, à côté du bleu de l'Académie.
-- **Textes** : repris de la page French Riviera de cette même branche. Le formulaire est une maquette, il n'envoie rien.
+- **Ouverture** : le même saut que sur l'accueil, puis les cinq barres ouvrent la vue d'Antibes derrière le couple.
+- **Passage d'un campus à l'autre** (`campus.js`, sélecteur de l'en-tête et portes du pied de page) : les cinq mêmes barres ouvrent la photo du campus d'arrivée, puis repartent sur la nouvelle page. Il part de toutes les pages.
+- **Textes** : repris de la page French Riviera de la branche `claude/clever-fermi-ck45ef`. Le formulaire est une maquette, il n'envoie rien.
+- **Photos de la Côte d'Azur** : elles ne montrent ni la Mouratoglou Academy ni les écuries, et le disent. Licence Unsplash (usage commercial permis), étalonnées en bleu.
+  - `antibes.webp` : Kyle Spencer, https://unsplash.com/photos/Mg0WGgCuvKk
+  - `remparts.webp` : Jane Ackerley, https://unsplash.com/photos/WiN6Az_8cGQ
+  - `pin.webp` : Anthony Salerno, https://unsplash.com/photos/f_gJ1Hof7rs
+  - `large.webp` : Rich Martello, https://unsplash.com/photos/_mRX2RdATsI
