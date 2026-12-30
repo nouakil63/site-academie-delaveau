@@ -8,4 +8,4 @@ Une seule page défilante, `index.html`. La barre du bas choisit l'ouverture (3 
 - **I La mosaïque** : photos et infos assemblées, ouvertes par les cinq barres.
 - **J Le plein cadre** : une photo plein écran par info, les cinq barres suivent le défilement.
 
-Les propositions A à E (tableau, questions, parcours, deux lieux, déroulé) ont été refusées ; elles restent dans l'historique git. L'adresse garde le choix (`#6J`, `#3G`…). Les infos viennent de la page French Riviera du site. Photos Unsplash, auteurs dans `../2027-d/README.md` ; portrait de Patrice Delaveau repris du site. `film.mp4` : source et droits à confirmer.
+Les propositions A à E (tableau, questions, parcours, deux lieux, déroulé) ont été refusées ; elles restent dans l'historique git. L'adresse garde le choix (`#6J`, `#3G`…). Les infos viennent de la page French Riviera du site. Photos Unsplash, auteurs dans `../2027-d/README.md`, sauf `jardin` (saut sur terrain fleuri) et `mer`, dont l'auteur reste à retrouver avant tout usage réel. Portrait de Patrice Delaveau repris du site. `film.mp4` : source et droits à confirmer.
