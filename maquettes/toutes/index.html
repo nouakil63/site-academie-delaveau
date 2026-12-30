@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Toutes les maquettes, Académie Delaveau</title>
+<meta name="claude:search" content="Catalogue de toutes les maquettes du nouveau site de l'Académie Delaveau : site complet, page French Riviera, ouvertures et section 2. Chaque vignette ouvre la maquette animée. Un filtre trie par statut : à choisir, retenue, non tranchée, écartée. Bleu, blanc et encre, grandes capitales condensées.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bleu:#0050a1;--encre:#101619;--gris:#56616a;--trait:#d5dbe1}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px}
+body{margin:0;color-scheme:light;background:#fff;color:var(--encre);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;text-transform:uppercase;line-height:1;text-wrap:balance}
+a{color:inherit}p{margin:0}.l{max-width:1360px;margin:auto;padding-inline:clamp(16px,4vw,56px)}
+:focus-visible{outline:3px solid #7fb2ea;outline-offset:3px}
+header{background:var(--bleu);color:#fff}
+header .l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(28px,4vw,52px)}
+header img.logo{width:120px;display:block;margin-bottom:clamp(28px,5vw,64px)}
+h1{font-size:clamp(52px,7.4vw,112px);line-height:.92}
+header p{margin-top:18px;max-width:38ch}
+.une{display:block;text-decoration:none}.une img{display:block;width:100%}.une span{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;color:var(--encre);padding:14px 18px;font-weight:600}
+.une u{color:var(--bleu);text-underline-offset:4px}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--trait)}
+nav .l{display:flex;gap:4px;overflow-x:auto;padding-block:10px}
+button{flex:none;min-height:44px;padding:0 16px;border:0;background:none;font:600 15px Manrope,system-ui,sans-serif;color:var(--encre);cursor:pointer}
+button[aria-pressed=true]{background:var(--bleu);color:#fff}button:not([aria-pressed=true]):hover{background:#e8f0f9}
+section{padding-block:clamp(44px,6vw,80px) 0}main{padding-bottom:96px}
+h2{font-size:clamp(36px,4.6vw,60px);color:var(--bleu)}
+.serie{margin-top:32px}.serie+.serie{margin-top:52px}
+.tete{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding-bottom:14px}
+h3{font-size:26px}.tete p,.carte p{color:var(--gris);font-size:15px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:30px 22px}
+.site .grille{grid-template-columns:repeat(4,minmax(0,1fr))}.site .carte:first-child{grid-column:span 2;grid-row:span 2}
+.site .carte:not(:first-child) p{display:none}
+.carte>a{display:block;text-decoration:none}.vue{display:block;overflow:hidden;background:#e8edf2;border:1px solid var(--trait)}
+.vue img{display:block;width:100%;height:auto;aspect-ratio:16/9.25;object-fit:cover;object-position:top;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.carte>a:hover img{transform:scale(1.035)}
+.nom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-weight:600;font-size:17px}
+.carte>a:hover b{color:var(--bleu)}b{font-weight:600}
+.etat{flex:none;font-size:13px;padding:4px 9px;line-height:1.3;border:1px solid var(--trait);color:var(--gris)}
+.etat.choisir{background:var(--bleu);border-color:var(--bleu);color:#fff}.etat.retenue{border-color:var(--bleu);color:var(--bleu)}
+.avec{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;font-size:15px;color:var(--gris)}.avec a{color:var(--bleu);padding:10px 8px;text-underline-offset:4px}
+[hidden]{display:none!important}
+@media(max-width:900px){header .l{grid-template-columns:minmax(0,1fr)}header img.logo{margin-bottom:28px}.site .grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.site .carte .nom{flex-direction:column;align-items:flex-start;gap:6px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.vue img{transition:none}}
+</style></head><body>
+<header><div class="l"><div><img class="logo" src="logo-blanc.png" alt="Académie Delaveau"><h1>Toutes les maquettes</h1><p>Nouveau site, du 21 au 30 décembre 2026. Cliquez sur une image pour ouvrir la maquette animée.</p></div>
+<a class="une" href="sections-2/index.html#6J"><img src="vignettes/sJ.webp" alt="Section 2, le plein cadre"><span>Section 2 de French Riviera : cinq propositions à départager <u>Ouvrir</u></span></a></div></header>
+<nav aria-label="Filtrer par statut"><div class="l" id="filtres"></div></nav>
+<main class="l" id="tout"></main>
+<script>{
+const ETATS={choisir:"À choisir",retenue:"Retenue",attente:"Non tranchée",ecartee:"Écartée"};
+// [vignette, adresse, nom, statut, description]
+const site=(d,etat,desc)=>[[d+"-index",d+"/index.html","Accueil",etat,desc],[d+"-section-excellence",d+"/section-excellence.html","Excellence",etat],[d+"-section-espoir",d+"/section-espoir.html","Espoir",etat],[d+"-le-lab",d+"/le-lab.html","Le Lab",etat],[d+"-les-stages",d+"/les-stages.html","Les stages",etat]];
+const sec=(d,l,nom,etat,desc)=>["s"+l,d+"/index.html#6"+l,l+". "+nom,etat,desc,d+"/index.html#"];
+const PARTIES=[
+["French Riviera, section 2",[
+ ["Deuxième série, par la photo","30 décembre",[sec("sections-2","F","La galerie","choisir","Les photos défilent de côté."),sec("sections-2","G","Les portes","choisir","Six volets, un par information."),sec("sections-2","H","Le grand écran","choisir","L’image s’agrandit au défilement."),sec("sections-2","I","La mosaïque","choisir","Photos et informations en damier."),sec("sections-2","J","Le plein cadre","choisir","Une photo plein écran par information.")]],
+ ["Première série, par le texte","30 décembre",[sec("sections-1","A","Le tableau","ecartee","Les informations en lignes."),sec("sections-1","B","Les questions","ecartee","Questions qui s’ouvrent."),sec("sections-1","C","Le parcours","ecartee","Le tracé relie les informations."),sec("sections-1","D","Les deux lieux","ecartee","Étudier d’un côté, monter de l’autre."),sec("sections-1","E","Le déroulé","ecartee","Une information à la fois.")]]]],
+["French Riviera, ouverture",[["Six propositions","30 décembre",[
+ ["o3","ouvertures/index.html#3","3. Le film","retenue","La vidéo du saut en plein écran."],["o4","ouvertures/index.html#4","4. Les volets","retenue","Trois photos en bandes verticales."],["o6","ouvertures/index.html#6","6. La profondeur","retenue","Le cheval passe devant le titre."],
+ ["o1","ouvertures/index.html#1","1. Les barres","ecartee","Cinq barres découvrent la photo."],["o2","ouvertures/index.html#2","2. Le saut","ecartee","Le couple saute par-dessus le nom."],["o5","ouvertures/index.html#5","5. La trace","ecartee","La ligne dessine l’obstacle."]]]]],
+["French Riviera, page entière",[
+ ["Versions du 30 décembre","de la plus récente à la plus ancienne",[["riviera-3","d/french-riviera.html","Version 3, en couleur","ecartee","Aplats de couleur, photos de concours."],["riviera-2","riviera-2/french-riviera.html","Version 2, les cinq barres","ecartee","Transition en cinq barres, plus de texte."],["riviera-1","riviera-1/french-riviera.html","Version 1, le rideau","ecartee","Transition en rideau, mer dessinée."]]],
+ ["Version du 21 décembre","",[["dec-riviera","decembre/french-riviera.html","En français","attente","Ouverture vidéo sombre."],["dec-riviera-en","decembre/french-riviera-en.html","En anglais","attente","La même page, traduite."]]]]],
+["Site complet",[
+ ["D. Le saut et le tracé","direction actuelle, 30 décembre",site("d","retenue","Le mélange de A et de C, avec le passage Normandie, Côte d’Azur."),1],
+ ["C. Le tracé","30 décembre, base de la D",site("c","retenue","Typographie géante et ligne de parcours, aux couleurs de l’Académie."),1],
+ ["Premières pistes, accueil seul","",[["b","b/index.html","B. Une journée","ecartee","30 décembre. Du matin au soir au Pôle."],["a","a/index.html","A. Le saut","ecartee","30 décembre. Le saut décomposé au défilement."],["dec","decembre/index.html","Nouvelle direction","attente","21 décembre. Ouverture vidéo sombre."]]]]]];
+const carte=([v,u,n,e,d,base])=>`<article class="carte" data-e="${e}"><a href="${u}"><span class="vue"><img src="vignettes/${v}.webp" width="880" height="509" loading="lazy" alt=""></span><span class="nom"><b>${n}</b><span class="etat ${e}">${ETATS[e]}</span></span></a>${d?`<p>${d}</p>`:""}${base&&e==="choisir"?`<div class="avec">Après l’ouverture ${[3,4,6].map(o=>`<a href="${base}${o}${v[1]}" aria-label="${n}, après l’ouverture ${o}">${o}</a>`).join("")}</div>`:""}</article>`;
+const tout=document.getElementById("tout"),filtres=document.getElementById("filtres");
+tout.innerHTML=PARTIES.map(([t,series])=>`<section><h2>${t}</h2>${series.map(([n,q,c,s])=>`<div class="serie${s?" site":""}"><div class="tete"><h3>${n}</h3><p>${q}</p></div><div class="grille">${c.map(carte).join("")}</div></div>`).join("")}</section>`).join("");
+const cartes=[...tout.querySelectorAll(".carte")];
+filtres.innerHTML=[["tout","Toutes"],["choisir","À choisir"],["retenue","Retenues"],["attente","Non tranchées"],["ecartee","Écartées"]].map(([k,n])=>`<button type="button" id="f-${k}" data-k="${k}" aria-pressed="${k==="tout"}">${n} (${k==="tout"?cartes.length:cartes.filter(c=>c.dataset.e===k).length})</button>`).join("");
+filtres.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;
+ for(const x of filtres.children)x.setAttribute("aria-pressed",x===b);
+ for(const c of cartes)c.hidden=k!=="tout"&&c.dataset.e!==k;
+ for(const g of tout.querySelectorAll(".serie,section"))g.hidden=!g.querySelector(".carte:not([hidden])");
+ if(scrollY>tout.offsetTop-70)scrollTo(0,tout.offsetTop-66);});
+}</script></body></html>
