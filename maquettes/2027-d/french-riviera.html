@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Académie Delaveau French Riviera</title>
-<meta name="claude:search" content="Maquette de la page French Riviera de l'Académie Delaveau : ouverture à Biot en septembre 2027. Un couple saute sur fond bleu, puis cinq barres ouvrent la Méditerranée derrière lui. Les lieux, les disciplines, l'encadrement et une demande d'informations. Les mêmes barres font passer du campus Normandie au campus Côte d'Azur.">
+<meta name="claude:search" content="Maquette de la page French Riviera de l'Académie Delaveau, en couleur et presque sans texte : un saut sur fond bleu, cinq barres qui ouvrent les photos de concours, Monaco et Gassin, les disciplines, les lieux, l'encadrement et une demande d'informations.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,12 +21,12 @@
 <header id="entete" class="sur-fonce"><div class="cadre">
   <a class="logo" href="#haut" aria-label="Académie Delaveau French Riviera, haut de page"><img src="media/logo-bleu.png" width="720" height="297" alt=""><img src="media/logo-blanc.png" width="720" height="297" alt=""></a>
   <nav class="campus" aria-label="Choisir le campus"><a href="index.html" data-vers="normandie">Normandie</a><a href="french-riviera.html" data-vers="riviera" aria-current="true">Côte d’Azur</a></nav>
-  <nav aria-label="Navigation principale"><a href="#academie">L’Académie</a><a href="#lieux">Les lieux</a><a href="#encadrement">L’encadrement</a><a href="#deauville">Depuis Deauville</a></nav>
+  <nav aria-label="Navigation principale"><a href="#concours">Les concours</a><a href="#lieux">Les lieux</a><a href="#encadrement">L’encadrement</a></nav>
   <a class="btn" href="#demande">Demander des informations</a>
   <button id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </div></header>
 <div id="menu" hidden>
-  <nav aria-label="Menu"><a href="#academie">L’Académie</a><a href="#lieux">Les lieux</a><a href="#encadrement">L’encadrement</a><a href="#deauville">Depuis Deauville</a></nav>
+  <nav aria-label="Menu"><a href="#concours">Les concours</a><a href="#lieux">Les lieux</a><a href="#encadrement">L’encadrement</a></nav>
   <a class="btn" href="#demande">Demander des informations</a>
 </div>
 
@@ -34,48 +34,40 @@
   <section class="ouverture" id="haut"><div class="ouverture-vue">
     <div class="vue">
       <h1 aria-label="Académie Delaveau French Riviera"><span class="mot-1" aria-hidden="true"><i>French</i></span><span class="mot-2" id="mot2" aria-hidden="true"><i>Riviera</i></span></h1>
-      <div class="monde" id="monde" aria-hidden="true"><img class="plein-cadre" src="media/antibes.webp" alt="" fetchpriority="high"><div class="sol"></div><span class="mot-1">French</span></div>
-      <img class="echo" src="media/couple-saut.webp" alt=""><img class="echo" src="media/couple-saut.webp" alt="">
-      <img id="couple" src="media/couple-saut.webp" width="881" height="627" alt="Une cavalière et son cheval en plein saut" fetchpriority="high">
-      <p class="credit" id="credit">Antibes, commune voisine de Biot</p>
+      <div class="eclat" id="eclat" aria-hidden="true"></div>
+      <div class="monde" id="monde"><picture><source media="(max-aspect-ratio: 1/1)" srcset="media/grand-prix-p.webp"><img class="plein-cadre" src="media/grand-prix.webp" alt="Un couple franchit une barre bleue et blanche en concours"></picture></div>
+      <img class="echo" src="media/cavalier-saut.webp" alt=""><img class="echo" src="media/cavalier-saut.webp" alt="">
+      <img id="couple" src="media/cavalier-saut.webp" alt="Un cavalier et son cheval en plein saut" fetchpriority="high">
     </div>
-    <div class="pied"><div class="cadre"><p class="chapo">Rentrée de septembre 2027 à Biot. Un sport-études équestre international, du collège au lycée.</p><div><a class="btn" href="#demande">Demander des informations</a><a class="lien" href="#academie">Découvrir l’Académie</a></div></div></div>
+    <div class="pied"><div class="cadre"><p class="chapo">Biot, septembre 2027</p><div><a class="btn" href="#demande">Demander des informations</a></div></div></div>
   </div></section>
 
-  <section class="promesse" id="academie"><div class="cadre"><h2><span>La même passion.</span> <span>La même exigence.</span> <span>De nouveaux horizons.</span></h2>
-    <div class="suite"><p class="chapo">Pour de jeunes cavaliers, français et internationaux, qui portent un projet tourné vers la compétition et le haut niveau, sans rien céder sur leurs études.</p><p class="chapo">L’académie reste à taille humaine : chaque cavalier bénéficie d’un accompagnement sportif individualisé.</p></div></div></section>
-  <section class="section sans-haut"><div class="cadre"><dl class="faits"><div><dt>Ouverture</dt><dd>Septembre 2027</dd></div><div><dt>Niveaux</dt><dd>Collège et lycée</dd></div><div><dt>Cursus scolaire</dt><dd>Français ou américain</dd></div><div><dt>Vie sur place</dt><dd>Internat sur le campus</dd></div></dl></div></section>
+  <section class="essentiel" id="academie"><h2><span>Collège, lycée</span> <span>Français, américain</span> <span>Internat sur place</span></h2></section>
 
-  <section class="lieux" id="lieux" aria-label="Les lieux"><div class="lieux-vue">
-    <div class="couche"><img src="media/remparts.webp" alt="Les remparts d’Antibes et les Alpes enneigées" loading="lazy"><small>Photo : Antibes</small><div class="texte"><div><p class="situe">Étudier et vivre</p><h3><span>Mouratoglou</span> <span>Academy</span></h3></div><div><p>Les cavaliers suivent leur scolarité et vivent en internat sur le campus, à Biot. Deux cursus sont proposés : français ou américain.</p></div></div></div>
-    <div class="couche"><img src="media/pin.webp" alt="La mer et les montagnes sous un pin, sur la Côte d’Azur" loading="lazy"><small>Photo : Côte d’Azur</small><div class="texte"><div><p class="situe">Monter</p><h3><span>Écuries de</span> <span>Fleur Picasso</span></h3></div><div><p>Un coach est présent sur place au quotidien.</p><p>Une navette relie le campus et les écuries.</p></div></div></div>
-    <div class="fil" id="fil"><i></i></div>
+  <section class="concours" id="concours" aria-label="Les grands concours de la Côte"><div class="concours-vue">
+    <div class="couche"><div><img src="media/monaco.webp" alt="Le port de Monaco" loading="lazy"><h3>Monaco</h3></div></div>
+    <div class="couche"><i></i><div><picture><source media="(max-aspect-ratio: 1/1)" srcset="media/oxer-p.webp"><img src="media/oxer.webp" alt="Une cavalière franchit un oxer en concours" loading="lazy"></picture></div></div>
+    <div class="couche"><i></i><div><img src="media/golfe.webp" alt="Saint-Tropez et son golfe" loading="lazy"><h3>Gassin</h3><small>Photo : golfe de Saint-Tropez</small></div></div>
+    <div class="couche"><i></i><div><picture><source media="(max-aspect-ratio: 1/1)" srcset="media/vitesse-p.webp"><img src="media/vitesse.webp" alt="Un couple saute à pleine vitesse" loading="lazy"></picture></div></div>
   </div></section>
 
-  <section class="disciplines"><div class="cadre"><h2>Trois disciplines, une même exigence</h2></div>
-    <div class="passage saut" data-sens="1"><img src="media/couple-saut.webp" alt="" loading="lazy"><b>Obstacle</b></div>
-    <div class="passage droite" data-sens="-1"><img src="media/couple-lab.webp" alt="" loading="lazy"><b>Dressage</b></div>
-    <div class="passage long" data-sens="1"><img src="media/couple-excellence.webp" alt="" loading="lazy"><b>Sur le plat</b></div>
+  <section class="disciplines" aria-label="Les disciplines">
+    <div class="course turquoise" data-sens="1"><img src="media/cavalier-obstacle.webp" alt="" loading="lazy"><b>Obstacle</b></div>
+    <div class="course corail droite" data-sens="-1"><img src="media/cavalier-dressage.webp" alt="" loading="lazy"><b>Dressage</b></div>
+    <div class="course soleil long" data-sens="1"><img src="media/cavalier-plat.webp" alt="" loading="lazy"><b>Sur le plat</b></div>
   </section>
 
-  <section class="encadrement" id="encadrement"><div class="cadre patron"><div><blockquote class="geant" data-parole>L’excellence n’est pas un don, c’est une exigence.</blockquote><h3>Patrice Delaveau</h3><p>Triple vice-champion du monde, saut d’obstacles</p><p class="chapo">« Je transmets 40 ans de haut niveau à la nouvelle génération. »</p></div><img src="media/patrice.webp" width="683" height="1024" alt="Patrice Delaveau, bras levés après une victoire" loading="lazy"></div>
-    <div class="cadre"><div class="equipiers">
-      <article><div class="photo" data-barres><img src="media/bertrand.webp" alt="Bertrand Lebarbier à cheval" loading="lazy" style="object-position:50% 20%"></div><h3>Bertrand Lebarbier</h3><small>Dressage et travail sur le plat</small><p>Coach international de dressage, il dirige le dressage et le travail sur le plat.</p></article>
-      <article><div class="photo" data-barres><img src="media/valentine.webp" alt="Valentine Delaveau" loading="lazy" style="object-position:50% 40%"></div><h3>Valentine Delaveau</h3><small>Cavalière internationale et coach</small><p>Cavalière professionnelle, elle partage son expérience de la compétition internationale.</p></article>
-      <article class="permanent"><h3>Un coach permanent</h3><p>Présent sur place, il assure l’accompagnement quotidien des cavaliers.</p></article>
-    </div></div></section>
+  <section class="campus-cote" id="lieux" aria-label="Les lieux">
+    <article><img src="media/remparts.webp" alt="Les remparts d’Antibes et les Alpes enneigées" loading="lazy"><div><h2>Étudier</h2><p>Mouratoglou Academy, Biot</p></div></article>
+    <article><img src="media/pin.webp" alt="La mer sous un pin, sur la Côte d’Azur" loading="lazy"><div><h2>Monter</h2><p>Écuries de Fleur Picasso</p></div></article>
+  </section>
 
-  <section class="section"><div class="cadre"><h2>Ce qui ne change pas</h2><ul class="quatre">
-    <li><h3>Excellence</h3><p>Le même niveau d’exigence en selle et en classe.</p></li>
-    <li><h3>Transmission</h3><p>L’expérience du haut niveau, transmise par ceux qui l’ont vécue.</p></li>
-    <li><h3>Performance</h3><p>Un projet sportif construit pour la compétition.</p></li>
-    <li><h3>Respect du cheval</h3><p>Le cheval est un partenaire : son bien-être guide chaque décision.</p></li>
-  </ul></div></section>
+  <section class="encadrement" id="encadrement">
+    <div class="patron"><div><blockquote data-parole>L’excellence n’est pas un don, c’est une exigence.</blockquote><h3>Patrice Delaveau</h3><p>Triple vice-champion du monde</p></div><img src="media/patrice-couleur.webp" alt="Patrice Delaveau, bras levés après une victoire" loading="lazy"></div>
+    <div class="equipe"><article class="turquoise"><img src="media/bertrand-gris.webp" alt="Bertrand Lebarbier à cheval" loading="lazy"><div><h3>Bertrand Lebarbier</h3><p>Dressage et plat</p></div></article><article class="soleil"><img src="media/valentine.webp" alt="Valentine Delaveau" loading="lazy"><div><h3>Valentine Delaveau</h3><p>Cavalière internationale et coach</p></div></article></div>
+  </section>
 
-  <section id="deauville"><div class="bande"><img src="media/matin.webp" alt="Travail à l’obstacle tôt le matin" loading="lazy"></div><p class="legende">À l’entraînement avec l’Académie Delaveau, en Normandie.</p>
-    <div class="section"><div class="cadre manifeste"><h2>Depuis 2019 à Deauville</h2><div><p class="chapo">French Riviera prolonge le travail mené au Pôle International du Cheval Longines, où l’Académie forme des cavaliers sur les plans sportif et scolaire.</p><ul class="puces"><li>Zoé Aernoult<p>Championne de France Junior, étudiante en droit</p></li><li>Aristide Huger<p>Du niveau 1,10 m au Grand Prix 1,30 m</p></li><li>Esteban Souchu<p>Cavalier professionnel aux États-Unis</p></li></ul><a class="btn" style="margin-top:28px" href="index.html" data-vers="normandie">Voir le campus de Normandie</a></div></div></div></section>
-
-  <section class="section demande" id="demande"><div class="cadre"><div><h2>Demander des informations</h2><p class="chapo">Présentez-nous le cavalier et son projet pour la rentrée de septembre 2027. Nous vous répondrons personnellement.</p><p><a class="lien" href="tel:+33616017066">06 16 01 70 66</a><br><a class="lien" href="mailto:contact@academiedelaveau.com">contact@academiedelaveau.com</a></p></div><form id="demande-form"><div><label for="prenom">Prénom du cavalier</label><input id="prenom" name="prenom" type="text" required></div><div><label for="nom">Nom du cavalier</label><input id="nom" name="nom" type="text" required></div><div><label for="classe">Classe à la rentrée 2027</label><select id="classe" name="classe"><option value="">Choisir</option><option>6e (Grade 6)</option><option>5e (Grade 7)</option><option>4e (Grade 8)</option><option>3e (Grade 9)</option><option>Seconde (Grade 10)</option><option>Première (Grade 11)</option><option>Terminale (Grade 12)</option></select></div><div><label for="cursus">Cursus scolaire souhaité</label><select id="cursus" name="cursus"><option value="">Choisir</option><option>Français</option><option>Américain</option><option>À définir ensemble</option></select></div><div><label for="niveau">Niveau en compétition</label><input id="niveau" name="niveau" type="text" ></div><div><label for="cheval">A-t-il son propre cheval ?</label><select id="cheval" name="cheval"><option value="">Choisir</option><option>Oui</option><option>Non</option></select></div><div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div><div><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div><div class="large"><label for="projet">Le projet du cavalier, vos questions</label><textarea id="projet" name="projet" rows="3"></textarea></div><label class="large accord"><input type="checkbox" required><span>J’accepte que l’Académie Delaveau utilise ces informations pour répondre à ma demande.</span></label><div class="large"><button class="btn" type="submit">Envoyer ma demande</button><output id="retour" role="status"></output></div></form></div></section>
+  <section class="section demande" id="demande"><div class="cadre"><div><h2>Rejoindre French Riviera</h2><p><a class="lien" href="tel:+33616017066">06 16 01 70 66</a></p></div><form id="demande-form"><div><label for="prenom">Prénom du cavalier</label><input id="prenom" name="prenom" type="text" required></div><div><label for="nom">Nom du cavalier</label><input id="nom" name="nom" type="text" required></div><div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div><div><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div><div class="large"><label for="projet">Classe, niveau, projet</label><textarea id="projet" name="projet" rows="2"></textarea></div><label class="large accord"><input type="checkbox" required><span>J’accepte d’être recontacté par l’Académie Delaveau.</span></label><div class="large"><button class="btn" type="submit">Envoyer ma demande</button><output id="retour" role="status"></output></div></form></div></section>
 </main>
 
 <nav class="portes-campus" aria-label="Les deux campus"><a href="index.html" data-vers="normandie"><img src="media/pole.webp" alt="" loading="lazy"><small><span>Deauville, depuis 2019</span></small><span><strong>Normandie</strong><em>Voir ce campus</em></span></a><a href="french-riviera.html" data-vers="riviera" aria-current="true"><img src="media/large.webp" alt="" loading="lazy"><small><span>Biot, rentrée de septembre 2027</span></small><span><strong>Côte d’Azur</strong><em>Vous êtes ici</em></span></a></nav>
@@ -86,7 +78,7 @@
   <div><h3>Deauville</h3><p>Pôle International du Cheval Longines Deauville<br>14 avenue Ox and Bucks<br>14800 Saint-Arnoult</p></div>
   <div><h3>Nous joindre</h3><ul><li><a href="tel:+33616017066">06 16 01 70 66</a></li><li><a href="mailto:contact@academiedelaveau.com">contact@academiedelaveau.com</a></li><li><a href="https://www.instagram.com/academie_delaveau/">Instagram</a></li><li><a href="https://www.facebook.com/AcademieDelaveau">Facebook</a></li></ul></div>
   <small>© 2026 Académie Delaveau. <a href="https://www.academiedelaveau.com/mentions-legales/">Mentions légales</a></small>
-</div><p class="cadre credits">Photos de la Côte d’Azur : Kyle Spencer, Jane Ackerley, Anthony Salerno et Rich Martello, sur Unsplash.</p></footer>
+</div><p class="cadre credits">Photos : Daniel Schuh, David Vives, bapt, Kyle Spencer, Jane Ackerley, Anthony Salerno et Rich Martello, sur Unsplash. Images d’illustration.</p></footer>
 
 <script src="commun.js"></script>
 <script src="campus.js"></script>

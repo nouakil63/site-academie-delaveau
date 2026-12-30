@@ -11,13 +11,17 @@ Mélange des directions A (`maquettes/2027`) et C (`maquettes/2027-c`). Cinq pag
 
 ## French Riviera (`french-riviera.html`)
 
-Le campus Côte d'Azur dans la même direction, avec `riviera.css` et `riviera.js` en plus des fichiers communs. Une règle visuelle : les chevaux et les visages restent en noir et blanc, la Méditerranée est en couleur.
+Le campus Côte d'Azur en couleur et presque sans texte, avec `riviera.css` et `riviera.js` en plus des fichiers communs. Le bleu de l'Académie reste la base ; soleil `#ffc62e`, corail `#ff6b4a` et turquoise `#19b8cc` sont réservés à ce campus.
 
-- **Ouverture** : le même saut que sur l'accueil, puis les cinq barres ouvrent la vue d'Antibes derrière le couple.
-- **Passage d'un campus à l'autre** (`campus.js`, sélecteur de l'en-tête et portes du pied de page) : les cinq mêmes barres ouvrent la photo du campus d'arrivée, puis repartent sur la nouvelle page. Il part de toutes les pages.
-- **Textes** : repris de la page French Riviera de la branche `claude/clever-fermi-ck45ef`. Le formulaire est une maquette, il n'envoie rien.
-- **Photos de la Côte d'Azur** : elles ne montrent ni la Mouratoglou Academy ni les écuries, et le disent. Licence Unsplash (usage commercial permis), étalonnées en bleu.
-  - `antibes.webp` : Kyle Spencer, https://unsplash.com/photos/Mg0WGgCuvKk
-  - `remparts.webp` : Jane Ackerley, https://unsplash.com/photos/WiN6Az_8cGQ
-  - `pin.webp` : Anthony Salerno, https://unsplash.com/photos/f_gJ1Hof7rs
-  - `large.webp` : Rich Martello, https://unsplash.com/photos/_mRX2RdATsI
+- **Transition** : les cinq barres partout, précédées d'un liseré de couleur. Entre les deux campus (`campus.js`), elles ouvrent la photo du campus d'arrivée.
+- **Concours** : Monaco et Gassin alternent avec des photos de saut. Les chevaux ne sont jamais incrustés devant ces lieux : ce serait une fausse photo.
+- **À remplacer** : aucune photo libre de cavaliers à Monaco ou à Gassin n'a été trouvée. Les photos de concours sont des images d'illustration, sans lieu indiqué par leur auteur ; la vue sous « Gassin » est le golfe de Saint-Tropez. Il faut les photos de l'Académie, ou celles des photographes officiels avec leur accord.
+- **Formulaire** : maquette, il n'envoie rien.
+- **Photos**, licence Unsplash (usage commercial permis) :
+  - `grand-prix`, `oxer`, `vitesse`, `cavalier-saut`, `cavalier-obstacle` : Daniel Schuh, https://unsplash.com/photos/VYxz5UvKkjg, https://unsplash.com/photos/kWazDy-kUVE, https://unsplash.com/photos/ishekMw_16s, https://unsplash.com/photos/pZfOOILWcmU
+  - `monaco` : David Vives, https://unsplash.com/photos/9MWZrh5yLOQ
+  - `golfe` : bapt, https://unsplash.com/photos/Bi3N2P4Qk-o
+  - `antibes` : Kyle Spencer, https://unsplash.com/photos/Mg0WGgCuvKk
+  - `remparts` : Jane Ackerley, https://unsplash.com/photos/WiN6Az_8cGQ
+  - `pin` : Anthony Salerno, https://unsplash.com/photos/f_gJ1Hof7rs
+  - `large` : Rich Martello, https://unsplash.com/photos/_mRX2RdATsI
