@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr" data-campus="normandie">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Lab, Académie Delaveau</title>
+<meta name="claude:search" content="Maquette de la page Le Lab, programme équestre après le bac. Un cavalier traverse le mot géant sur fond bleu ciel. Trois piliers, douze places, encadrement, processus d’entrée, questions.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="passage" aria-hidden="true"><img class="normandie" src="media/pole.webp" alt=""><img class="riviera" src="media/antibes.webp" alt=""><p></p></div>
+<script>{ const r = document.documentElement; r.classList.add("js");
+  try { let m = null; try { m = sessionStorage.getItem("campus"); sessionStorage.removeItem("campus"); } catch (_) {} if (!m && window.name.startsWith("campus")) { m = window.name.slice(6); window.name = ""; }
+    m = JSON.parse(m); if (m && m.vers === r.dataset.campus && 15000 > Date.now() - m.a && !matchMedia("(prefers-reduced-motion: reduce)").matches) { r.classList.add("arrive"); setTimeout(() => r.classList.remove("arrive"), 5000); } } catch (_) {} }</script>
+<a class="passer" href="#contenu">Aller au contenu</a>
+<header id="entete"><div class="cadre">
+  <a class="logo" href="index.html" aria-label="Académie Delaveau, accueil"><img src="media/logo-bleu.png" width="720" height="297" alt=""><img src="media/logo-blanc.png" width="720" height="297" alt=""></a>
+  <nav class="campus" aria-label="Choisir le campus"><a href="index.html" data-vers="normandie" aria-current="true">Normandie</a><a href="french-riviera.html" data-vers="riviera">Côte d’Azur</a></nav>
+  <nav aria-label="Navigation principale"><a href="section-excellence.html">Excellence</a><a href="section-espoir.html">Espoir</a><a href="le-lab.html" aria-current="page">Le Lab</a><a href="les-stages.html">Les stages</a><a href="index.html#equipe">L’encadrement</a><a href="index.html#admission">Admission</a></nav>
+  <a class="btn" href="https://www.academiedelaveau.com/pre-inscription-2027-2028/">Candidater</a>
+  <button id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</div></header>
+<div id="menu" hidden>
+  <nav aria-label="Menu"><a href="section-excellence.html">Excellence</a><a href="section-espoir.html">Espoir</a><a href="le-lab.html" aria-current="page">Le Lab</a><a href="les-stages.html">Les stages</a><a href="index.html#equipe">L’encadrement</a><a href="index.html#admission">Admission</a></nav>
+  <a class="btn" href="https://www.academiedelaveau.com/pre-inscription-2027-2028/">Candidater</a>
+</div>
+
+<main id="contenu">
+<section class="tete sur-ciel" style="--taille:40.3vw;--place:39%;--place-m:43%">
+  <div class="champ"><h1 aria-label="Le Lab"><span aria-hidden="true">Le Lab</span></h1><div class="couple" data-sens="-1" style="--de:1"><img src="media/couple-lab.webp" width="832" height="882" alt="Alexandre Gauvin à cheval" fetchpriority="high"></div></div>
+  <div class="pied"><div class="cadre"><p class="chapo">L’incubateur du haut niveau. Après le bac, pour cavaliers propriétaires ambitieux.</p><div><a class="btn" href="https://www.academiedelaveau.com/pre-inscription-2027-2028/">Rejoindre le Lab</a><a class="lien" href="#programme">Voir le programme</a></div></div></div>
+</section>
+<section class="section"><div class="cadre"><dl class="faits"><div><dt>Âge</dt><dd>18 ans et plus</dd></div><div><dt>Cheval</dt><dd>Le vôtre, ou un cheval de sport à disposition</dd></div><div><dt>Cadre</dt><dd>Hors cursus scolaire</dd></div><div><dt>Format</dt><dd>Modulable sur l’année</dd></div></dl></div></section>
+<section class="section sans-haut"><div class="cadre manifeste"><h2>Ne vous arrêtez pas au bac</h2><div><p class="chapo">Vous êtes cavalier, propriétaire de votre cheval, et vous voulez continuer à progresser sans entrer dans un cursus scolaire classique.</p><p class="chapo" style=margin-top:1em>Avec Le Lab, vous construisez un projet sportif ambitieux autour de votre cheval, avec Patrice Delaveau et l’équipe de l’Académie.</p></div></div></section>
+<div id="programme"></div><section class="section "><div class="cadre"><h2>Trois piliers</h2><div class="piliers"><div class="pile"><img src="media/coach.webp" alt="Un cavalier et son coach au bord de la carrière" loading="lazy" style="object-position:40% 40%"><img src="media/conseil.webp" alt="Un échange au bord de la piste" loading="lazy" style="object-position:70% 40%"><img src="media/sport.webp" alt="Un cavalier en plein saut en concours" loading="lazy" style="object-position:50% 45%"></div><div><article><img src="media/coach.webp" alt="" loading="lazy" data-barres><h3>Cheval et performance</h3><p>Encadrement quotidien du couple : travail sur le plat, gymnastique à l’obstacle, préparation de vos objectifs, Amateur, Pro ou jeunes chevaux.</p></article><article><img src="media/conseil.webp" alt="" loading="lazy" data-barres><h3>Projet sur mesure</h3><p>Intensité, périodes d’entraînement, coup de boost avant une échéance : le Lab s’adapte à vos études, à votre travail et à votre saison.</p></article><article><img src="media/sport.webp" alt="" loading="lazy" data-barres><h3>Concours et coaching</h3><p>Un planning construit avec l’équipe, la reconnaissance, le coaching sur les terrains et un débrief vidéo pour faire progresser chaque parcours.</p></article></div></div></div></section>
+<section class="section cursus"><div class="cadre"><div class="manifeste"><h2>Douze places par promotion</h2><p class="chapo">Le Lab est volontairement limité en nombre de cavaliers, pour garantir un suivi réellement personnalisé.</p></div><div class="douze" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
+<section class="section "><div class="cadre"><div class="manifeste"><h2>Le processus d’entrée</h2></div><ol class="quatre numeros"><li><h3>Premier contact</h3><p>Vous remplissez le formulaire.</p></li><li><h3>Vos vidéos</h3><p>Un parcours, du travail sur le plat et la présentation de votre projet sportif.</p></li><li><h3>Entretien</h3><p>Nous vérifions que votre projet, votre niveau et le Lab vont ensemble.</p></li><li><h3>Validation</h3><p>Durée du programme, objectifs de saison et accueil de votre cheval.</p></li></ol></div></section>
+<div class="bande"><img src="media/lab.webp" alt="Un cavalier et son équipe au bord de la piste" loading="lazy"></div>
+<section class="section"><div class="cadre questions"><h2>Vos questions</h2><div><details open><summary>Dois-je venir avec mon cheval ?</summary><p>Oui, le Lab est construit autour du couple cavalier-cheval. Des solutions peuvent être étudiées au cas par cas si vous n’êtes pas encore propriétaire.</p></details><details><summary>Puis-je suivre des études en parallèle ?</summary><p>Oui. Le Lab fonctionne hors cursus scolaire classique et ajuste les périodes d’entraînement et de concours à votre calendrier, études supérieures ou activité professionnelle.</p></details><details><summary>Qui encadre le Lab ?</summary><p>Patrice Delaveau en est le coach référent, avec les enseignants de l’Académie et des intervenants externes : sport, santé, image.</p></details></div></div></section>
+<section class="appel bleu"><div class="cadre"><h2>Rejoindre le Lab</h2><div class="suite"><p class="chapo">Prêt à faire de votre cheval votre projet principal ?</p><a class="btn clair" href="https://www.academiedelaveau.com/pre-inscription-2027-2028/">Candidater</a><a class="lien" href="https://www.academiedelaveau.com/contactez-nous/">Nous contacter</a></div></div></section>
+<nav class="autres" aria-label="Autres formations"><a href="section-excellence.html"><span>Cavaliers propriétaires</span>Section Excellence</a><a href="section-espoir.html"><span>Sans cheval propriétaire</span>Section Espoir</a><a href="les-stages.html"><span>Pendant les vacances</span>Les stages</a></nav>
+</main>
+
+<nav class="portes-campus" aria-label="Les deux campus"><a href="index.html" data-vers="normandie" aria-current="true"><img src="media/pole.webp" alt="" loading="lazy"><small><span>Deauville, depuis 2019</span></small><span><strong>Normandie</strong><em>Vous êtes ici</em></span></a><a href="french-riviera.html" data-vers="riviera"><img src="media/large.webp" alt="" loading="lazy"><small><span>Biot, rentrée de septembre 2027</span></small><span><strong>Côte d’Azur</strong><em>Voir ce campus</em></span></a></nav>
+
+<footer class="sombre"><div class="cadre">
+  <img src="media/logo-blanc.png" width="720" height="297" alt="Académie Delaveau" loading="lazy">
+  <div><h3>Découvrir</h3><ul><li><a href="section-excellence.html">Section Excellence</a></li><li><a href="section-espoir.html">Section Espoir</a></li><li><a href="le-lab.html">Le Lab</a></li><li><a href="les-stages.html">Les stages</a></li></ul></div>
+  <div><h3>Nous trouver</h3><p>Pôle International du Cheval Longines Deauville<br>14 avenue Ox and Bucks<br>14800 Saint-Arnoult</p></div>
+  <div><h3>Nous joindre</h3><ul><li><a href="tel:+33616017066">06 16 01 70 66</a></li><li><a href="mailto:contact@academiedelaveau.com">contact@academiedelaveau.com</a></li><li><a href="https://www.instagram.com/academie_delaveau/">Instagram</a></li><li><a href="https://www.facebook.com/AcademieDelaveau">Facebook</a></li></ul></div>
+  <small>© 2026 Académie Delaveau. <a href="https://www.academiedelaveau.com/mentions-legales/">Mentions légales</a></small>
+</div></footer>
+
+<script src="commun.js"></script>
+<script src="campus.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

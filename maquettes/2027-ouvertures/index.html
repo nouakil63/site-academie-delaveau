@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Six ouvertures pour French Riviera</title><meta name="robots" content="noindex">
+<meta name="claude:search" content="Six propositions de header animé pour la page French Riviera de l'Académie Delaveau : les barres, le saut, le film, les volets, la trace, la profondeur.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Manrope:wght@500;600;700&display=swap">
+<style>
+:root { --bleu: #0050a1; --encre: #101619; --marge: clamp(20px, 3.4vw, 64px); --barre: 60px; }
+* { box-sizing: border-box; margin: 0; } html, body { height: 100%; overflow: hidden; background: #fff; color: var(--encre); font: 500 17px/1.45 Manrope, Arial, sans-serif; } a { color: inherit; text-decoration: none; } img, video { display: block; max-width: none; } i, b { font-style: normal; font-weight: inherit; }
+main { position: fixed; inset: 0 0 var(--barre); } .o { position: absolute; inset: 0; overflow: hidden; } .o[hidden] { display: none; }
+.t { font: 600 10vw/.82 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: -.022em; text-transform: uppercase; white-space: nowrap; }
+.logo { width: clamp(118px, 9.6vw, 170px); height: auto; } .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: var(--bleu); color: #fff; font-weight: 600; font-size: 16px; white-space: nowrap; } nav { display: flex; gap: clamp(18px, 2.2vw, 38px); font-weight: 600; font-size: 16px; white-space: nowrap; } .camp { display: flex; gap: 18px; font-weight: 600; font-size: 16px; white-space: nowrap; } .camp a { padding: 8px 0; border-bottom: 2px solid transparent; } .camp .ici { border-color: currentColor; } nav a:hover, .camp a:hover { opacity: .65; } a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.o header, .o footer { position: absolute; z-index: 5; left: 0; right: 0; padding: clamp(16px, 2.6vh, 28px) var(--marge); display: flex; align-items: center; justify-content: space-between; gap: 24px; } .o header { top: 0; } .o footer { bottom: 0; } .date { font-weight: 600; font-size: 18px; white-space: nowrap; }
+/* Le sélecteur : hors maquette */
+.choix { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; height: var(--barre); display: flex; background: var(--encre); color: #fff; } .choix button { flex: 1; min-width: 0; border: 0; background: none; color: #ffffffb3; font: 600 15px Manrope, Arial, sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px; white-space: nowrap; } .choix [aria-pressed=true] { background: #fff; color: var(--encre); } .choix button:hover { color: #fff; } .choix [aria-pressed=true]:hover { color: var(--encre); } #rejouer { flex: none; padding: 0 28px; background: var(--bleu); color: #fff; } .choix button:focus-visible { outline-offset: -5px; }
+
+/* 1. Les barres */
+.o1 .t { position: absolute; left: var(--marge); right: 0; bottom: .1em; font-size: min(17.1vw, 58vh); color: var(--bleu); } .o1 .photo { position: absolute; inset: 0; clip-path: var(--c, inset(0 0 0 100%)); } .o1 .photo img { position: absolute; top: 72px; width: 100%; height: calc(100% - 72px); object-fit: cover; object-position: 50% 0; transform: scale(var(--z, 1)); transform-origin: 60% 0; } .o1 .photo::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(0deg, #101619c7, #10161900); } .o1 .photo .t { z-index: 1; color: #fff; }
+.o1 header { background: #fff; padding-block: 12px; } .o1 header nav { margin-left: auto; } .o1 .date { position: absolute; z-index: 4; right: var(--marge); top: 106px; padding: 10px 18px; background: #fff; }
+/* 2. Le saut */
+.o2 .t { position: absolute; left: 0; right: 0; bottom: clamp(96px, 15vh, 140px); text-align: center; font-size: min(17.4vw, 54vh); color: var(--bleu); } .o2 .t i { display: inline-block; transform-origin: 50% 100%; } .o2 .cheval, .o2 .echo { position: absolute; left: 0; top: 0; width: min(42vw, 68vh); height: auto; transform: translateX(-120vw); will-change: transform; } .o2 .echo { opacity: 0; } .o2 header nav { flex: 1; } .o2 header nav:last-child { justify-content: flex-end; }
+/* 3. Le film */
+.o3 { background: #10161a; color: #fff; } .o3 video, .o3 canvas, .o3 .voile { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .o3 .voile { background: linear-gradient(0deg, #101619d9, #10161900 55%), linear-gradient(180deg, #10161999, #10161900 26%); } .o3 header, .o3 .bas { opacity: var(--a, 0); } .o3 .menu { font-weight: 600; font-size: 18px; } .o3 .bas { position: absolute; z-index: 3; left: var(--marge); right: var(--marge); bottom: clamp(24px, 5vh, 52px); display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; } .o3 .t { font-size: min(11.5vw, 34vh); transform: translateY(var(--y, 0)); } .o3 .bas > div { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+/* 4. Les volets */
+.o4 { display: grid; grid-template-columns: 37fr 63fr; grid-template-rows: minmax(0, 1fr); } .o4 .texte { position: relative; z-index: 2; padding: clamp(18px, 3.4vh, 36px) var(--marge); display: flex; flex-direction: column; align-items: flex-start; } .o4 nav { flex-direction: column; gap: 10px; margin-top: clamp(22px, 5vh, 56px); font-size: 18px; } .o4 .t { margin-top: auto; font-size: min(12.4vw, 27vh); color: var(--bleu); } .o4 .t span, .o6 .t span { display: block; overflow: hidden; padding-top: .06em; } .o4 .t i, .o6 .t i { display: block; transform: translateY(var(--y, 0)); } .o4 .date { margin: 22px 0 18px; } .o4 .camp { margin-top: 16px; }
+.volets { display: grid; grid-template-rows: minmax(0, 1fr); grid-template-columns: repeat(3, 1fr); gap: 10px; } .volet { overflow: hidden; } .volet > div { height: 100%; will-change: transform; } .volet img { width: 100%; height: 100%; object-fit: cover; }
+/* 5. La trace */
+.o5 { background: var(--bleu); color: #fff; } .o5 header .camp, .o5 header .btn { flex: none; } .o5 .btn { background: #fff; color: var(--bleu); } .o5 svg { position: absolute; inset: 0; width: 100%; height: 100%; } .o5 path { fill: none; stroke: #fff; stroke-width: 3; } .o5 .ob { opacity: .55; stroke-width: 2; } .o5 .t { position: absolute; left: 0; right: 0; bottom: clamp(76px, 11vh, 110px); text-align: center; font-size: min(17.6vw, 46vh); clip-path: inset(-10% var(--r, 100%) -10% 0); } .o5 .cheval { position: absolute; left: 0; top: 0; width: min(38vw, 58vh); height: auto; transform: translateX(-120vw); will-change: transform; }
+/* 6. La profondeur */
+.o6 { background: #dfe4e7; } .o6 .fond { position: absolute; inset: -5%; width: 110%; height: 110%; object-fit: cover; object-position: 0 60%; will-change: transform; } .o6 .t { position: absolute; left: var(--marge); bottom: clamp(88px, 14vh, 130px); font-size: min(20vw, 33vh); color: var(--bleu); will-change: transform; } .o6 .devant { position: absolute; right: 0; bottom: 0; height: 81%; width: auto; transform-origin: 100% 100%; will-change: transform; } .o6 footer { justify-content: flex-start; gap: 34px; }
+
+@media (max-width: 1080px) { .o header nav { display: none; } }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .choix button span { display: none; } #rejouer { padding: 0 18px; } .btn { min-height: 46px; padding: 0 18px; } .logo { width: 112px; } .o header { gap: 12px; } .camp { gap: 14px; font-size: 15px; } .o header .btn { display: none; }
+  .o1 .t { width: min-content; white-space: normal; font-size: min(35vw, 25vh); } .o1 .date { top: auto; bottom: 0; right: 0; padding: 8px 14px; } .o1 .t { bottom: 46px; } .o1 .photo img { object-position: 64% 0; }
+  .o2 header { justify-content: center; } .o2 header nav { display: none; } .o2 .t { font-size: min(35vw, 23vh); bottom: 178px; } .o2 .t b { display: block; } .o2 .cheval, .o2 .echo { width: min(104vw, 46vh); } .o2 footer { flex-wrap: wrap; row-gap: 10px; }
+  .o3 .bas { flex-direction: column; align-items: flex-start; gap: 18px; } .o3 .t { font-size: 17vw; }
+  .o4 { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; } .o4 .volets { order: -1; } .o4 nav { display: none; } .o4 .texte { padding-block: 16px; } .o4 .t { margin-top: 12px; font-size: min(24vw, 15vh); } .o4 .date { margin: 12px 0; } .o4 .camp { position: absolute; right: var(--marge); top: 22px; margin: 0; }
+  .o5 header { flex-direction: row-reverse; } .o5 footer nav { display: none; } .o5 .t { width: min-content; margin: auto; white-space: normal; text-align: left; font-size: min(35vw, 23vh); } .o5 .cheval { width: min(78vw, 44vh); }
+  .o6 .t { bottom: auto; top: 84px; font-size: min(33vw, 21vh); } .o6 .devant { height: 62%; right: -8%; } .o6 footer { flex-direction: column; align-items: flex-start; gap: 10px; } .o6 footer .date { padding: 6px 12px; background: #fff; }
+}
+</style></head><body>
+<main>
+<section class="o o1" aria-label="Proposition 1, Les barres" hidden><h1 class="t">French Riviera</h1><div class="photo"><img src="media/oxer.webp" alt="Une cavalière franchit un oxer en concours"><span class="t" aria-hidden="true">French Riviera</span></div>
+<header><img class="logo" src="media/logo-bleu.png" width="720" height="297" alt="Académie Delaveau"><div class="camp"><a href="#">Normandie</a><a href="#" class="ici" aria-current="true">Côte d’Azur</a></div><nav><a href="#">Les concours</a><a href="#">Les lieux</a><a href="#">L’encadrement</a></nav><a class="btn" href="#">Demander des informations</a></header><p class="date">Biot, septembre 2027</p></section>
+<section class="o o2" aria-label="Proposition 2, Le saut" hidden><header><nav><a href="#">Les concours</a><a href="#">Les lieux</a></nav><img class="logo" src="media/logo-bleu.png" width="720" height="297" alt="Académie Delaveau"><nav><a href="#">L’encadrement</a><a href="#">Nous écrire</a></nav></header><h1 class="t" aria-label="French Riviera"><b aria-hidden="true"><i>F</i><i>r</i><i>e</i><i>n</i><i>c</i><i>h</i></b> <b aria-hidden="true"><i>R</i><i>i</i><i>v</i><i>i</i><i>e</i><i>r</i><i>a</i></b></h1><img class="echo" src="media/cavalier-saut.webp" alt=""><img class="echo" src="media/cavalier-saut.webp" alt=""><img class="cheval" src="media/cavalier-saut.webp" alt="Un cavalier et son cheval en plein saut"><footer><p class="date">Biot, septembre 2027</p><div class="camp"><a href="#">Normandie</a><a href="#" class="ici" aria-current="true">Côte d’Azur</a></div><a class="btn" href="#">Demander des informations</a></footer></section>
+<section class="o o3" aria-label="Proposition 3, Le film" hidden><video src="media/film.mp4" poster="media/film.webp" muted loop playsinline preload="auto" aria-label="Un cheval franchit un obstacle au ralenti"></video><div class="voile"></div><canvas aria-hidden="true"></canvas><header><img class="logo" src="media/logo-blanc.png" width="720" height="297" alt="Académie Delaveau"><a class="menu" href="#">Menu</a></header><div class="bas"><h1 class="t">French Riviera</h1><div><p class="date">Biot, septembre 2027</p><div class="camp"><a href="#">Normandie</a><a href="#" class="ici" aria-current="true">Côte d’Azur</a></div><a class="btn" href="#">Demander des informations</a></div></div></section>
+<section class="o o4" aria-label="Proposition 4, Les volets" hidden><div class="texte"><img class="logo" src="media/logo-bleu.png" width="720" height="297" alt="Académie Delaveau"><nav><a href="#">Les concours</a><a href="#">Les lieux</a><a href="#">L’encadrement</a></nav><h1 class="t"><span><i>French</i></span><span><i>Riviera</i></span></h1><p class="date">Biot, septembre 2027</p><a class="btn" href="#">Demander des informations</a><div class="camp"><a href="#">Normandie</a><a href="#" class="ici" aria-current="true">Côte d’Azur</a></div></div><div class="volets"><div class="volet"><div><img src="media/monaco-p.webp" alt=""><img src="media/vitesse-p.webp" alt=""><img src="media/pin-p.webp" alt=""><img src="media/oxer-p.webp" alt=""></div></div><div class="volet"><div><img src="media/golfe-p.webp" alt=""><img src="media/envol-p.webp" alt=""><img src="media/remparts-p.webp" alt=""><img src="media/vitesse-p.webp" alt=""></div></div><div class="volet"><div><img src="media/pin-p.webp" alt=""><img src="media/oxer-p.webp" alt=""><img src="media/monaco-p.webp" alt=""><img src="media/remparts-p.webp" alt=""></div></div></div></section>
+<section class="o o5" aria-label="Proposition 5, La trace" hidden><header><div class="camp"><a href="#">Normandie</a><a href="#" class="ici" aria-current="true">Côte d’Azur</a></div><img class="logo" src="media/logo-blanc.png" width="720" height="297" alt="Académie Delaveau"><a class="btn" href="#">Demander des informations</a></header><svg aria-hidden="true"><path class="ob"/><path class="li"/></svg><h1 class="t">French Riviera</h1><img class="cheval" src="media/couple-saut.webp" alt="Une cavalière et son cheval en plein saut"><footer><p class="date">Biot, septembre 2027</p><nav><a href="#">Les concours</a><a href="#">Les lieux</a><a href="#">L’encadrement</a></nav></footer></section>
+<section class="o o6" aria-label="Proposition 6, La profondeur" hidden><img class="fond" src="media/fond.webp" alt=""><h1 class="t"><span><i>French</i></span><span><i>Riviera</i></span></h1><img class="devant" src="media/cavaliere.webp" alt="Une cavalière et son cheval en plein saut, de face"><header><img class="logo" src="media/logo-bleu.png" width="720" height="297" alt="Académie Delaveau"><nav><a href="#">Les concours</a><a href="#">Les lieux</a><a href="#">L’encadrement</a></nav><div class="camp"><a href="#">Normandie</a><a href="#" class="ici" aria-current="true">Côte d’Azur</a></div></header><footer><p class="date">Biot, septembre 2027</p><a class="btn" href="#">Demander des informations</a></footer></section>
+</main>
+<div class="choix" role="group" aria-label="Choisir une proposition"><button type="button" data-n="0"><b>1</b><span>Les barres</span></button><button type="button" data-n="1"><b>2</b><span>Le saut</span></button><button type="button" data-n="2"><b>3</b><span>Le film</span></button><button type="button" data-n="3"><b>4</b><span>Les volets</span></button><button type="button" data-n="4"><b>5</b><span>La trace</span></button><button type="button" data-n="5"><b>6</b><span>La profondeur</span></button><button type="button" id="rejouer">Rejouer</button></div>
+<script>
+/* Six ouvertures. Chaque animation est une fonction du temps écoulé (en secondes) : rejouer, c'est remettre le temps à zéro. */
+const $ = (s, r = document) => r.querySelector(s), tous = (s, r = document) => [...r.querySelectorAll(s)], borne = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mel = (a, b, t) => a + (b - a) * t;
+const lisse = (t) => t * t * (3 - 2 * t), sort = (t) => 1 - Math.pow(1 - t, 4), entre = (t) => t < .5 ? 8 * t ** 4 : 1 - Math.pow(-2 * t + 2, 4) / 2, part = (t, d, l) => borne((t - d) / l), pose = (el, n, v) => el.style.setProperty(n, v);
+const calme = matchMedia("(prefers-reduced-motion: reduce)").matches, O = tous(".o"), boutons = tous("[data-n]"), scene = $("main");
+let W = 0, H = 0, actif = -1, debut = null, sx = 0, sy = 0, px = 0, py = 0;
+const film = $("video"), toile = $("canvas"), ctx = toile.getContext("2d");
+function barres(p) { if (p >= 1) return "none"; const pts = ["100% 0%"]; for (let i = 0; i !== 5; i++) { const x = ((1 - lisse(borne(p * 1.8 - i * .2))) * 100).toFixed(2); pts.push(`${x}% ${i * 20}%`, `${x}% ${i * 20 + 20}%`); } return `polygon(${pts.join(",")},100% 100%)`; }
+
+const [o1, o2, o3, o4, o5, o6] = O;
+const photo = $(".photo", o1), cheval2 = $(".cheval", o2), echos = tous(".echo", o2), lettres = tous(".t i", o2), volets = tous(".volet > div", o4), titre4 = tous(".t i", o4), trace = $(".li", o5), ob = $(".ob", o5), cheval5 = $(".cheval", o5), titre5 = $(".t", o5), fond = $(".fond", o6), devant = $(".devant", o6), titre6 = $(".t", o6), lignes6 = tous(".t i", o6);
+let place = [], ligne = null, corps = 0, cible = 0;
+
+function mesure() {
+  W = scene.clientWidth; H = scene.clientHeight;
+  if (actif === 1) { lettres.forEach((l) => { l.style.transform = ""; }); place = lettres.map((l) => { const r = l.getBoundingClientRect(); return r.left + r.width / 2; }); }
+  if (actif === 2) { const d = Math.min(2, devicePixelRatio || 1); toile.width = W * d; toile.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); corps = Math.min(W * .345, H * .8); ctx.font = `600 ${corps}px "Barlow Condensed"`; const l = ctx.measureText("RIVIERA").width, r = ctx.measureText("R").width, i = ctx.measureText("I").width; cible = -l / 2 + r + i / 2; }
+  if (actif === 4) {
+    const haut = titre5.offsetTop, y = Math.max(H * .3, haut - H * .035), a = W * .26, b = W * .74, s = Math.min(H * .27, W * .5), c = W / 2; ligne = { y, a, b, s };
+    const pts = []; for (let i = 0; i !== 121; i++) { const x = W * i / 120; pts.push(`${x.toFixed(1)} ${hauteur(x).toFixed(1)}`); } trace.setAttribute("d", "M" + pts.join("L"));
+    trace.setAttribute("pathLength", 1); trace.style.strokeDasharray = "1 1"; const e = Math.min(W * .1, 130), h = s * .62; ob.setAttribute("d", `M${c - e} ${y}v${-h}M${c + e} ${y}v${-h}M${c - e} ${y - h * .9}h${2 * e}M${c - e} ${y - h * .62}h${2 * e}M${c - e} ${y - h * .34}h${2 * e}`);
+  }
+}
+const hauteur = (x) => { const k = borne((x - ligne.a) / (ligne.b - ligne.a)); return ligne.y - Math.sin(Math.PI * k) ** 1.4 * ligne.s; };
+
+const joue = [
+  /* 1. Les cinq barres ouvrent la photo, le titre passe du bleu au blanc à leur passage */
+  (t) => { pose(photo, "--c", barres(part(t, .7, 1.5))); pose(photo, "--z", (1.16 - sort(part(t, .7, 3.4)) * .12 + Math.sin(t * .22) * .006).toFixed(4)); },
+  /* 2. Le couple saute par-dessus le titre, les lettres se couchent sous lui */
+  (t) => {
+    const k = sort(part(t, .5, 2.4)), l = cheval2.offsetWidth, h = cheval2.offsetHeight, fin = W * .5 - l * .5, pos = (k) => mel(-l * 1.1, fin, k), haut = Math.max(W > H ? 92 : 74, $(".t", o2).offsetTop - h * (W > H ? .8 : .93));
+    const va = (el, k) => { const v = 1 - k; el.style.transform = `translate3d(${pos(k).toFixed(1)}px,${(haut + v * v * H * .5 + Math.sin(t * 1.1) * 4 * k).toFixed(1)}px,0) rotate(${(-v * 20 + Math.sin(t * .9) * .5 * k).toFixed(2)}deg)`; };
+    va(cheval2, k); echos.forEach((e, i) => { const q = sort(part(t - .07 * (i + 1), .5, 2.4)); va(e, q); e.style.opacity = borne((k - q) * 4, 0, .28 - i * .1).toFixed(3); });
+    const x = pos(k) + l * .55, force = (1 - lisse(part(t, 1, 1.4))); lettres.forEach((el, i) => { const d = (place[i] - x) / (W * .13), c = Math.exp(-d * d) * force; el.style.transform = `scaleY(${(1 - c * .55).toFixed(3)}) skewX(${(-c * 10).toFixed(2)}deg)`; });
+  },
+  /* 3. Le film se voit d'abord à travers les lettres, puis on entre dedans */
+  (t) => {
+    const k = entre(part(t, 1.2, 2.1)), z = Math.exp(k * Math.log(60)), a = lisse(part(t, 2.8, .9)); pose(o3, "--a", a.toFixed(3)); pose(o3, "--y", ((1 - sort(part(t, 2.8, 1.1))) * 40).toFixed(1) + "px");
+    ctx.globalCompositeOperation = "source-over"; ctx.clearRect(0, 0, W, H); if (k >= 1) return;
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = "destination-out"; ctx.save(); ctx.translate(W / 2, H / 2); const g = borne(k * 2.2); ctx.translate(cible * (1 - lisse(g)), 0); ctx.scale(z, z); ctx.translate(-cible, corps * .35); ctx.font = `600 ${corps}px "Barlow Condensed"`; ctx.textAlign = "center"; ctx.fillText("RIVIERA", 0, 0); ctx.restore();
+  },
+  /* 4. Trois volets défilent en sens contraires et s'arrêtent ensemble */
+  (t) => {
+    volets.forEach((v, i) => { const k = entre(part(t, .2 + i * .18, 2.7)); v.style.transform = `translate3d(0,${(i % 2 ? -300 * (1 - k) : -300 * k).toFixed(3)}%,0)`; });
+    titre4.forEach((l, i) => pose(l, "--y", ((1 - sort(part(t, 1.7 + i * .16, 1))) * 110).toFixed(2) + "%"));
+  },
+  /* 5. Le couple trace la ligne du parcours et découvre le titre derrière lui, puis repasse */
+  (t) => {
+    const tour = 7.5, n = Math.floor(t / tour), u = t - n * tour, k = part(u, .4, 3.4), l = cheval5.offsetWidth, h = cheval5.offsetHeight, x = mel(-l * .6, W + l * .7, k), p1 = hauteur(borne(x, 0, W) - 8), p2 = hauteur(borne(x, 0, W) + 8), av = n ? 1 : borne(x / W);
+    trace.style.strokeDashoffset = (1 - av).toFixed(4); pose(titre5, "--r", ((1 - av) * W < 1 ? -5 : (1 - borne((x - titre5.offsetLeft) / titre5.offsetWidth)) * 100).toFixed(2) + "%");
+    const saut = borne((ligne.y - hauteur(x)) / ligne.s); cheval5.style.transform = `translate3d(${(x - l * .5).toFixed(1)}px,${(hauteur(x) - h * .8 + (1 - saut) * h * .1).toFixed(1)}px,0) rotate(${(Math.atan2(p2 - p1, 16) * 24).toFixed(2)}deg)`;
+  },
+  /* 6. Le titre est pris entre le public et le couple ; la souris fait jouer la profondeur */
+  (t) => {
+    const k = sort(part(t, .3, 2)), q = Math.sin(t * .35) * .35; px += (sx + q - px) * .06; py += (sy - py) * .06;
+    fond.style.transform = `translate3d(${(px * 14).toFixed(1)}px,${(py * 6).toFixed(1)}px,0) scale(${(1.14 - k * .1).toFixed(4)})`; titre6.style.transform = `translate3d(${(px * -10).toFixed(1)}px,${(py * -4).toFixed(1)}px,0)`;
+    devant.style.transform = `translate3d(${((1 - k) * W * .34 + 20 + px * -26).toFixed(1)}px,${((1 - k) * H * .12 + 12 + Math.abs(py) * 8).toFixed(1)}px,0) scale(${(1.22 - k * .17).toFixed(4)})`; devant.style.opacity = borne(k * 3).toFixed(3);
+    lignes6.forEach((l, i) => pose(l, "--y", ((1 - sort(part(t, .9 + i * .16, 1.1))) * 110).toFixed(2) + "%"));
+  }
+];
+function montre(n) {
+  n = (n + O.length) % O.length; O.forEach((o, i) => { o.hidden = i !== n; }); boutons.forEach((b, i) => b.setAttribute("aria-pressed", i === n)); actif = n; debut = null; mesure();
+  if (n === 2) { film.currentTime = 0; if (!calme) film.play().catch(() => {}); } else film.pause();
+  try { history.replaceState(null, "", "#" + (n + 1)); } catch (_) {}
+}
+function boucle(t) { if (debut === null) debut = t; joue[actif](calme ? (actif === 4 ? 7.4 : 30) : (t - debut) / 1000); if (!calme) requestAnimationFrame(boucle); }
+const lance = (n) => { montre(n); if (calme) boucle(0); };
+boutons.forEach((b, i) => b.addEventListener("click", () => lance(i))); $("#rejouer").addEventListener("click", () => lance(actif));
+addEventListener("keydown", (e) => { if (e.key === "ArrowRight") lance(actif + 1); if (e.key === "ArrowLeft") lance(actif - 1); });
+addEventListener("resize", () => { mesure(); if (calme) boucle(0); }); addEventListener("pointermove", (e) => { sx = e.clientX / W * 2 - 1; sy = e.clientY / H * 2 - 1; });
+scene.addEventListener("click", (e) => { if (e.target.closest("a")) e.preventDefault(); });
+const police = document.fonts ? Promise.race([document.fonts.load('600 100px "Barlow Condensed"'), new Promise((r) => setTimeout(r, 1500))]) : Promise.resolve();
+police.catch(() => {}).then(() => { montre((parseInt(location.hash.slice(1), 10) || 1) - 1); requestAnimationFrame(boucle); });
+</script></body></html>

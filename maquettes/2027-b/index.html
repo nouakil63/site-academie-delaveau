@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Académie Delaveau, une journée</title>
+<meta name="claude:search" content="Maquette de page d'accueil pour l'Académie Delaveau, sport-études équestre à Deauville. La page suit une journée : brume de l'aube en ouverture, ciel qui change et soleil qui traverse l'écran au défilement, saut en ombre chinoise au coucher du soleil, puis la nuit. Formations, équipe, stages, tarifs, admission et questions.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Afacad+Flux:slnt,wght@-14..14,100..1000&display=swap">
+<style>
+/* Maquette 2027, direction B : une journée.
+   Le ciel (--ciel), l'encre (--encre) et le soleil sont pilotés par le script selon la section au centre de l'écran.
+   Les titres s'inclinent avec la vitesse du défilement (--pen, axe « slnt » de la police). */
+:root {
+  --aube: #ffd3a1; --midi: #c6e4fa; --or: #ffdf85; --couchant: #f4753f; --nuit: #0a1c38; --bleu: #0050a1;
+  --ciel: var(--aube); --encre: var(--nuit); --pen: 0;
+  --marge: clamp(20px, 5vw, 88px);
+  --doux: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 90px; }
+body { margin: 0; background: var(--ciel); color: var(--encre); font: 400 19px/1.5 "Afacad Flux", Candara, "Gill Sans", sans-serif; overflow-x: clip; color-scheme: light; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2 { font-weight: 300; line-height: .92; letter-spacing: -.045em; text-wrap: balance; font-variation-settings: "slnt" var(--pen); }
+h1 { font-size: clamp(66px, 12.6vw, 236px); }
+h2 { font-size: clamp(50px, 8vw, 140px); }
+h3 { font-weight: 500; font-size: clamp(26px, 2.3vw, 38px); line-height: 1.08; letter-spacing: -.02em; }
+.cadre { width: 100%; max-width: 1640px; margin-inline: auto; padding-inline: var(--marge); }
+.section { position: relative; z-index: 1; padding-block: clamp(96px, 12vw, 200px); }
+.texte { max-width: 33em; font-size: clamp(19px, 1.5vw, 24px); line-height: 1.45; text-wrap: pretty; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; border-radius: 4px; }
+.passer { position: fixed; z-index: 99; left: 12px; top: 12px; padding: 12px 20px; background: #fff; color: var(--nuit); transform: translateY(-200%); }
+.passer:focus { transform: none; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px 2px; border-radius: 99px; background: var(--bleu); color: #fff; font: 500 19px/1 "Afacad Flux", sans-serif; text-decoration: none; white-space: nowrap; transition: background-color .3s, color .3s; }
+.btn:hover { background: var(--nuit); }
+.btn.soleil { background: var(--or); color: var(--nuit); }
+.btn.soleil:hover { background: #fff; }
+.lien { display: inline-flex; align-items: center; min-height: 46px; font-weight: 500; text-underline-offset: 7px; text-decoration-thickness: 1.5px; }
+.lien:hover { text-decoration-thickness: 3px; }
+
+/* Le soleil de la page */
+#soleil { position: fixed; z-index: 0; left: 0; top: 0; width: 40vmin; height: 40vmin; margin: -20vmin; border-radius: 50%; background: #fff; will-change: transform; pointer-events: none; }
+
+/* En-tête */
+header { position: fixed; z-index: 40; inset: 0 0 auto; color: #fff; transition: transform .5s var(--doux), background-color .4s, color .4s; }
+header .cadre { max-width: none; height: 88px; display: flex; align-items: center; gap: clamp(16px, 2.4vw, 42px); }
+header .logo { position: relative; flex: none; }
+header .logo img { width: auto; height: 56px; transition: opacity .4s; }
+header .logo img + img { position: absolute; inset: 0; opacity: 0; }
+header nav { margin-left: auto; display: flex; gap: clamp(16px, 2.2vw, 38px); }
+header nav a { padding: 12px 0; text-decoration: none; font-weight: 500; }
+header nav a:hover { text-decoration: underline; text-underline-offset: 7px; }
+header .btn { min-height: 46px; padding-inline: 24px; background: #fff; color: var(--nuit); }
+header .btn:hover { background: var(--or); color: var(--nuit); }
+header.jour { color: var(--encre); background: var(--ciel); }
+header.jour:not(.soir) .logo img:first-child { opacity: 0; }
+header.jour:not(.soir) .logo img + img { opacity: 1; }
+header.jour:not(.soir) .btn { background: var(--bleu); color: #fff; }
+header.cache:not(:focus-within) { transform: translateY(-101%); }
+#burger { display: none; margin-left: auto; min-width: 56px; min-height: 46px; border: 0; background: none; color: inherit; font: 500 19px "Afacad Flux", sans-serif; cursor: pointer; }
+#menu { position: fixed; z-index: 39; inset: 0; padding: 112px var(--marge) 32px; overflow: auto; background: var(--nuit); color: #fff; }
+#menu:not([hidden]) { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 30px; }
+#menu nav a { display: block; padding: 8px 0; font-size: clamp(38px, 11vw, 62px); font-weight: 300; letter-spacing: -.04em; line-height: 1.1; text-decoration: none; }
+@media (max-width: 1000px) { header nav, header .btn { display: none; } #burger { display: block; } header .cadre { height: 74px; } header .logo img { height: 48px; } }
+
+/* L'aube */
+.aube { position: relative; z-index: 1; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; color: #fff; background: var(--nuit); }
+.aube > img { position: absolute; inset: -6% 0 0; width: 100%; height: 112%; object-fit: cover; object-position: 50% 82%; will-change: transform; }
+.aube canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.aube::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #0a1c38e0, #0a1c3870 34%, #0a1c3800 62%), linear-gradient(180deg, #0a1c3880, #0a1c3800 24%); }
+.aube .cadre { position: absolute; z-index: 2; left: 0; right: 0; bottom: clamp(28px, 5vh, 56px); max-width: none; }
+.aube h1 span { display: block; overflow: hidden; padding: .1em .12em .16em 0; margin-bottom: -.2em; }
+.aube h1 i { display: block; font-style: normal; }
+.aube-pied { margin-top: clamp(26px, 4vh, 44px); display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 60px; }
+.aube-pied div { display: flex; flex: none; align-items: center; gap: 28px; }
+.js .aube h1 i { transform: translateY(115%); }
+.js.pret .aube h1 i { transform: none; transition: transform 1.5s var(--doux) calc(var(--i) * .16s + .15s); }
+@media (max-width: 860px) { .aube-pied { flex-direction: column; align-items: flex-start; } .aube h1 { font-size: 19.5vw; } }
+
+/* Double cursus */
+.double { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(40px, 7vw, 130px); margin-top: clamp(56px, 7vw, 120px); align-items: start; }
+.double figure { margin: 0; }
+.double figure:nth-child(2) { margin-top: 14vw; }
+.photo { overflow: hidden; border-radius: 6px; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.double .photo { aspect-ratio: 3/2; }
+.double figure:nth-child(2) .photo { aspect-ratio: 5/4; }
+.double h3 { margin: 26px 0 8px; }
+.double figcaption p { max-width: 31em; }
+.tete { display: grid; grid-template-columns: 1.6fr 1fr; gap: 26px 70px; align-items: end; }
+@media (max-width: 860px) { .double, .tete { grid-template-columns: 1fr; } .double figure:nth-child(2) { margin-top: 0; } }
+
+/* Les formations : quatre pages qui se recouvrent */
+.feuilles { position: relative; z-index: 2; }
+.feuille { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 600px; overflow: hidden; background: var(--nuit); color: #fff; transform-origin: 50% 0; }
+.feuille > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.feuille::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #0a1c38f2 4%, #0a1c38c7 32%, #0a1c3826 62%, #0a1c3859); }
+.feuille .cadre { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(26px, 5vh, 58px); max-width: none; }
+.feuille h2 { font-size: clamp(66px, 13vw, 232px); margin-left: -.04em; }
+.feuille .bas { margin-top: clamp(20px, 3.4vh, 38px); display: grid; grid-template-columns: 1.35fr repeat(3, 1fr) auto; gap: 20px clamp(20px, 2.8vw, 54px); align-items: start; }
+.feuille dt { font-size: 17px; color: var(--or); }
+.feuille .bas > p { font-size: 21px; line-height: 1.35; text-wrap: pretty; }
+.feuille dl { display: contents; }
+.feuille dd { line-height: 1.32; }
+@media (max-width: 1000px) {
+  .feuille .bas { grid-template-columns: 1fr; gap: 0; }
+  .feuille dl div { display: grid; grid-template-columns: 6.4em 1fr; padding: 8px 0; border-top: 1px solid #fff5; font-size: 18px; }
+  .feuille .bas > p { margin-bottom: 16px; } .feuille .btn { margin-top: 16px; justify-self: start; }
+  .feuille::after { background: linear-gradient(0deg, #0a1c38f7 30%, #0a1c38a6 56%, #0a1c3800 86%); }
+}
+
+/* L'équipe : le soleil derrière Patrice */
+.maitre { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; align-items: end; gap: 40px; }
+.maitre-texte { padding-bottom: clamp(48px, 7vw, 120px); position: relative; z-index: 2; }
+.maitre-texte .texte { margin-top: 34px; }
+.portrait { position: relative; align-self: end; display: grid; place-items: end center; height: min(94vh, 960px); }
+.portrait::before { content: ""; position: absolute; left: 50%; top: 12%; width: min(43vw, 74vh); aspect-ratio: 1; border-radius: 50%; background: #ffd34f; transform: translate(-50%, calc(var(--leve, 0) * 1%)); }
+.portrait img { position: relative; height: 94%; width: auto; max-width: none; }
+.equipe { padding-bottom: 0; }
+.duo { position: relative; z-index: 2; background: var(--bleu); color: #fff; padding-block: clamp(56px, 7vw, 120px); }
+.duo .cadre { display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(40px, 7vw, 130px); }
+.duo .photo { aspect-ratio: 5/4; }
+.duo h3 { margin-top: 26px; }
+.duo blockquote { margin-top: 14px; font-size: clamp(21px, 1.8vw, 29px); font-weight: 300; line-height: 1.3; }
+@media (max-width: 860px) {
+  .maitre { grid-template-columns: 1fr; } .maitre-texte { padding-bottom: 0; }
+  .portrait { height: auto; padding-top: 30px; } .portrait img { height: auto; width: 86vw; } .portrait::before { width: 88vw; top: 60px; }
+  .duo .cadre { grid-template-columns: 1fr; }
+}
+
+/* Deauville : une fenêtre qui s'ouvre */
+.fenetre { position: relative; z-index: 1; height: 230vh; }
+.fenetre-vue { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.fenetre-vue > h2 { position: absolute; left: 0; right: 0; top: 50%; text-align: center; transform: translateY(-50%); font-size: clamp(60px, 13.6vw, 250px); }
+.ouvre { position: absolute; inset: 0; clip-path: inset(var(--v, 30%) var(--w, 38%) round 8px); color: #fff; }
+.ouvre > img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--z, 1.3)); }
+.ouvre::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #0a1c38e6, #0a1c3800 60%); opacity: var(--o, 0); }
+.ouvre h2 { position: absolute; z-index: 1; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-size: clamp(60px, 13.6vw, 250px); }
+.ouvre .cadre { position: absolute; z-index: 1; left: 0; right: 0; bottom: 6vh; opacity: var(--o, 0); }
+
+/* Stages */
+.moments { margin-top: clamp(48px, 6vw, 96px); display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 8px; overflow: hidden; color: var(--nuit); }
+.moments li { position: relative; overflow: hidden; padding: 150px clamp(18px, 2vw, 34px) 30px; background: var(--c); }
+.moments li::before { content: ""; position: absolute; left: 50%; top: var(--h); width: 74px; height: 74px; margin-left: -37px; border-radius: 50%; background: var(--s); }
+.moments p { margin-top: 8px; line-height: 1.36; }
+.moments li:last-child { color: #fff; }
+.moments span { display: block; font-size: 18px; }
+.tarifs { margin-top: clamp(56px, 7vw, 120px); }
+.tarif { display: grid; grid-template-columns: 1.1fr 1.1fr 2fr auto; gap: 18px clamp(24px, 4vw, 72px); align-items: center; padding: clamp(26px, 3vw, 48px) 0; border-top: 1.5px solid var(--nuit); }
+.tarif:last-child { border-bottom: 1.5px solid var(--nuit); }
+.tarif h3 { font-size: clamp(32px, 3.4vw, 58px); font-weight: 400; letter-spacing: -.035em; }
+.tarif strong { display: block; font-weight: 300; font-size: clamp(60px, 6.8vw, 116px); line-height: .9; letter-spacing: -.055em; white-space: nowrap; }
+.tarif > p:nth-child(3) { max-width: 36em; line-height: 1.42; }
+@media (max-width: 1100px) { .tarif { grid-template-columns: 1fr 1fr; } .tarif > p:nth-child(3) { grid-column: 1 / -1; } .tarif .btn { justify-self: start; } }
+@media (max-width: 860px) { .moments { grid-template-columns: 1fr; } .moments li { padding: 26px 110px 26px 22px; } .moments li::before { left: auto; right: 22px; top: 26px; width: 58px; height: 58px; } }
+@media (max-width: 560px) { .tarif { grid-template-columns: 1fr; } }
+
+/* Le coucher : le saut en ombre chinoise */
+.couchant { position: relative; z-index: 2; height: 340vh; background: var(--couchant); }
+.couchant-vue { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 580px; overflow: hidden; background: var(--couchant); }
+.astre { position: absolute; left: 50%; top: 50%; width: 82vmin; height: 82vmin; margin: -41vmin; border-radius: 50%; background: #ffd76a; will-change: transform; }
+.colline { position: absolute; left: -5%; right: -5%; bottom: 0; height: 15%; background: var(--nuit); clip-path: polygon(0 34%, 12% 22%, 27% 12%, 43% 5%, 58% 4%, 74% 11%, 88% 24%, 100% 38%, 100% 100%, 0 100%); }
+.haie { position: absolute; left: 50%; bottom: 13.5%; width: 21vmin; height: 20vmin; margin-left: -10.5vmin; }
+.haie i { position: absolute; background: var(--nuit); }
+.haie i:nth-child(-n+2) { bottom: 0; width: 1.1vmin; height: 100%; } .haie i:nth-child(2) { right: 0; }
+.haie i:nth-child(n+3) { left: -1vmin; right: -1vmin; height: 1.3vmin; } .haie i:nth-child(3) { top: 12%; } .haie i:nth-child(4) { top: 40%; } .haie i:nth-child(5) { top: 68%; }
+.ombre { position: absolute; left: 50%; top: 0; width: 58vmin; margin-left: -29vmin; max-width: none; filter: brightness(0) invert(8%) sepia(48%) saturate(2200%) hue-rotate(196deg); will-change: transform; }
+.couchant h2 { position: absolute; z-index: 3; left: 0; right: 0; top: clamp(76px, 10vh, 120px); padding-inline: var(--marge); text-align: center; color: var(--nuit); font-size: clamp(50px, 8.4vw, 150px); }
+.palmares { position: absolute; z-index: 3; inset: 0; display: grid; align-content: center; color: #fff; opacity: 0; visibility: hidden; }
+.palmares .cadre { display: grid; grid-template-columns: 1fr 1.25fr; gap: 36px clamp(40px, 6vw, 110px); align-items: center; }
+.palmares .photo { aspect-ratio: 5/4; max-height: 62vh; }
+.palmares h2 { position: static; padding: 0; text-align: left; color: inherit; font-size: clamp(42px, 5vw, 86px); }
+.palmares li { padding: 16px 0; border-top: 1px solid #fff6; display: grid; grid-template-columns: minmax(8.2em, .8fr) 1.2fr; gap: 4px 24px; align-items: baseline; }
+.palmares ul { margin-top: 30px; }
+.palmares p { line-height: 1.35; }
+@media (max-width: 860px) {
+  .palmares .cadre { grid-template-columns: 1fr; gap: 22px; } .palmares .photo { max-height: 27vh; width: 100%; aspect-ratio: auto; } .palmares li { grid-template-columns: 1fr; padding: 9px 0; font-size: 17px; } .palmares ul { margin-top: 16px; }
+}
+
+/* La nuit */
+.etapes { margin-top: clamp(48px, 6vw, 100px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px clamp(24px, 3vw, 56px); counter-reset: e; }
+.etapes li { counter-increment: e; }
+.etapes li::before { content: counter(e); display: block; font-size: clamp(76px, 8vw, 136px); font-weight: 200; line-height: .9; letter-spacing: -.05em; color: var(--or); }
+.etapes h3 { margin: 18px 0 8px; }
+@media (max-width: 1000px) { .etapes { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .etapes { grid-template-columns: 1fr; } }
+.visite { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; color: var(--nuit); background: var(--or); }
+.visite > img { width: 100%; height: 100%; object-fit: cover; }
+.visite > div { padding: clamp(52px, 7vw, 120px) var(--marge); }
+.visite h2 { font-size: clamp(46px, 5.6vw, 98px); }
+.visite .texte { margin: 24px 0 30px; }
+.questions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 44px clamp(40px, 6vw, 110px); align-items: start; }
+.questions details { border-top: 1px solid #fff6; } .questions details:last-child { border-bottom: 1px solid #fff6; }
+.questions summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-size: clamp(21px, 1.7vw, 27px); font-weight: 500; line-height: 1.25; cursor: pointer; list-style: none; }
+.questions summary::-webkit-details-marker { display: none; }
+.questions summary::after { content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--or); transition: background-color .3s, transform .4s var(--doux); }
+.questions details[open] summary::after { background: var(--or); transform: scale(1.35); }
+.questions details p { padding: 0 60px 26px 0; max-width: 38em; }
+@media (max-width: 860px) { .visite, .questions { grid-template-columns: 1fr; } .questions details p { padding-right: 0; } }
+.final h2 { font-size: clamp(66px, 14.4vw, 260px); }
+.final div div { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 22px 40px; align-items: center; }
+footer { position: relative; z-index: 1; color: #fff; background: #061227; padding-block: 64px 30px; }
+footer .cadre { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr 1.2fr; gap: 40px; }
+footer img { width: 220px; }
+footer h3 { font-size: 21px; margin-bottom: 8px; }
+footer li a { display: inline-block; padding: 7px 0; text-underline-offset: 5px; text-decoration-color: #fff6; }
+footer small { grid-column: 1 / -1; font-size: 16px; }
+@media (max-width: 1000px) { footer .cadre { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { footer .cadre { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+  .fenetre { height: auto; } .couchant { height: 200vh; }
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+<a class="passer" href="#contenu">Aller au contenu</a>
+<div id="soleil" aria-hidden="true"></div>
+
+<header id="entete"><div class="cadre">
+  <a class="logo" href="#haut" aria-label="Académie Delaveau, haut de page"><img src="media/logo-blanc.png" width="720" height="297" alt=""><img src="media/logo-nuit.png" width="720" height="297" alt=""></a>
+  <nav aria-label="Navigation principale"><a href="#formations">Nos formations</a><a href="#equipe">L’équipe</a><a href="#deauville">Deauville</a><a href="#stages">Les stages</a><a href="#admission">Admission</a></nav>
+  <a class="btn" href="https://www.academiedelaveau.com/pre-inscription-2027-2028/">Candidater</a>
+  <button id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</div></header>
+<div id="menu" hidden>
+  <nav aria-label="Menu"><a href="#formations">Nos formations</a><a href="#equipe">L’équipe</a><a href="#deauville">Deauville</a><a href="#stages">Les stages</a><a href="#admission">Admission</a><a href="#questions">Questions</a></nav>
+  <a class="btn soleil" href="https://www.academiedelaveau.com/pre-inscription-2027-2028/">Candidater</a>
+</div>
+
+<main id="contenu">
+  <section class="aube" id="haut" data-ciel="aube" data-photo>
+    <img id="aube" src="media/aube.webp" width="1600" height="1320" alt="Cavaliers de l’Académie au travail à l’aube, le souffle des chevaux visible dans le froid" fetchpriority="high">
+    <canvas id="brume" aria-hidden="true"></canvas>
+    <div class="cadre">
+      <h1 aria-label="L’excellence par passion"><span aria-hidden="true"><i style="--i:0">L’excellence</i></span><span aria-hidden="true"><i style="--i:1">par passion</i></span></h1>
+      <div class="aube-pied">
+        <p class="texte">Sport-études et stages d’excellence au Pôle International du Cheval Longines de Deauville.</p>
+        <div><a class="btn soleil" href="https://www.academiedelaveau.com/pre-inscription-2027-2028/">Candidater</a><a class="lien" href="#formations">Voir les formations</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cursus" data-ciel="aube">
+    <div class="cadre">
+      <div class="tete"><h2>Ne choisissez plus entre passion et raison</h2><p class="texte">Nous avons créé l’environnement idéal pour exceller sur les deux tableaux.</p></div>
+      <div class="double">
+        <figure data-glisse="-26"><div class="photo"><img src="media/travail.webp" width="1500" height="1000" alt="Une cavalière au travail dans le manège" loading="lazy"></div><figcaption><h3>Excellence sportive</h3><p>Programme intensif avec Patrice et Valentine Delaveau, Bertrand Lebarbier et d’autres intervenants au Pôle International : entraînement technique, préparation mentale, suivi vétérinaire.</p></figcaption></figure>
+        <figure data-glisse="26"><div class="photo"><img src="media/lycee.webp" width="1080" height="501" alt="Le lycée-collège André Maurois" loading="lazy"></div><figcaption><h3>Réussite académique</h3><p>Partenariat avec la Cité Scolaire André Maurois : horaires aménagés, suivi personnalisé et soutien scolaire. 95 % de réussite au bac.</p></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="feuilles" id="formations" data-ciel="midi" data-photo>
+    <article class="feuille"><img src="media/excellence.webp" alt="Un couple franchit un obstacle devant le château de Chantilly" loading="lazy" style="object-position:40% 40%"><div class="cadre"><h2>Excellence</h2><div class="bas"><p>Un encadrement de haut niveau, pour les cavaliers propriétaires qui visent la performance.</p><dl><div><dt>Classes</dt><dd>De la 6e à la Terminale</dd></div><div><dt>Cheval</dt><dd>Le vôtre, avec un niveau déjà acquis à l’obstacle</dd></div><div><dt>Rythme</dt><dd>Entraînement quotidien, plus de 25 concours par an</dd></div></dl><a class="btn soleil" href="https://www.academiedelaveau.com/academie-delaveau/">Section Excellence</a></div></div></article>
+    <article class="feuille"><img src="media/espoir.webp" alt="Une cavalière franchit une barre au sol dans le manège" loading="lazy" style="object-position:55% 45%"><div class="cadre"><h2>Espoir</h2><div class="bas"><p>Un parcours équilibré pour construire ses fondations, à l’école comme à cheval.</p><dl><div><dt>Classes</dt><dd>De la 6e à la Terminale</dd></div><div><dt>Cheval</dt><dd>Pas besoin du vôtre, la cavalerie est mise à disposition</dd></div><div><dt>Rythme</dt><dd>5 séances par semaine, concours club et régionaux</dd></div></dl><a class="btn soleil" href="https://www.academiedelaveau.com/academie-espoir/">Section Espoir</a></div></div></article>
+    <article class="feuille"><img src="media/lab.webp" alt="Un cavalier en plein saut en concours" loading="lazy" style="object-position:52% 40%"><div class="cadre"><h2>Le Lab</h2><div class="bas"><p>L’incubateur du haut niveau, pour continuer à progresser après le bac.</p><dl><div><dt>Âge</dt><dd>18 ans et plus</dd></div><div><dt>Cheval</dt><dd>Le vôtre, ou un cheval de sport à votre disposition</dd></div><div><dt>Rythme</dt><dd>Programme sur mesure, 12 places par promotion</dd></div></dl><a class="btn soleil" href="https://www.academiedelaveau.com/le-lab/">Découvrir Le Lab</a></div></div></article>
+  </div>
+
+  <section class="section equipe" id="equipe" data-ciel="midi" data-sans-soleil>
+    <div class="cadre maitre">
+      <div class="maitre-texte"><h2>Patrice Delaveau</h2><p class="texte">Triple vice-champion du monde, coach et mentor. L’Académie, fondée par Sabrine Delaveau, porte ses couleurs et sa philosophie.</p><p class="texte">« L’excellence n’est pas un don, c’est une exigence. Je transmets 40 ans de haut niveau à la nouvelle génération. »</p></div>
+      <div class="portrait" id="portrait"><img src="media/patrice.webp" width="612" height="987" alt="Patrice Delaveau, bras levés après une victoire" loading="lazy"></div>
+    </div>
+    <div class="duo"><div class="cadre">
+      <article><div class="photo"><img src="media/valentine.webp" alt="Valentine Delaveau" loading="lazy" style="object-position:50% 42%"></div><h3>Valentine Delaveau</h3><p>Coach</p><blockquote>« La réussite naît de la confiance. Je suis là pour transformer le doute en force et la technique en instinct pur. »</blockquote></article>
+      <article><div class="photo"><img src="media/bertrand.webp" alt="Bertrand Lebarbier à cheval" loading="lazy" style="object-position:50% 30%"></div><h3>Bertrand Lebarbier</h3><p>Coach international de dressage</p><blockquote>« Le dressage est la poésie du mouvement. La maîtrise de soi pour la maîtrise du cheval. »</blockquote></article>
+    </div></div>
+  </section>
+
+  <section class="fenetre" id="deauville" data-ciel="or" data-sans-soleil>
+    <div class="fenetre-vue">
+      <h2>Au cœur de Deauville</h2>
+      <div class="ouvre" id="ouvre"><img src="media/pole.webp" alt="Vue aérienne du Pôle International du Cheval Longines de Deauville" loading="lazy"><h2 aria-hidden="true">Au cœur de Deauville</h2><div class="cadre"><p class="texte">Plus qu’une école, un lieu de vie. Entre plages, planches et écuries, vivez votre passion dans un cadre unique au monde.</p></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="stages" data-ciel="or">
+    <div class="cadre">
+      <div class="tete"><h2>Un stage, deux séances par jour</h2><p class="texte">Vacances d’hiver, à Deauville (Saint-Arnoult) : du 8 au 12 février et du 22 au 26 février 2027. Pour cavaliers propriétaires, à partir d’une expérience de 1,10 m.</p></div>
+      <ol class="moments" aria-label="Une journée type">
+        <li style="--c:var(--aube);--s:#fff3dc;--h:70px"><span>Matin</span><h3>Travail sur le plat</h3><p>Dressage approfondi pour parfaire la connexion et la fluidité.</p></li>
+        <li style="--c:var(--midi);--s:#fff;--h:24px"><span>Midi</span><h3>Déjeuner et repos</h3><p>Un moment de convivialité au club house du Pôle International.</p></li>
+        <li style="--c:var(--couchant);--s:#ffd76a;--h:56px"><span>Après-midi</span><h3>Saut et mécanisation</h3><p>Barres, abords et parcours en conditions réelles.</p></li>
+        <li style="--c:var(--nuit);--s:#dfe9f6;--h:34px"><span>Soir</span><h3>Soins et masterclass</h3><p>Récupération des chevaux et intervention de nos experts et partenaires.</p></li>
+      </ol>
+      <div class="tarifs">
+        <article class="tarif"><h3>Immersion</h3><p><strong>169 €</strong>par jour, de 2 à 4 jours</p><p>2 cours par jour, accompagnement complet, hébergement de votre cheval en box. Hébergement du cavalier et repas non inclus.</p><a class="btn" href="https://www.academiedelaveau.com/inscription-aux-stages/">Demander une place</a></article>
+        <article class="tarif"><h3>Stage Intensif</h3><p><strong>769 €</strong>du lundi au vendredi</p><p>2 séances quotidiennes, réparties entre Patrice Delaveau, Bertrand Lebarbier et Valentine Delaveau. Suivi personnalisé, masterclass et hébergement de votre cheval inclus.</p><a class="btn" href="https://www.academiedelaveau.com/inscription-aux-stages/">Demander une place</a></article>
+        <article class="tarif"><h3>Stage Prestige</h3><p><strong>789 €</strong>la semaine entière</p><p>Le stage Intensif complet et la même équipe, avec le week-end en plus : 2 jours d’accès au Pôle International.</p><a class="btn" href="https://www.academiedelaveau.com/inscription-aux-stages/">Demander une place</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="couchant" id="couchant" data-ciel="couchant" data-sans-soleil>
+    <div class="couchant-vue" id="scene">
+      <div class="astre" id="astre"></div>
+      <div class="haie" id="haie"><i></i><i></i><i></i><i></i><i></i></div>
+      <img class="ombre" id="ombre" src="media/cheval-saut.webp" width="881" height="627" alt="" loading="lazy">
+      <div class="colline" id="colline"></div>
+      <h2 id="voyage">L’excellence est un voyage</h2>
+      <div class="palmares" id="palmares"><div class="cadre">
+        <div class="photo"><img src="media/zoe.webp" width="1080" height="675" alt="Zoé Aernoult en écharpe tricolore après sa victoire" loading="lazy"></div>
+        <div><h2>Ils sont passés par l’Académie</h2><ul><li><h3>Zoé Aernoult</h3><p>Championne de France Junior et étudiante en droit</p></li><li><h3>Aristide Huger</h3><p>Du niveau 1,10 m au Grand Prix 1,30 m 1★</p></li><li><h3>Alexandre Gauvin</h3><p>Progression jusqu’au niveau Ranking 1,45 m</p></li><li><h3>Esteban Souchu</h3><p>Cavalier professionnel aux États-Unis, aujourd’hui cavalier maison pour Simon Delestre</p></li></ul></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="section" id="admission" data-ciel="nuit">
+    <div class="cadre">
+      <h2>Rejoindre l’Académie</h2>
+      <ol class="etapes">
+        <li><h3>Candidature</h3><p>Remplissez le dossier en ligne, avec votre parcours équestre et scolaire.</p></li>
+        <li><h3>Contact</h3><p>Nous échangeons avec vous sur votre projet, vos ambitions et vos expériences.</p></li>
+        <li><h3>Décision</h3><p>En cas d’admission, nous construisons un programme personnalisé avec la famille.</p></li>
+        <li><h3>Intégration</h3><p>Avant la rentrée, vous rencontrez l’équipe pédagogique et les autres académiciens.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="visite" data-ciel="nuit"><img src="media/groupe.webp" width="1700" height="1134" alt="L’équipe et les élèves de l’Académie dans les écuries" loading="lazy"><div><h2>Journée portes ouvertes 2027</h2><p class="texte">La date sera annoncée très prochainement. Écrivez-nous, nous vous préviendrons dès qu’elle sera fixée.</p><a class="btn" href="https://www.academiedelaveau.com/portes-ouvertes/">Être informé</a></div></section>
+
+  <section class="section" id="questions" data-ciel="nuit"><div class="cadre questions">
+    <div><h2>Vos questions</h2></div>
+    <div>
+      <details open><summary>Quelle formation correspond à mon projet ?</summary><p>La Section Excellence pour le haut niveau, ou la Section Espoir pour construire vos fondations. Les deux accueillent toutes les classes, de la 6e à la Terminale.</p></details>
+      <details><summary>Je n’ai pas de cheval, puis-je candidater ?</summary><p>Oui, la Section Espoir est conçue pour les cavaliers sans cheval propriétaire. Le Pôle International du Cheval met à disposition une cavalerie de qualité, adaptée à tous les niveaux.</p></details>
+      <details><summary>Comment s’organisent les études et l’hébergement ?</summary><p>Le Collège et le Lycée André Maurois proposent des emplois du temps compatibles avec l’entraînement, des études surveillées et des solutions d’internat, avec un encadrement adapté.</p></details>
+      <details><summary>Peut-on passer d’Espoir à Excellence en cours d’année ?</summary><p>Oui, après validation des coachs et si les prérequis sportifs et scolaires sont réunis.</p></details>
+    </div>
+  </div></section>
+
+  <section class="section final" data-ciel="nuit"><div class="cadre"><h2>Il ne manque que vous</h2><div><p class="texte">Intégrez la promotion 2027-2028.</p><a class="btn soleil" href="https://www.academiedelaveau.com/pre-inscription-2027-2028/">Candidater</a><a class="lien" href="https://www.academiedelaveau.com/contactez-nous/">Nous contacter</a></div></div></section>
+</main>
+
+<footer><div class="cadre">
+  <img src="media/logo-blanc.png" width="720" height="297" alt="Académie Delaveau" loading="lazy">
+  <div><h3>Découvrir</h3><ul><li><a href="https://www.academiedelaveau.com/academie-delaveau/">Section Excellence</a></li><li><a href="https://www.academiedelaveau.com/academie-espoir/">Section Espoir</a></li><li><a href="https://www.academiedelaveau.com/le-lab/">Le Lab</a></li><li><a href="https://www.academiedelaveau.com/les-stages/">Les stages</a></li></ul></div>
+  <div><h3>Nous trouver</h3><p>Pôle International du Cheval Longines Deauville<br>14 avenue Ox and Bucks<br>14800 Saint-Arnoult</p></div>
+  <div><h3>Nous joindre</h3><ul><li><a href="tel:+33616017066">06 16 01 70 66</a></li><li><a href="mailto:contact@academiedelaveau.com">contact@academiedelaveau.com</a></li><li><a href="https://www.instagram.com/academie_delaveau/">Instagram</a></li><li><a href="https://www.facebook.com/AcademieDelaveau">Facebook</a></li></ul></div>
+  <small>© 2026 Académie Delaveau. <a href="https://www.academiedelaveau.com/mentions-legales/">Mentions légales</a></small>
+</div></footer>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id), racine = document.documentElement;
+  const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const borne = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const mel = (a, b, t) => a + (b - a) * t;
+  const lisse = (t) => t * t * (3 - 2 * t);
+  const rvb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const melC = (a, b, t) => { const x = rvb(a), y = rvb(b); return "#" + x.map((v, i) => Math.round(mel(v, y[i], t)).toString(16).padStart(2, "0")).join(""); };
+  const avance = (el) => borne(-el.getBoundingClientRect().top / Math.max(1, el.offsetHeight - innerHeight));
+  const proche = (el) => { const r = el.getBoundingClientRect(); return r.bottom > -100 && innerHeight + 100 > r.top; };
+
+  /* ---- Les cinq ciels : fond, soleil, position du soleil (en % de l'écran), taille ---- */
+  const CIELS = {
+    aube: ["#ffd3a1", "#ffebcd", 14, 74, 1.5],
+    midi: ["#c6e4fa", "#fff6cf", 62, 22, .8],
+    or: ["#ffdf85", "#fff3c9", 86, 34, 1.3],
+    couchant: ["#f4753f", "#ffd76a", 50, 60, 1.6],
+    nuit: ["#0a1c38", "#23395c", 84, 24, .62],
+  };
+  const sections = [...document.querySelectorAll("[data-ciel]")], soleil = $("soleil"), entete = $("entete");
+  let cielVu = "";
+  function ciel() {
+    const milieu = innerHeight / 2, zone = innerHeight * .3;
+    let k = sections.length - 1;
+    for (let i = 0; sections.length > i; i++) if (sections[i].getBoundingClientRect().bottom > milieu) { k = i; break; }
+    const s = sections[k], r = s.getBoundingClientRect(), avant = sections[k - 1], apres = sections[k + 1];
+    let a = CIELS[s.dataset.ciel], b = a, t = 0;
+    /* Fondu autour des frontières ; la nuit tombe à l'intérieur de la scène du couchant. */
+    if (apres && zone > r.bottom - milieu) { b = CIELS[apres.dataset.ciel]; t = .5 - (r.bottom - milieu) / zone / 2; }
+    else if (avant && zone > milieu - r.top) { a = CIELS[avant.dataset.ciel]; b = CIELS[s.dataset.ciel]; t = .5 + (milieu - r.top) / zone / 2; }
+    t = lisse(borne(t));
+    const fond = s.id === "admission" || s.id === "couchant" && a === CIELS.couchant && b === CIELS.nuit ? "#0a1c38" : melC(a[0], b[0], t);
+    const local = r.height > 0 ? borne((milieu - r.top) / r.height) : 0;
+    const x = mel(a[2], b[2], t) + (local - .5) * 10, y = mel(a[3], b[3], t) - Math.sin(local * Math.PI) * 6;
+    soleil.style.transform = `translate3d(${(x * innerWidth / 100).toFixed(1)}px,${(y * innerHeight / 100).toFixed(1)}px,0) scale(${mel(a[4], b[4], t).toFixed(3)})`;
+    soleil.style.background = melC(a[1], b[1], t);
+    soleil.style.opacity = "sansSoleil" in s.dataset ? 0 : 1;
+    const cle = fond + s.id;
+    if (cle !== cielVu) {
+      cielVu = cle;
+      const nuit = fond === "#0a1c38";
+      racine.style.setProperty("--ciel", fond);
+      racine.style.setProperty("--encre", nuit ? "#ffffff" : "#0a1c38");
+      entete.classList.toggle("soir", nuit);
+    }
+    entete.classList.toggle("jour", !sections.some((el) => { const q = el.getBoundingClientRect(); return "photo" in el.dataset && 44 > q.top && q.bottom > 44; }));
+  }
+
+  /* ---- La brume de l'aube (WebGL) ---- */
+  const toile = $("brume"), gl = toile.getContext("webgl", { premultipliedAlpha: true, alpha: true });
+  let peintBrume = null, souris = [.5, .5], sx = .5, sy = .5;
+  if (gl) {
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float;uniform vec2 r,m;uniform float t;
+      float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+      float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+      float b(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+      void main(){vec2 u=gl_FragCoord.xy/r,q=vec2(u.x*r.x/r.y,u.y*1.9)*2.1;
+        float w=b(q+vec2(t*.05,0.)),d=b(q+vec2(w*1.6-t*.09,w-t*.02));
+        float creux=smoothstep(.0,.42,distance(vec2(u.x*r.x/r.y,u.y),vec2(m.x*r.x/r.y,m.y)));
+        float a=smoothstep(.34,.82,d)*smoothstep(.04,.3,u.y)*smoothstep(.86,.34,u.y)*mix(.35,1.,creux)*.78;
+        gl_FragColor=vec4(vec3(1.,.9,.76)*a,a);}`));
+    gl.linkProgram(pr);
+    if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+      gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const p = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
+      const ur = gl.getUniformLocation(pr, "r"), ut = gl.getUniformLocation(pr, "t"), um = gl.getUniformLocation(pr, "m");
+      peintBrume = (t) => { sx += (souris[0] - sx) * .04; sy += (souris[1] - sy) * .04; gl.viewport(0, 0, toile.width, toile.height); gl.uniform2f(ur, toile.width, toile.height); gl.uniform1f(ut, t / 1000); gl.uniform2f(um, sx, sy); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    }
+  }
+  const haut = $("haut");
+  haut.addEventListener("pointermove", (e) => { souris = [e.clientX / innerWidth, 1 - e.clientY / innerHeight]; });
+
+  /* ---- Scènes ---- */
+  const feuilles = [...document.querySelectorAll(".feuille")], glisses = calme ? [] : [...document.querySelectorAll("[data-glisse]")];
+  const fenetre = $("deauville"), ouvre = $("ouvre"), couchant = $("couchant"), portrait = $("portrait");
+  function scenes() {
+    if (!calme) {
+      if (proche(haut)) $("aube").style.transform = `translate3d(0,${(scrollY * .22).toFixed(1)}px,0) scale(${(1 + scrollY / innerHeight * .08).toFixed(4)})`;
+      feuilles.forEach((f, i) => {
+        const suivante = feuilles[i + 1]; if (!suivante) return;
+        const q = borne(1 - suivante.getBoundingClientRect().top / innerHeight);
+        f.style.transform = `scale(${(1 - q * .09).toFixed(4)})`; f.style.filter = q ? `brightness(${(1 - q * .5).toFixed(3)})` : "";
+      });
+      glisses.forEach((g) => { if (proche(g)) { const r = g.getBoundingClientRect(); g.style.transform = `translate3d(0,${((r.top + r.height / 2 - innerHeight / 2) / innerHeight * g.dataset.glisse * -1).toFixed(1)}px,0)`; } });
+      if (proche(portrait)) portrait.style.setProperty("--leve", (borne(portrait.getBoundingClientRect().top / innerHeight) * 70).toFixed(1));
+    }
+    if (proche(fenetre)) {
+      const p = calme ? 1 : lisse(borne(avance(fenetre) / .72));
+      ouvre.style.setProperty("--v", mel(24, 0, p).toFixed(2) + "%"); ouvre.style.setProperty("--w", mel(innerWidth > 860 ? 36 : 22, 0, p).toFixed(2) + "%");
+      ouvre.style.setProperty("--z", mel(1.45, 1, p).toFixed(3)); ouvre.style.setProperty("--o", borne((p - .7) / .3).toFixed(2));
+    }
+    if (proche(couchant)) {
+      const p = avance(couchant), v = Math.min(innerWidth, innerHeight) / 100;
+      const vol = borne(p / .56), u = calme ? 0 : mel(-1.25, 1.25, vol), nuit = lisse(borne((p - .5) / .2)), fin = borne((p - .68) / .1);
+      /* Parabole : sommet au-dessus de la haie. */
+      const sommet = $("haie").offsetTop - 37 * v;
+      $("ombre").style.transform = `translate3d(${(u * (innerWidth / 2 + 24 * v)).toFixed(1)}px,${(sommet + u * u * 34 * v).toFixed(1)}px,0) rotate(${(u * 20).toFixed(2)}deg)`;
+      $("ombre").style.opacity = 1 - fin;
+      const c = melC("#f4753f", "#0a1c38", nuit);
+      $("scene").style.background = c; couchant.style.background = c;
+      $("astre").style.transform = `translate3d(0,${mel(-8 * v, 105 * v, lisse(borne((p - .12) / .56))).toFixed(1)}px,0)`;
+      $("astre").style.background = melC("#ffd76a", "#ff9d5c", borne(p / .5));
+      $("voyage").style.opacity = 1 - borne((p - .4) / .1);
+      const pal = $("palmares"); pal.style.opacity = fin; pal.style.visibility = fin ? "visible" : "hidden"; pal.style.transform = `translateY(${((1 - fin) * 40).toFixed(1)}px)`;
+      ["haie", "colline", "astre"].forEach((id) => { $(id).style.opacity = 1 - fin; });
+    }
+  }
+
+  /* ---- Les titres penchent avec la vitesse ---- */
+  let yVu = scrollY, pen = 0, penVu = 0;
+  function penche() {
+    const vit = scrollY - yVu; yVu = scrollY;
+    pen += (borne(-vit * .32, -14, 14) - pen) * .12;
+    const q = Math.round(pen * 2) / 2;
+    if (q !== penVu) { penVu = q; racine.style.setProperty("--pen", q); }
+  }
+
+  /* ---- En-tête, menu ---- */
+  const menu = $("menu"), burger = $("burger"); let dernier = scrollY;
+  addEventListener("scroll", () => { const y = scrollY; if (menu.hidden && Math.abs(y - dernier) > 6) { entete.classList.toggle("cache", y > dernier && y > 200); dernier = y; } }, { passive: true });
+  const ouvreMenu = (o) => { menu.hidden = !o; burger.setAttribute("aria-expanded", o); burger.textContent = o ? "Fermer" : "Menu"; racine.style.overflow = o ? "hidden" : ""; entete.style.cssText = o ? "background:none;color:#fff" : ""; };
+  burger.addEventListener("click", () => ouvreMenu(menu.hidden));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) ouvreMenu(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { ouvreMenu(false); burger.focus(); } });
+  matchMedia("(min-width: 1001px)").addEventListener("change", (e) => { if (e.matches) ouvreMenu(false); });
+
+  const taille = () => { toile.width = toile.clientWidth * .5; toile.height = toile.clientHeight * .5; if (calme && peintBrume) peintBrume(9000); };
+  addEventListener("resize", taille); taille();
+  function boucle(t) {
+    ciel(); scenes();
+    if (!calme) { penche(); if (peintBrume && proche(haut)) peintBrume(t + 9000); }
+    requestAnimationFrame(boucle);
+  }
+  requestAnimationFrame(boucle);
+  setTimeout(() => racine.classList.add("pret"), 60);
+}
+</script>
+</body>
+</html>
