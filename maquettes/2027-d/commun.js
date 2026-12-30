@@ -27,7 +27,7 @@ const AD = (() => {
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { ouvre(false); burger.focus(); } });
   large.addEventListener("change", (e) => { if (e.matches) ouvre(false); });
 
-  setTimeout(() => racine.classList.add("pret"), 120);
+  if (!racine.classList.contains("arrive")) setTimeout(() => racine.classList.add("pret"), 120); else setTimeout(() => racine.classList.add("pret"), 4000); /* sous le rideau, campus.js donne le départ */
 
   /* Citation découpée en mots, éclairés au défilement */
   function citation(el) {

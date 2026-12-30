@@ -345,3 +345,40 @@ header.menu-ouvert.sur-fonce { background: #fff; color: var(--encre); } header.m
 @media (max-width: 760px) { .autres { grid-template-columns: 1fr; } .autres a { border-right: 0; border-bottom: 1px solid var(--trait); } }
 @media (max-width: 1240px) { header nav { gap: 20px; } header nav a { font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; } }
+
+/* ------------------------------------------------------------------ Deux campus : sélecteur, rideau, portes */
+.campus { position: relative; display: grid; grid-template-columns: 1fr 1fr; flex: none; }
+.campus a { position: relative; display: grid; place-items: center; min-height: 44px; padding: 0 16px; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.campus::before { content: ""; position: absolute; left: 0; bottom: 5px; width: 50%; height: 4px; background: var(--bleu); transition: transform .6s var(--barre); }
+.campus::after { content: ""; position: absolute; z-index: -1; inset: auto 0 5px; height: 4px; background: currentColor; opacity: .22; }
+[data-campus="riviera"]:not([data-vers]) .campus::before, [data-vers="riviera"] .campus::before { transform: translateX(100%); }
+header.sur-fonce:not(.plein) .campus::before { background: #fff; }
+header nav:not(.campus) { margin-left: auto; }
+@media (max-width: 1320px) { header nav:not(.campus), header .btn { display: none; } #burger { display: block; } }
+@media (max-width: 1000px) { header .campus { display: grid; } }
+@media (max-width: 560px) { header .cadre { gap: 10px; } header .logo img { width: clamp(76px, 24vw, 108px); height: auto; } .campus a { padding: 0 7px; font-size: 14px; } #burger { padding-inline: 0; } }
+
+#rideau { --sens: -1; position: fixed; z-index: 90; inset: 0; display: grid; place-content: center; visibility: hidden; overflow: hidden; background: #0050a1; color: #fff; text-align: center; pointer-events: none; }
+[data-campus="riviera"]:not([data-vers]) #rideau, [data-vers="riviera"] #rideau { --sens: 1; background: #0b76c8; }
+#rideau::before, #rideau::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; background: repeating-linear-gradient(90deg, #fff 0 20%, #fff0 0 40%); }
+#rideau::before { top: 0; } #rideau::after { bottom: 0; }
+#rideau p { font-size: 18px; font-weight: 600; }
+#rideau .nom { overflow: hidden; padding-top: .14em; font: 600 clamp(84px, 19vw, 340px)/.84 var(--titre); text-transform: uppercase; letter-spacing: -.02em; white-space: nowrap; } #rideau .nom span { display: block; }
+#rideau .lat { margin-top: .2em; font: 500 clamp(30px, 3.4vw, 56px)/1 var(--titre); font-variant-numeric: tabular-nums; }
+.part #rideau { visibility: visible; pointer-events: auto; animation: rideau-entre .85s var(--barre) both; } .part #rideau .nom span { animation: nom-monte .9s var(--doux) .4s both; }
+.part main { transform: translateY(calc(var(--pousse, -1) * 9vh)); transition: transform .85s var(--barre); } [data-vers="normandie"].part { --pousse: 1; }
+.arrive #rideau { visibility: visible; } .arrive.ouvre #rideau { animation: rideau-sort .95s var(--barre) both; } .arrive.ouvre #rideau > div { animation: rideau-suit .95s var(--barre) both; }
+@keyframes rideau-entre { from { transform: translateY(calc(var(--sens) * 100%)); } to { transform: none; } }
+@keyframes rideau-sort { from { transform: none; } to { transform: translateY(calc(var(--sens) * -100%)); } }
+@keyframes rideau-suit { from { transform: none; } to { transform: translateY(calc(var(--sens) * 45%)); } }
+@keyframes nom-monte { from { transform: translateY(115%); } to { transform: none; } }
+
+.portes-campus { display: grid; grid-template-columns: 1fr 1fr; color: #fff; }
+.portes-campus a { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(60px, 9vw, 170px); padding: clamp(26px, 3vw, 54px) var(--marge); background: #0050a1; text-decoration: none; }
+.portes-campus a + a { background: #0b76c8; }
+.portes-campus strong { display: block; font: 600 clamp(56px, 9.4vw, 190px)/.84 var(--titre); text-transform: uppercase; letter-spacing: -.02em; white-space: nowrap; }
+.portes-campus small { display: flex; justify-content: space-between; gap: 20px; font-size: 17px; font-weight: 500; } .portes-campus em { display: inline-block; margin-top: 18px; font-style: normal; font-weight: 600; border-bottom: 2px solid #fff; } .portes-campus [aria-current] em { border-color: #fff0; }
+@media (max-width: 760px) { .portes-campus { grid-template-columns: 1fr; } .portes-campus strong { font-size: 17vw; } }
+.annonce { background: #a6d8f5; }
+@media (max-width: 420px) { header .cadre { gap: 8px; } header .logo img { width: 72px; } .campus a { padding: 0 4px; } #burger { min-width: 44px; } }
+@media (max-width: 350px) { header .campus { display: none; } }

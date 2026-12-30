@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-campus="normandie">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,10 +12,14 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<script>document.documentElement.classList.add("js");</script>
+<div id="rideau" aria-hidden="true"><div><p>Académie Delaveau, <span class="ville"></span></p><p class="nom"><span></span></p><p class="lat"></p></div></div>
+<script>{ const r = document.documentElement; r.classList.add("js");
+  try { let m = null; try { m = sessionStorage.getItem("campus"); sessionStorage.removeItem("campus"); } catch (_) {} if (!m && window.name.startsWith("campus")) { m = window.name.slice(6); window.name = ""; }
+    m = JSON.parse(m); if (m && m.vers === r.dataset.campus && 15000 > Date.now() - m.a && !matchMedia("(prefers-reduced-motion: reduce)").matches) { r.classList.add("arrive"); setTimeout(() => r.classList.remove("arrive"), 5000); } } catch (_) {} }</script>
 <a class="passer" href="#contenu">Aller au contenu</a>
 <header id="entete" class="sur-fonce"><div class="cadre">
   <a class="logo" href="index.html" aria-label="Académie Delaveau, accueil"><img src="media/logo-bleu.png" width="720" height="297" alt=""><img src="media/logo-blanc.png" width="720" height="297" alt=""></a>
+  <nav class="campus" aria-label="Choisir le campus"><a href="index.html" data-vers="normandie" aria-current="true">Normandie</a><a href="french-riviera.html" data-vers="riviera">Côte d’Azur</a></nav>
   <nav aria-label="Navigation principale"><a href="section-excellence.html" aria-current="page">Excellence</a><a href="section-espoir.html">Espoir</a><a href="le-lab.html">Le Lab</a><a href="les-stages.html">Les stages</a><a href="index.html#equipe">L’encadrement</a><a href="index.html#admission">Admission</a></nav>
   <a class="btn" href="https://www.academiedelaveau.com/pre-inscription-2027-2028/">Candidater</a>
   <button id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -41,6 +45,8 @@
 <nav class="autres" aria-label="Autres formations"><a href="section-espoir.html"><span>Sans cheval propriétaire</span>Section Espoir</a><a href="le-lab.html"><span>Après le bac</span>Le Lab</a><a href="les-stages.html"><span>Pendant les vacances</span>Les stages</a></nav>
 </main>
 
+<nav class="portes-campus" aria-label="Les deux campus"><a href="index.html" data-vers="normandie" aria-current="true"><small><span>Deauville, depuis 2019</span><span>49°21′ N</span></small><span><strong>Normandie</strong><em>Vous êtes ici</em></span></a><a href="french-riviera.html" data-vers="riviera"><small><span>Biot, rentrée de septembre 2027</span><span>43°37′ N</span></small><span><strong>Côte d’Azur</strong><em>Voir ce campus</em></span></a></nav>
+
 <footer class="sombre"><div class="cadre">
   <img src="media/logo-blanc.png" width="720" height="297" alt="Académie Delaveau" loading="lazy">
   <div><h3>Découvrir</h3><ul><li><a href="section-excellence.html">Section Excellence</a></li><li><a href="section-espoir.html">Section Espoir</a></li><li><a href="le-lab.html">Le Lab</a></li><li><a href="les-stages.html">Les stages</a></li></ul></div>
@@ -50,6 +56,7 @@
 </div></footer>
 
 <script src="commun.js"></script>
+<script src="campus.js"></script>
 <script src="pages.js"></script>
 </body>
 </html>
