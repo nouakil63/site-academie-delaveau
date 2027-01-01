@@ -68,14 +68,12 @@ export const PHOTOS = {
   'r-stade': ['Le court central de la Mouratoglou Academy, face aux pins', '60% 72%', 'Fournie par l’Académie. Auteur à confirmer'],
   'r-courts': ['Les courts de la Mouratoglou Academy sous le soleil', '50% 65%', 'Fournie par l’Académie. Auteur à confirmer'],
   'r-piscine': ['La piscine du campus', '50% 60%', 'Fournie par l’Académie. Auteur à confirmer'],
-  antibes: ['Antibes et les Alpes vues de la mer', '20% 78%', 'Kyle Spencer, licence Unsplash'],
   golfe: ['Le golfe de Saint-Tropez', '50% 60%', 'bapt, licence Unsplash'],
-  pin: ['Un pin au-dessus de la Méditerranée', '40% 50%', 'Anthony Salerno, licence Unsplash'],
   monaco: ['Le port de Monaco', '50% 60%', 'David Vives, licence Unsplash'],
 };
 
 /* Textes repris du site officiel (relus le 1er janvier 2027). French Riviera n'y figure pas encore :
-   ses textes viennent de la page préparée pour le site (pull request 25). Ne rien ajouter sans source. */
+   ses textes ont été validés et corrigés par l'Académie le 1er janvier 2027. Ne rien ajouter sans source. */
 export const PARCOURS = {
   excellence: { page: 'excellence.html', photo: 'concours-vol', situation: 'Pendant ma scolarité, avec mon cheval', pitch: 'Un encadrement de haut niveau au Pôle International du Cheval. Coaching quotidien, suivi en compétition et gestion de carrière.', faits: [['Classes', '6e à Terminale'], ['Cheval', 'Le vôtre'], ['Concours', '25+ par an']] },
   espoir: { page: 'espoir.html', photo: 'galop', situation: 'Pendant ma scolarité, sans cheval', pitch: 'Un parcours sport-études équilibré pour les jeunes cavaliers passionnés, alliant réussite scolaire et progression équestre.', faits: [['Classes', '6e à Terminale'], ['Cheval', 'Mis à disposition'], ['Rythme', '5 séances par semaine']] },
@@ -166,9 +164,9 @@ export const ACADEMIES = [
 ];
 
 export const COACHS = [
-  { photo: 'patrice', nom: 'Patrice Delaveau', role: 'Coach et mentor, triple vice-champion du monde', mot: 'L’excellence n’est pas un don, c’est une exigence. Je transmets 40 ans de haut niveau à la nouvelle génération.', texte: 'Il supervise l’ensemble du programme Espoir et est le coach référent du Lab.', points: ['Technique élite', 'Vision du parcours', 'Expérience 5★'], sud: 'Saut d’obstacles' },
+  { photo: 'patrice', nom: 'Patrice Delaveau', role: 'Coach et mentor, triple vice-champion du monde', mot: 'L’excellence n’est pas un don, c’est une exigence. Je transmets 40 ans de haut niveau à la nouvelle génération.', texte: 'Il supervise l’ensemble du programme Espoir et est le coach référent du Lab.', points: ['Technique élite', 'Vision du parcours', 'Expérience 5★'], sud: 'Triple vice-champion du monde, en individuel et par équipe', presence: 'Présent très régulièrement, tout au long de l’année' },
   { photo: 'valentine', nom: 'Valentine Delaveau', role: 'Coach', mot: 'La réussite naît de la confiance. Je suis là pour transformer le doute en force et la technique en instinct pur.', texte: '', points: ['Accompagnement', 'Suivi quotidien', 'Performance CSO'], sud: 'Cavalière internationale et coach' },
-  { photo: 'bertrand', nom: 'Bertrand Lebarbier', role: 'Coach international de dressage', mot: 'Le dressage est la poésie du mouvement. La maîtrise de soi pour la maîtrise du cheval.', texte: '', points: ['Travail sur le plat', 'Biomécanique', 'Harmonie'], sud: 'Dressage et travail sur le plat' },
+  { photo: 'bertrand', nom: 'Bertrand Lebarbier', role: 'Coach international de dressage', mot: 'Le dressage est la poésie du mouvement. La maîtrise de soi pour la maîtrise du cheval.', texte: '', points: ['Travail sur le plat', 'Biomécanique', 'Harmonie'], sud: 'Cavalier et coach international de dressage' },
 ];
 
 export const ANCIENS = [
@@ -194,9 +192,12 @@ export const FAQ_STAGES = [
 ];
 export const FAQ_RIVIERA = [
   { q: 'Quand ouvre l’Académie French Riviera ?', a: 'À la rentrée de septembre 2027.' },
-  { q: 'À qui s’adresse-t-elle ?', a: 'Aux jeunes cavaliers, français et internationaux, qui portent un projet sportif ambitieux, tourné vers la compétition et le haut niveau, sans rien céder sur leurs études.' },
+  { q: 'À qui s’adresse-t-elle ?', a: 'Aux jeunes cavaliers, français et internationaux, qui portent un projet sportif ambitieux, tourné vers la compétition et le haut niveau, sans rien céder sur leurs études. L’académie reste à taille humaine et l’accompagnement est individualisé.' },
   { q: 'Où se passent les cours et l’internat ?', a: 'Les cavaliers suivent leur scolarité et vivent en internat sur le campus de la Mouratoglou Academy, à Biot. Deux cursus sont proposés : français ou américain.' },
-  { q: 'Où montent les cavaliers ?', a: `Le travail à cheval se déroule aux ${ECURIES} : saut d’obstacles, dressage et travail sur le plat, avec un coach présent sur place au quotidien.` },
+  { q: 'Où montent les cavaliers ?', a: `Le travail à cheval se déroule aux ${ECURIES} : saut d’obstacles, dressage et travail sur le plat, avec Emmanuel Girodon, coach permanent, présent sur place au quotidien.` },
+  { q: 'Quel niveau faut-il, et faut-il un cheval ?', a: 'Il faut avoir son cheval et tourner sur des épreuves à 1,10 m minimum.' },
+  { q: 'Comment se passe la semaine ?', a: 'Les cours à cheval ont lieu du lundi au vendredi. Le week-end est réservé aux concours quand il y en a, environ deux par mois.' },
+  { q: 'Comment candidater, et jusqu’à quand ?', a: 'Directement sur le site, jusqu’à fin juillet 2027. Pour toute question, contactez Sabrine ou Norman.' },
 ];
 
 const J = 'https://www.academiedelaveau.com/';

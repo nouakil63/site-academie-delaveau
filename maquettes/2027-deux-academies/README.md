@@ -34,11 +34,11 @@ Déposer le MP4 dans `media/`, indiquer son nom dans `FILM_VIDEO` (`src/contenu.
 
 1. Droits des photos : plusieurs portent une signature de photographe. La page `credits.html` liste les auteurs connus et ceux à confirmer.
 2. Photos de French Riviera (`media/r-*.webp`), fournies par l'Académie, qui confirme l'accord de tous le 1er janvier 2027. Reste à connaître leur auteur, et à savoir si les cavaliers ont accès à la salle et aux courts montrés.
-3. Quatre paysages de la Côte d'Azur restent des images Unsplash (section « La Côte d'Azur »).
+3. Section « Les concours » de French Riviera : l'Académie veut des photos des concours de la région (Monaco, Gassin). Aucune image libre de droits trouvée le 1er janvier 2027. En attendant : deux photos de concours de l'Académie à Deauville et deux paysages Unsplash (Monaco, golfe de Saint-Tropez).
 4. Photo de Patrice Delaveau saluant à cheval (`media/patrice.webp`) : le fichier reçu ne fait que 319 × 460 px. À remplacer par l'original, avec l'accord du photographe.
 5. Accord de la Mouratoglou Academy et des écuries pour être nommées.
 6. Tarifs des parcours à l'année et de French Riviera : non publics, remplacés par « contactez-nous ».
-   Textes de French Riviera : absents du site officiel, repris de la page préparée pour lui (pull request 25). À valider par l'Académie.
+   Textes de French Riviera : absents du site officiel, validés et corrigés par l'Académie le 1er janvier 2027. Ne pas afficher le nombre de places ni les tarifs.
 7. Chiffres repris du site officiel (95 % au bac, plus de 100 cavaliers formés) : à revalider.
 
 Les formulaires préparent un e-mail sans l'envoyer. Candidature et paiement des stages renvoient aux formulaires officiels actuels.

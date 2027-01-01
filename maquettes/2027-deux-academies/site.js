@@ -166,7 +166,7 @@ function messages(sur) {
       champs.forEach(c => faux.includes(c) ? c.setAttribute('aria-invalid', 'true') : c.removeAttribute('aria-invalid'));
       if (faux.length) { etat.textContent = 'À compléter : ' + faux.map(c => c.name.toLowerCase() + (c.type === 'email' && c.value ? ' (adresse incomplète)' : '')).join(', ') + '.'; faux[0].focus(); return; }
       etat.textContent = '';
-      const texte = 'Bonjour,\n\n' + champs.filter(c => c.value).map(c => `${c.name} : ${c.value}`).join('\n') + '\n', sujet = f.dataset.message === 'riviera' ? 'Projet sportif, French Riviera' : 'Demande : ' + $('#c-objet', f).value;
+      const texte = 'Bonjour,\n\n' + champs.filter(c => c.value).map(c => `${c.name} : ${c.value}`).join('\n') + '\n', sujet = f.dataset.message === 'riviera' ? 'Candidature, French Riviera' : 'Demande : ' + $('#c-objet', f).value;
       $('.pret', f).hidden = false; $('.pret textarea', f).value = texte; $('[data-envoi]', f).href = `mailto:contact@academiedelaveau.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(texte)}`; $('[data-envoi]', f).focus();
     });
     sur($('[data-copier]', f), 'click', async e => { const z = $('.pret textarea', f); try { await navigator.clipboard.writeText(z.value); e.target.textContent = 'Message copié'; } catch { z.focus(); z.select(); e.target.textContent = 'Texte sélectionné, copiez-le'; } });
