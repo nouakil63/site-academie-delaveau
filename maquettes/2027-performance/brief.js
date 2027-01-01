@@ -43,7 +43,7 @@ window.BRIEF = {
     ['Le cavalier', 'plat', 'Corps et tête', 'Le développement personnel, avec le sport', ['Préparation physique', 'Accompagnement mental', 'Gestion du stress', 'Confiance en soi', 'Respect et engagement', 'Suivi du cheval']]
   ],
   biot: [
-    ['Les études', 'biotEcole', '6e à Terminale', 'Grade 6 à Grade 12', ['Cursus français', 'Ou cursus américain', 'Cours sur le campus']],
+    ['Les études', 'biotCours', '6e à Terminale', 'Grade 6 à Grade 12', ['Cursus français', 'Ou cursus américain', 'Cours sur le campus']],
     ['L’internat', 'rivieraLieu', 'Sur place', 'À côté des salles de cours', ['Mouratoglou Academy', 'À Biot', 'Collège et lycée']],
     ['Les trajets', 'rivieraParcours', 'En navette', 'Entre le campus et les écuries', ['Écuries de Flore Picasso', 'Coach permanent sur place']]
   ]
