@@ -14,13 +14,7 @@ window.PRACTICAL = {
         "price": 169,
         "unit": "/ jour",
         "duration": "2 à 4 jours",
-        "items": [
-          "Deux cours par jour",
-          "Accompagnement complet par l’Académie",
-          "Hébergement du cheval en box sur paille",
-          "Deux jours : 338 € · Trois jours : 507 € · Quatre jours : 676 €",
-          "Hébergement du cavalier et repas non inclus"
-        ]
+        "items": ["Deux cours par jour", "Accompagnement de l’Académie", "Deux, trois ou quatre jours"]
       },
       {
         "key": "intensif",
@@ -28,13 +22,7 @@ window.PRACTICAL = {
         "price": 769,
         "unit": "/ stage",
         "duration": "Du lundi au vendredi · 5 jours",
-        "items": [
-          "Deux séances quotidiennes",
-          "Cours avec Patrice Delaveau, visionnage vidéo et débriefing",
-          "Suivi personnalisé du cheval et du cavalier : soins et conseils",
-          "Masterclass avec les partenaires professionnels",
-          "Hébergement du cheval en box sur paille inclus"
-        ]
+        "items": ["Deux séances par jour", "Cours avec Patrice Delaveau", "Vidéo et débriefing", "Soins et conseils personnalisés", "Masterclass partenaires"]
       },
       {
         "key": "prestige",
@@ -42,13 +30,7 @@ window.PRACTICAL = {
         "price": 789,
         "unit": "/ stage",
         "duration": "Du lundi au dimanche · 7 jours",
-        "items": [
-          "Le programme complet du Stage Intensif",
-          "Deux séances quotidiennes en semaine",
-          "Cours avec Patrice Delaveau",
-          "Masterclass avec les partenaires",
-          "Deux jours supplémentaires d’accès au Pôle International le week-end"
-        ]
+        "items": ["Tout le Stage Intensif", "Deux jours de plus au Pôle, le week-end"]
       }
     ],
     "sessions": [
@@ -71,22 +53,26 @@ window.PRACTICAL = {
       {
         "time": "Matin",
         "title": "Travail sur le plat",
-        "text": "Dressage approfondi pour travailler la connexion et la fluidité."
+        "text": "Dressage approfondi pour travailler la connexion et la fluidité.",
+        "short": "Connexion et fluidité"
       },
       {
         "time": "Midi",
         "title": "Déjeuner & repos",
-        "text": "Un moment de convivialité au club house du Pôle International."
+        "text": "Un moment de convivialité au club house du Pôle International.",
+        "short": "Au club house du Pôle"
       },
       {
         "time": "Après-midi",
         "title": "Saut & mécanisation",
-        "text": "Travail sur les barres, les abords et les parcours en conditions réelles."
+        "text": "Travail sur les barres, les abords et les parcours en conditions réelles.",
+        "short": "Barres, abords et parcours"
       },
       {
         "time": "Soir",
         "title": "Soins & masterclass",
-        "text": "Récupération des chevaux et intervention des experts et partenaires."
+        "text": "Récupération des chevaux et intervention des experts et partenaires.",
+        "short": "Récupération et experts"
       }
     ],
     "practical": [

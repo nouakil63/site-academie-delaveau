@@ -32,6 +32,10 @@ Avant publication : obtenir l'accord des deux auteurs et le fichier d'origine, e
 
 `patrice.webp` : fournie le 1er janvier 2027 en 319 × 460 px, agrandie. Auteur et droits à confirmer, original plus grand à demander.
 
+## Textes courts
+
+`brief.js` contient les thèmes des parcours, du campus et de Biot (photo, mot-clé, étiquettes de quelques mots) et le comparatif des trois parcours. Les phrases complètes restent dans les questions repliées (`programs.js`, `practical.js`, `riviera.js`).
+
 ## Photo Normandie de l'accueil
 
 `saut.webp` : concours Bel Air, juin 2025, médiathèque du site de l'Académie. Signée « Les Garennes » en bas à droite : accord à obtenir.
