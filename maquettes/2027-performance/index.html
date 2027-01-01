@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette Performance</title>
+<meta name="claude:search" content="Maquette cliquable du nouveau site de l'Académie Delaveau, sport-études équestre, reprise de la maquette A04 : choix entre Normandie et French Riviera toujours visible, parcours Excellence, Espoir et Le Lab, stages avec calcul du prix, équipe, questions et candidature. Bleu nuit, bleu vif pour la Normandie, turquoise pour la Côte d'Azur, grands titres italiques et coupes en diagonale.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div id="app"></div>
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<dialog id="draft-dialog" aria-labelledby="draft-title"><div class="modal-content"><button class="close-modal" data-close aria-label="Fermer le brouillon"><span class="cross"></span></button><h2 id="draft-title">Votre message<br><em>est prêt.</em></h2><p>Ceci est une maquette : rien n’a été envoyé. Vous pouvez relire le message et le copier.</p><textarea id="draft-text" readonly aria-label="Brouillon du message"></textarea><div class="actions"><button class="button" id="copy-draft">Copier le message</button><a class="text-link" id="draft-mailto" href="mailto:contact@academiedelaveau.com">Ouvrir ma messagerie</a></div><p id="copy-status" role="status"></p></div></dialog>
+<noscript><p>Activez JavaScript pour parcourir la maquette.</p></noscript>
+<script src="images.js"></script>
+<script src="programs.js"></script>
+<script src="practical.js"></script>
+<script src="riviera.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
