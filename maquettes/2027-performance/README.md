@@ -24,12 +24,10 @@ Les vidéos ne se lisent que depuis une adresse web (`http` ou `https`), pas en 
 
 Avant publication : obtenir l'accord des deux auteurs et le fichier d'origine, et prévoir le consentement aux cookies de YouTube.
 
-## Photos provisoires (Unsplash), à remplacer
+## Photos French Riviera
 
-- `oxer`, `vitesse` : Daniel Schuh. `golfe` : bapt. `antibes` : Kyle Spencer. `remparts` : Jane Ackerley.
-
-Ce sont des images d'illustration : aucune ne montre l'Académie French Riviera. Les autres viennent du site de l'Académie.
+`sud-*` (écuries) et `biot-*` (campus) : photos fournies par l'Académie le 1er janvier 2027, avec l'accord des personnes. Retouches : recadrages, et deux taches de poussière retirées du ciel de `biot-piscine`. Écartée : l'entrée avec l'affiche de joueurs professionnels (droit à l'image).
 
 ## À confirmer avant publication
 
-Partenariats Mouratoglou Academy et Fleur Picasso, tarifs French Riviera, période des chiffres (95 % au bac, 100+ cavaliers), ville de l'adresse (Saint-Arnoult ou Deauville).
+Partenariats Mouratoglou Academy et Flore Picasso, tarifs French Riviera, période des chiffres (95 % au bac, 100+ cavaliers), ville de l'adresse (Saint-Arnoult ou Deauville).
