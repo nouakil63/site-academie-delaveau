@@ -11,6 +11,17 @@ Ce dossier n'est pas publié sur le site en ligne.
 
 Déposer le fichier dans `media/`, puis modifier sa ligne dans `images.js`. Hauts de page et accueil : paysage, 2000 px de large minimum. Équipe : portrait, 1200 px de haut. Autres : paysage, 1400 px de large.
 
+## Changer une vidéo
+
+Tout est en haut de `video.js` : identifiant YouTube, début et fin en secondes, zoom pour masquer les bandes noires. La photo de `images.js` s'affiche avant la lecture, et la remplace si YouTube est bloqué.
+
+Les vidéos ne se lisent que depuis une adresse web (`http` ou `https`), pas en ouvrant `index.html` d'un double-clic.
+
+- Normandie : « 24 heures à Deauville 2023 », Ville de Deauville, à partir de 3 min 01.
+- French Riviera : « Cannes en une minute », Expedia.
+
+Avant publication : obtenir l'accord des deux auteurs et le fichier d'origine, et prévoir le consentement aux cookies de YouTube.
+
 ## Photos provisoires (Unsplash), à remplacer
 
 - `oxer`, `vitesse` : Daniel Schuh. `golfe` : bapt. `antibes` : Kyle Spencer. `remparts` : Jane Ackerley.

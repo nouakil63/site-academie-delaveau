@@ -101,3 +101,11 @@ summary{font-size:1.0625rem}summary:hover{color:var(--accent)}summary:after{font
 .hero-content h1{font-size:clamp(44px,5.3vw,92px)}.detail-hero h1{font-size:clamp(40px,4.5vw,76px)}
 .compare-action .button{flex:none}
 @media(max-width:780px){.compare-action .button{margin-top:20px}.hero-content h1,.detail-hero h1{font-size:clamp(36px,10.4vw,64px)}}
+/* Films YouTube */
+.hero-media{container-type:size}
+.film{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .8s;pointer-events:none}.film-on .film{opacity:1}
+.film iframe{--w:calc(max(100cqw,177.78cqh)*var(--zoom,1));position:absolute;left:50%;top:50%;width:var(--w);height:calc(var(--w)*.5625);transform:translate(-50%,-50%);border:0}
+.hero-film{position:absolute;right:var(--pad);bottom:20px;display:flex;gap:16px;align-items:center;font-size:.9375rem}
+.hero-film button,.hero-film a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;background:#0b1725d9;color:#fff;font-weight:600}.hero-film [hidden]{display:none}
+.hero-film a{font-weight:400}.hero-film :is(button,a):hover{background:var(--accent)}
+@media(max-width:780px){.hero-film{position:static;order:1;padding:14px var(--pad) 0;gap:10px}.hero-content{order:2}.hero-film button,.hero-film a{background:#ffffff1f}}
