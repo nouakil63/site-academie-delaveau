@@ -40,7 +40,7 @@ function demarrer() {
   videos.forEach(v => sur(v, 'click', () => { if (!v.controls) v.paused ? v.play() : v.pause(); }));
 
   /* Photos et barres qui se découvrent une fois */
-  if (!calme()) { const io = observer([...$$('.volet'), ...$$('.perches .haut')], es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } }), { threshold: .18 }); }
+  if (!calme()) { const io = observer([...$$('.volet'), ...$$('.perches .haut')], es => es.forEach(e => { if (e.isIntersecting) { const i = $('img', e.target), va = () => e.target.classList.add('vu'); i && !i.complete ? i.addEventListener('load', va, { once: true }) : va(); io.unobserve(e.target); } }), { threshold: .18 }); }
 
   /* Profondeur : la photo suit légèrement le pointeur */
   if (matchMedia('(hover:hover)').matches) $$('[data-profondeur]').forEach(el => {
@@ -48,7 +48,7 @@ function demarrer() {
     sur(el, 'pointerleave', () => { el.style.removeProperty('--dx'); el.style.removeProperty('--dy'); });
   });
 
-  film(sur, signal); partage(sur); trouver(sur); visite(sur); calcul(sur); comparer(sur); onglets(sur); recherche(sur); journal(sur); cursus(sur); horizon(sur); messages(sur); defilement(sur, observer);
+  film(sur, signal); partage(sur); trouver(sur); visite(sur); calcul(sur); comparer(sur); onglets(sur); recherche(sur); journal(sur); scenes(sur); criteres(sur); volees(sur); cursus(sur); horizon(sur); messages(sur); defilement(sur, observer);
 }
 
 function film(sur, signal) {
@@ -56,13 +56,32 @@ function film(sur, signal) {
   const plans = $$('.plan', f), legende = $('[data-legende-film]', f), bouton = $('[data-film-pause]', f), video = $('video', f);
   let i = 0, pause = calme(), t;
   const suivant = () => { plans.forEach(p => p.classList.remove('avant')); plans[i].classList.replace('on', 'avant'); i = (i + 1) % plans.length; plans[i].classList.add('on'); legende.textContent = plans[i].dataset.legende; };
-  const regler = () => { clearInterval(t); f.classList.toggle('pause', pause); bouton.textContent = pause ? 'Lecture' : 'Pause'; bouton.setAttribute('aria-pressed', pause); if (video) pause ? video.pause() : video.play().catch(() => {}); else if (!pause) t = setInterval(() => { if (!document.hidden && scrollY < innerHeight) suivant(); }, 6500); };
+  const regler = () => { clearInterval(t); f.classList.toggle('pause', pause); bouton.textContent = pause ? 'Lecture' : 'Pause'; bouton.setAttribute('aria-pressed', pause); if (video) pause ? video.pause() : video.play().catch(() => {}); else if (!pause) t = setInterval(() => { if (!document.hidden && f.getBoundingClientRect().bottom > 0 && f.getBoundingClientRect().top < innerHeight) suivant(); }, 6500); };
   regler();
   sur(bouton, 'click', () => { pause = !pause; if (!pause && !video) suivant(); regler(); });
   signal.addEventListener('abort', () => clearInterval(t));
 }
 /* Les vues cachées se chargent après la première, avant d'être demandées. */
 function prevoir(el) { const va = () => $$('img', el).forEach(i => { i.loading = 'eager'; }); document.readyState === 'complete' ? setTimeout(va, 300) : addEventListener('load', va, { once: true }); }
+function scenes(sur) {
+  const s = $('[data-scenes]'); if (!s) return; prevoir(s);
+  const bs = $$('[data-scene]', s);
+  bs.forEach(b => sur(b, 'click', () => {
+    const haut = b.getBoundingClientRect().top;
+    bs.forEach(x => { const on = x === b; x.setAttribute('aria-expanded', on); x.closest('.scene').classList.toggle('on', on); });
+    if (innerWidth <= 760) scrollBy({ top: b.getBoundingClientRect().top - haut, behavior: 'instant' });
+  }));
+}
+function criteres(sur) {
+  const c = $('[data-criteres]'); if (!c) return;
+  const bs = $$('[data-critere]', c);
+  bs.forEach((b, i) => sur(b, 'click', () => { bs.forEach(x => x.setAttribute('aria-pressed', x === b)); $$('.reponses', c).forEach(r => [...r.children].forEach((p, j) => p.classList.toggle('on', j === i))); }));
+}
+/* Textes complets : panneau latéral natif, fermé par Échap, le bouton ou un clic à côté. */
+function volees(sur) {
+  $$('[data-ouvrir]').forEach(b => sur(b, 'click', () => $('#' + b.dataset.ouvrir).showModal()));
+  $$('.volee').forEach(d => sur(d, 'click', e => { if (e.target === d || e.target.closest('[data-fermer]')) d.close(); }));
+}
 function partage(sur) {
   const p = $('[data-partage]'); if (!p) return;
   $$('[data-cote]', p).forEach(a => { const va = () => { p.dataset.vers = a.dataset.cote; }; sur(a, 'pointerenter', e => e.pointerType === 'mouse' && va()); sur(a, 'focusin', va); });
@@ -156,11 +175,11 @@ function messages(sur) {
   });
 }
 function defilement(sur, observer) {
-  const entete = $('.entete'), lames = $('[data-lames]'), trajet = $('[data-trajet]'), mots = $('[data-mots]'), fil = $('[data-fil]');
+  const entete = $('.entete'), lames = $('[data-lames]'), trajet = $('[data-trajet]'), allee = $('[data-allee]'), rang = $('.allee-rang'), mots = $('[data-mots]'), fil = $('[data-fil]');
   if (mots && !mots.querySelector('span')) { const t = mots.textContent.split(' '); mots.replaceChildren(...t.flatMap(m => [Object.assign(document.createElement('span'), { textContent: m }), ' '])); }
   const spans = mots ? $$('span', mots) : [], borne = v => Math.min(1, Math.max(0, v));
   const avance = el => { const b = el.getBoundingClientRect(); return borne(-b.top / (b.height - innerHeight)); };
-  const chapitres = [...$$('[data-fil] a'), ...$$('.sommaire a')].map(a => [a, $(a.getAttribute('href'))]).filter(c => c[1]);
+  const chapitres = [...$$('[data-fil] a')].map(a => [a, $(a.getAttribute('href'))]).filter(c => c[1]);
   let attente = false;
   const maj = () => {
     attente = false;
@@ -168,6 +187,7 @@ function defilement(sur, observer) {
     if (!calme()) {
       if (lames) { const p = avance(lames); lames.style.setProperty('--p', p); $$('.lame', lames).forEach((l, i) => { const q = borne((p * 1.35 - .12 - [.2, .1, 0, .1, .2][i]) / .62); l.style.setProperty('--d', (i % 2 ? 1 : -1) * q * q * (3 - 2 * q)); }); }
       if (trajet) trajet.style.setProperty('--p', avance(trajet));
+      if (allee && innerWidth > 760) rang.style.transform = `translateX(${-avance(allee) * (rang.scrollWidth - innerWidth)}px)`; else if (allee) rang.style.transform = '';
       if (mots) { const b = mots.getBoundingClientRect(), p = borne((innerHeight * .88 - b.top) / (b.height + innerHeight * .38)); spans.forEach((s, i) => s.classList.toggle('lu', i < p * spans.length)); }
     }
     if (chapitres.length) { let ici = null; for (const c of chapitres) if (c[1].getBoundingClientRect().top < innerHeight * .45) ici = c[0]; chapitres.forEach(c => { c[0].classList.toggle('ici', c[0] === ici); c[0] === ici ? c[0].setAttribute('aria-current', 'true') : c[0].removeAttribute('aria-current'); }); fil?.classList.toggle('on', !!ici); }

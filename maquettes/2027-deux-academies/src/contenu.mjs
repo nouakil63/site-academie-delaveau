@@ -10,7 +10,7 @@ export const R = ctx.window.PRACTICAL;
 /* Pour remplacer le film photo de l'accueil par la vraie vidéo : déposer le fichier dans media/ et écrire son nom ici. */
 export const FILM_VIDEO = '';
 
-/* Orthographe à confirmer : « Flore » dans le brief de janvier 2027, « Fleur » dans celui de décembre 2026. */
+/* Orthographe confirmée le 1er janvier 2027. */
 export const ECURIES = 'écuries de Flore Picasso';
 
 export const PRE_INSCRIPTION = 'https://www.academiedelaveau.com/pre-inscription-2027-2028/';
@@ -45,10 +45,31 @@ export const PHOTOS = {
   aristide: ['Aristide Huger en concours', '55% 30%', 'Pixels Events'],
   alexandre: ['Alexandre Gauvin au travail', '50% 40%', 'Auteur à confirmer'],
   esteban: ['Esteban Souchu lors d’une remise des prix', '50% 45%', 'Auteur à confirmer'],
+  /* French Riviera : photos fournies par l'Académie le 1er janvier 2027 */
+  'r-palmiers': ['Un coach explique un exercice à une cavalière à cheval, devant des palmiers', '60% 40%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-pins': ['Une cavalière de l’Académie de dos, à cheval face aux pins', '50% 62%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-ecoute': ['Une cavalière écoute les consignes sur la carrière', '40% 40%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-barre': ['Un coach montre le tracé à côté d’un obstacle', '55% 65%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-selle': ['Réglage de la selle avec une cavalière de l’Académie', '50% 35%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-trio': ['Deux coachs et une cavalière préparent un cheval sur la carrière', '45% 35%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-marche': ['Une cavalière et son coach marchent vers la carrière', '50% 45%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-sourire': ['Une cavalière se retourne en marchant avec son coach', '50% 68%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-sellerie': ['Deux coachs devant un cheval dans la sellerie', '45% 35%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-pret': ['Un cheval sellé à la sortie de l’écurie', '50% 60%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-sangle': ['Une cavalière de l’Académie selle son cheval', '45% 45%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-caresse': ['Un coach de l’Académie avec un cheval au box', '60% 55%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-fenetre': ['Un cheval passe la tête à la fenêtre de son box', '52% 60%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-table': ['Une élève de l’Académie au restaurant du campus', '50% 45%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-salle': ['La salle de musculation du campus', '60% 70%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-ecole': ['L’entrée de la Mouratoglou International School', '50% 50%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-classe': ['Une élève de l’Académie en cours avec une enseignante', '50% 45%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-tableau': ['« Académie Delaveau » écrit au tableau d’une salle de classe', '50% 60%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-entree': ['L’entrée de la Mouratoglou Academy', '35% 60%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-stade': ['Le court central de la Mouratoglou Academy, face aux pins', '60% 72%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-courts': ['Les courts de la Mouratoglou Academy sous le soleil', '50% 65%', 'Fournie par l’Académie. Auteur à confirmer'],
+  'r-piscine': ['La piscine du campus', '50% 60%', 'Fournie par l’Académie. Auteur à confirmer'],
   antibes: ['Antibes et les Alpes vues de la mer', '20% 78%', 'Kyle Spencer, licence Unsplash'],
   golfe: ['Le golfe de Saint-Tropez', '50% 60%', 'bapt, licence Unsplash'],
-  remparts: ['Les remparts d’Antibes', '40% 50%', 'Jane Ackerley, licence Unsplash'],
-  large: ['La mer devant Antibes', '60% 50%', 'Rich Martello, licence Unsplash'],
   pin: ['Un pin au-dessus de la Méditerranée', '40% 50%', 'Anthony Salerno, licence Unsplash'],
   monaco: ['Le port de Monaco', '50% 60%', 'David Vives, licence Unsplash'],
 };
@@ -58,6 +79,56 @@ export const PARCOURS = {
   espoir: { page: 'espoir.html', photo: 'galop', situation: 'Au collège ou au lycée, sans cheval', pitch: 'Un sport-études progressif, avec chevaux et poneys du Pôle mis à disposition.', faits: [['Classes', '6e à Terminale'], ['Cheval', 'Mis à disposition'], ['Rythme', '5 séances par semaine']] },
   lab: { page: 'le-lab.html', photo: 'discussion', situation: 'J’ai 18 ans ou plus', pitch: 'Un programme sur mesure autour de votre cheval, à côté des études ou du travail.', faits: [['Âge', '18 ans et plus'], ['Effectif', '12 places'], ['Coach référent', 'Patrice Delaveau']] },
 };
+
+/* Le comparateur en images : un critère, une réponse courte par parcours. Le tableau complet reste dépliable. */
+export const CRITERES = [
+  ['Le cheval', 'Votre cheval', 'Un cheval du Pôle', 'Votre cheval, ou un à disposition'],
+  ['Les études', '6e à Terminale', '6e à Terminale', 'Après le bac'],
+  ['Le rythme', 'Chaque jour', '5 séances par semaine', 'À votre calendrier'],
+  ['Les concours', 'Plus de 25 par an', 'Club et régional', 'Un planning sur mesure'],
+  ['Les coachs', 'Patrice, Valentine, Bertrand', 'Les instructeurs du Pôle', 'Patrice Delaveau'],
+  ['L’objectif', 'National et international', 'Des bases, puis Excellence', 'Amateur, Pro, jeunes chevaux'],
+];
+
+/* Pages de parcours : [onglet, photo, mots visibles, section de programs.js ouverte par « En détail »].
+   -1 ouvre la présentation générale. Chaque section de programs.js doit être citée, build.mjs le vérifie. */
+export const SCENES = {
+  excellence: [
+    ['L’entraînement', 'bord-de-piste', ['Coaching quotidien', 'Analyse vidéo', 'Physique et mental', 'Masterclass', 'Suivi vétérinaire'], 0],
+    ['La compétition', 'concours-drapeaux', ['Plus de 25 concours par an', 'Coaching en piste', 'As Jeunes et Pro', 'National et international'], 1],
+    ['Les coachs', 'consigne', ['Patrice Delaveau', 'Valentine Delaveau', 'Bertrand Lebarbier'], 2],
+    ['Les études', 'maurois', ['6e à Terminale', 'Horaires aménagés', 'Soutien scolaire', 'Études surveillées'], 3],
+    ['La vie à Deauville', 'pole-ciel', ['Internat à André Maurois', 'Logements à Deauville', 'Carrières olympiques', 'Manèges couverts'], 4],
+    ['L’esprit', 'regard', ['Précision', 'Autonomie', 'Respect du cheval'], -1],
+  ],
+  espoir: [
+    ['Les chevaux', 'paddock', ['Chevaux et poneys', 'Tous les niveaux', 'Prêts pour le concours', 'Soins assurés'], 0],
+    ['L’entraînement', 'manege', ['5 séances par semaine', 'Plat et obstacle', 'Soins et théorie', 'Concours club et régionaux', 'Passerelle Excellence'], 1],
+    ['L’équipe', 'matin', ['Instructeurs BPJEPS', 'Présents chaque jour', 'Supervision de Patrice Delaveau'], 2],
+    ['Les études', 'maurois', ['6e à Terminale', 'Horaires aménagés', 'Petits effectifs', 'Études surveillées'], 3],
+    ['Grandir', 'regard', ['Confiance en soi', 'Gestion du stress', 'Préparation physique', 'Entraide'], 4],
+    ['La vie d’académie', 'equipe', ['Internat à André Maurois', 'Mercredi après-midi', 'Sorties de groupe'], 5],
+    ['Les installations', 'pole-ciel', ['Carrières olympiques', 'Manèges couverts', 'Boxes spacieux'], 6],
+    ['L’esprit', 'bord-de-piste', ['Au rythme de chacun', 'Exigence', 'Bienveillance'], -1],
+  ],
+  lab: [
+    ['L’entraînement', 'matin', ['Encadrement quotidien', 'Travail sur le plat', 'Gymnastique à l’obstacle'], 0],
+    ['Le calendrier', 'pole-ciel', ['Intensité adaptée', 'Études ou travail', 'Renfort avant une échéance'], 1],
+    ['Les concours', 'concours-drapeaux', ['Planning de saison', 'Reconnaissance', 'Coaching sur place', 'Débrief vidéo'], 2],
+    ['L’encadrement', 'consigne', ['Patrice Delaveau, référent', 'Enseignants de l’Académie', 'Experts extérieurs'], 3],
+    ['Votre cheval', 'regard', ['Propriétaire', 'Ou cheval à disposition', 'Accueil défini ensemble'], 4],
+    ['L’esprit', 'concours-saint-lo', ['12 places', 'Sur mesure', 'Après le bac'], -1],
+  ],
+};
+export const SCENES_ETUDES = [
+  ['Les cours', 'maurois', ['Collège et lycée', 'Horaires aménagés', 'Soutien scolaire', 'Brevet et bac'], { title: 'La scolarité', paragraph: 'Les emplois du temps sont aménagés pour rendre les cours et l’entraînement compatibles.', items: ['Suivi pédagogique personnalisé', 'Soutien scolaire et études surveillées', 'Préparation au brevet et au baccalauréat', 'Orientation vers une filière lycée adaptée'] }],
+  ['L’entraînement', 'manege', ['Plat et obstacle', 'Physique et mental', 'Analyse vidéo', 'Soins et théorie'], { title: 'L’entraînement', paragraph: 'Travail technique, préparation physique, préparation mentale et suivi du cheval forment un seul programme.', items: ['Travail sur le plat, mécanisation, obstacle et parcours', 'Analyse vidéo et masterclass avec des experts en section Excellence', 'Soins aux chevaux et théorie équestre en section Espoir', 'Gestion du stress et confiance en soi'] }],
+  ['L’internat', 'pole-ciel', ['À André Maurois', 'Encadrement adapté', 'Ou un logement à Deauville'], { title: 'L’internat', paragraph: 'Des solutions d’internat sont proposées à André Maurois, avec un encadrement adapté au rythme des académiciens. Des logements à Deauville peuvent aussi être étudiés avec l’équipe.', items: [] }],
+  ['La vie de groupe', 'equipe', ['Mercredi après-midi', 'Sorties', 'Entraide'], { title: 'La vie de groupe', paragraph: '', items: ['Activités le mercredi après-midi', 'Sorties et événements collectifs', 'Autonomie, entraide et esprit d’équipe'] }],
+];
+
+/* French Riviera : la promenade entre écuries et campus */
+export const PROMENADE = [['r-pret', 'À la sortie du box'], ['r-pins', 'Vers la carrière'], ['r-ecoute', 'Les consignes'], ['r-sourire', 'Le retour'], ['r-caresse', 'Au box'], ['r-ecole', 'Mouratoglou International School'], ['r-tableau', 'En classe'], ['r-table', 'Le restaurant'], ['r-salle', 'La salle de musculation'], ['r-stade', 'Le court central']];
 
 export const COMPARATIF = [
   ['Public', 'Cavaliers propriétaires visant la performance', 'Cavaliers en progression sans cheval', 'Cavaliers de 18 ans et plus'],

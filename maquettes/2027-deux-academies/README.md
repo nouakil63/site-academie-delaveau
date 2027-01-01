@@ -21,6 +21,7 @@ node maquettes/2027-deux-academies/src/build.mjs
 - L'inclinaison du jambage du « A » du logo (20,8 degrés) sert partout : boutons, découpes de photos, barres de transition. Le logo n'est ni recoloré ni redessiné, et reste toujours sur fond blanc.
 - Bleu `#0050a1`, blanc, gris. Les deux académies se distinguent par leur structure, pas par leur couleur.
 - Normandie : plusieurs pages, menu complet, choix par situation, comparateur, calcul du prix d'un stage, recherche dans les questions.
+- Peu de mots à l'écran : sur les pages de parcours, chaque thème tient en une photo et quelques mots, et « En détail » ouvre le texte complet (`SCENES` dans `src/contenu.mjs`). La fabrication s'arrête si une section de `programs.js` n'est rattachée à aucun thème.
 - French Riviera : un seul récit à faire défiler.
 - Animations désactivables en bas de chaque page (choix mémorisé), coupées d'office si l'appareil demande moins de mouvement. Sans JavaScript, tout le contenu reste lisible.
 
@@ -31,8 +32,8 @@ Déposer le MP4 dans `media/`, indiquer son nom dans `FILM_VIDEO` (`src/contenu.
 ## À confirmer avant toute mise en ligne
 
 1. Droits des photos : plusieurs portent une signature de photographe. La page `credits.html` liste les auteurs connus et ceux à confirmer.
-2. Origine de la séquence vidéo de saut (`media/sequence-obstacle.mp4`), issue de la médiathèque du site. Le cavalier n'est pas identifié, elle est donc légendée « Séquence d'illustration ».
-3. Paysages de la Côte d'Azur : images Unsplash, légendées comme illustrations. Aucune photo du campus ni des écuries n'était disponible.
+2. Photos de French Riviera (`media/r-*.webp`), fournies par l'Académie : auteur, accord des personnes reconnaissables (dont des élèves, peut-être mineurs), accord de la Mouratoglou Academy pour ses façades et l'affiche des joueurs, et droit des cavaliers à utiliser la salle et les courts montrés.
+3. Quatre paysages de la Côte d'Azur restent des images Unsplash (section « La Côte d'Azur pour terrain »).
 4. Accord de la Mouratoglou Academy et des écuries pour être nommées.
 5. Tarifs des parcours à l'année et de French Riviera : non publics, affichés « Communiqué par l'équipe ».
 6. Chiffres repris du site officiel (95 % au bac, plus de 100 cavaliers formés) : à revalider.
