@@ -19,7 +19,7 @@ export const NORMAN = { tel: '+33633006880', label: '+33 6 33 00 68 80' };
 /* [fichier, description, cadrage, crédit] */
 export const PHOTOS = {
   caen: ['Patrice Delaveau à l’obstacle devant les tribunes de Caen', '50% 30%', 'Jeux équestres mondiaux, Caen 2014. Auteur à confirmer'],
-  podium: ['Patrice Delaveau les bras levés lors d’une remise des prix', '50% 20%', 'Auteur à confirmer'],
+  patrice: ['Patrice Delaveau à cheval, salue le public avec sa bombe', '50% 12%', 'Fournie par l’Académie. Auteur à confirmer'],
   'film-cavalier': ['Patrice Delaveau à l’obstacle en concours', '40% 0%', 'Jump Inside, © HorseSystem'],
   consigne: ['Patrice Delaveau donne une consigne à une cavalière', '40% 40%', 'AL'],
   discussion: ['Patrice Delaveau échange avec un cavalier à côté d’un cheval', '70% 30%', 'Poeiti d’Arbigny'],
@@ -90,7 +90,7 @@ export const CRITERES = [
   ['L’objectif', 'National et international', 'Des bases, puis Excellence', 'Amateur, Pro, jeunes chevaux'],
 ];
 
-/* Pages de parcours : [onglet, photo, mots visibles, section de programs.js ouverte par « En détail »].
+/* Pages de parcours : [onglet, photo, mots au survol, section de programs.js ouverte dans le volet].
    -1 ouvre la présentation générale. Chaque section de programs.js doit être citée, build.mjs le vérifie. */
 export const SCENES = {
   excellence: [
@@ -150,7 +150,7 @@ export const ACADEMIES = [
 ];
 
 export const COACHS = [
-  { photo: 'podium', nom: 'Patrice Delaveau', role: 'Coach et mentor, triple vice-champion du monde', mot: 'L’excellence n’est pas un don, c’est une exigence. Je transmets 40 ans de haut niveau à la nouvelle génération.', texte: 'Il intervient sur la technique, la lecture du parcours et la construction du projet sportif. Il est le coach référent du Lab et supervise le programme Espoir.', points: ['Technique', 'Vision du parcours', 'Expérience 5★'], sud: 'Saut d’obstacles' },
+  { photo: 'patrice', nom: 'Patrice Delaveau', role: 'Coach et mentor, triple vice-champion du monde', mot: 'L’excellence n’est pas un don, c’est une exigence. Je transmets 40 ans de haut niveau à la nouvelle génération.', texte: 'Il intervient sur la technique, la lecture du parcours et la construction du projet sportif. Il est le coach référent du Lab et supervise le programme Espoir.', points: ['Technique', 'Vision du parcours', 'Expérience 5★'], sud: 'Saut d’obstacles' },
   { photo: 'valentine', nom: 'Valentine Delaveau', role: 'Cavalière internationale et coach', mot: 'La réussite naît de la confiance. Je suis là pour transformer le doute en force et la technique en instinct pur.', texte: 'Elle assure l’accompagnement et le suivi quotidien des cavaliers en saut d’obstacles.', points: ['Accompagnement', 'Suivi quotidien', 'Performance en CSO'], sud: 'Compétition' },
   { photo: 'bertrand', nom: 'Bertrand Lebarbier', role: 'Coach international de dressage', mot: 'Le dressage est la poésie du mouvement. La maîtrise de soi pour la maîtrise du cheval.', texte: 'Il dirige le dressage et le travail sur le plat, qui nourrissent la qualité de l’équitation à l’obstacle.', points: ['Travail sur le plat', 'Biomécanique', 'Harmonie'], sud: 'Dressage et travail sur le plat' },
 ];

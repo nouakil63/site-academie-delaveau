@@ -40,7 +40,7 @@ function demarrer() {
   videos.forEach(v => sur(v, 'click', () => { if (!v.controls) v.paused ? v.play() : v.pause(); }));
 
   /* Photos et barres qui se découvrent une fois */
-  if (!calme()) { const io = observer([...$$('.volet'), ...$$('.perches .haut')], es => es.forEach(e => { if (e.isIntersecting) { const i = $('img', e.target), va = () => e.target.classList.add('vu'); i && !i.complete ? i.addEventListener('load', va, { once: true }) : va(); io.unobserve(e.target); } }), { threshold: .18 }); }
+  if (!calme()) { const io = observer([...$$('.volet'), ...$$('.perches .haut')], es => es.forEach(e => { if (e.isIntersecting) { const i = $('img', e.target), va = () => e.target.classList.add('vu'); if (i && !i.complete) { i.addEventListener('load', va, { once: true }); i.loading = 'eager'; } else va(); /* masquée, une image « lazy » ne se chargerait jamais */ io.unobserve(e.target); } }), { threshold: .18 }); }
 
   /* Profondeur : la photo suit légèrement le pointeur */
   if (matchMedia('(hover:hover)').matches) $$('[data-profondeur]').forEach(el => {
@@ -48,7 +48,7 @@ function demarrer() {
     sur(el, 'pointerleave', () => { el.style.removeProperty('--dx'); el.style.removeProperty('--dy'); });
   });
 
-  film(sur, signal); partage(sur); trouver(sur); visite(sur); calcul(sur); comparer(sur); onglets(sur); recherche(sur); journal(sur); scenes(sur); criteres(sur); volees(sur); cursus(sur); horizon(sur); messages(sur); defilement(sur, observer);
+  film(sur, signal); partage(sur); trouver(sur); visite(sur); calcul(sur); comparer(sur); onglets(sur); recherche(sur); journal(sur); criteres(sur); volees(sur); cursus(sur); horizon(sur); messages(sur); defilement(sur, observer);
 }
 
 function film(sur, signal) {
@@ -63,24 +63,22 @@ function film(sur, signal) {
 }
 /* Les vues cachées se chargent après la première, avant d'être demandées. */
 function prevoir(el) { const va = () => $$('img', el).forEach(i => { i.loading = 'eager'; }); document.readyState === 'complete' ? setTimeout(va, 300) : addEventListener('load', va, { once: true }); }
-function scenes(sur) {
-  const s = $('[data-scenes]'); if (!s) return; prevoir(s);
-  const bs = $$('[data-scene]', s);
-  bs.forEach(b => sur(b, 'click', () => {
-    const haut = b.getBoundingClientRect().top;
-    bs.forEach(x => { const on = x === b; x.setAttribute('aria-expanded', on); x.closest('.scene').classList.toggle('on', on); });
-    if (innerWidth <= 760) scrollBy({ top: b.getBoundingClientRect().top - haut, behavior: 'instant' });
-  }));
-}
 function criteres(sur) {
   const c = $('[data-criteres]'); if (!c) return;
   const bs = $$('[data-critere]', c);
   bs.forEach((b, i) => sur(b, 'click', () => { bs.forEach(x => x.setAttribute('aria-pressed', x === b)); $$('.reponses', c).forEach(r => [...r.children].forEach((p, j) => p.classList.toggle('on', j === i))); }));
 }
-/* Textes complets : panneau latéral natif, fermé par Échap, le bouton ou un clic à côté. */
+/* Volet de détail, natif : fermé par Échap, le bouton ou un clic à côté. Flèches ou boutons pour changer de thème. */
 function volees(sur) {
-  $$('[data-ouvrir]').forEach(b => sur(b, 'click', () => $('#' + b.dataset.ouvrir).showModal()));
-  $$('.volee').forEach(d => sur(d, 'click', e => { if (e.target === d || e.target.closest('[data-fermer]')) d.close(); }));
+  let source;
+  const ouvrir = (id, suite) => { const d = $('#' + id); $$('img', d).forEach(i => { i.loading = 'eager'; }); d.classList.toggle('suite-de', !!suite); d.showModal(); $('.volee-fond', d).scrollTop = 0; };
+  const passer = (d, id) => { ouvrir(id, true); d.close(); source = $(`[data-ouvrir="${id}"]`) || source; };
+  $$('[data-ouvrir]').forEach(b => sur(b, 'click', () => { source = b; ouvrir(b.dataset.ouvrir); }));
+  $$('.volee').forEach(d => {
+    sur(d, 'click', e => { const v = e.target.closest('[data-vers]'); if (v) passer(d, v.dataset.vers); else if (e.target === d || e.target.closest('[data-fermer]')) d.close(); });
+    sur(d, 'keydown', e => { const v = $$('[data-vers]', d)[{ ArrowLeft: 0, ArrowRight: 1 }[e.key]]; if (v) { e.preventDefault(); passer(d, v.dataset.vers); } });
+    sur(d, 'close', () => { if (!$('.volee[open]')) source?.focus(); });
+  });
 }
 function partage(sur) {
   const p = $('[data-partage]'); if (!p) return;

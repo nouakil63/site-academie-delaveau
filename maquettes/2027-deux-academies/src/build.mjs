@@ -17,9 +17,14 @@ const liste = l => `<ul class="puces">${l.map(t => `<li>${esc(t)}</li>`).join(''
 const etapes = l => `<ol class="etapes">${l.map(s => `<li><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join('')}</ol>`;
 const faits = (l, cls = '') => `<dl class="faits ${cls}">${l.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
 const mots = l => `<ul class="mots">${l.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
-const volee = (id, { title, paragraph, items = [], plus = [] }) => `<dialog class="volee" id="${id}" aria-labelledby="${id}-t"><div><button class="lien" data-fermer>Fermer</button><h3 id="${id}-t">${esc(title)}</h3>${[paragraph, ...plus].filter(Boolean).map(t => `<p>${esc(t)}</p>`).join('')}${items.length ? liste(items) : ''}</div></dialog>`;
-/* Une photo par thème. Quelques mots visibles, le texte complet derrière « En détail ». */
-const scenes = (l, id) => `<section class="scenes" id="${id}" data-scenes aria-label="Le programme">${l.map(([nom, photo, m, d], i) => `<article class="scene${i ? '' : ' on'}"><h2><button data-scene aria-expanded="${!i}" aria-controls="${id}-${i}">${nom}</button></h2><div class="scene-corps" id="${id}-${i}">${mots(m)}<button class="bouton contour-bleu" data-ouvrir="${id}-d${i}" aria-haspopup="dialog">En détail<span class="sr"> : ${nom}</span></button></div><figure>${img(photo, { eager: !i })}</figure>${volee(`${id}-d${i}`, d)}</article>`).join('')}</section>`;
+const volee = (id, { nom, title, paragraph, items = [], plus = [], photo, avant, apres }) => `<dialog class="volee" id="${id}" aria-labelledby="${id}-t"><div class="volee-fond"><button class="bouton fermer" data-fermer>Fermer</button>${photo ? `<figure>${img(photo, { alt: '' })}</figure>` : ''}<div class="volee-texte"><h3 id="${id}-t">${esc(nom || title)}</h3>${nom && title !== nom ? `<h4>${esc(title)}</h4>` : ''}${[paragraph, ...plus].filter(Boolean).map(t => `<p>${esc(t)}</p>`).join('')}${items.length ? liste(items) : ''}</div>${apres ? `<nav class="volee-suite" aria-label="Autres thèmes"><button data-vers="${avant[0]}"><span>Précédent</span>${avant[1]}</button><button data-vers="${apres[0]}"><span>Suivant</span>${apres[1]}</button></nav>` : ''}</div></dialog>`;
+/* Tous les thèmes visibles en photo. Les mots clés passent au survol, un clic ouvre le volet : texte complet, thème suivant. */
+const themes = (l, id, titre) => {
+  const parRang = l.length % 4 ? 3 : 4, rangs = [];
+  l.forEach((x, i) => { if (i % parRang === 0) rangs.push([]); rangs.at(-1).push([...x, i]); });
+  const ref = i => { const n = (i + l.length) % l.length; return [`${id}-${n}`, l[n][0]]; };
+  return `<section class="themes" id="${id}"><div class="page themes-tete"><h2>${titre}</h2><p>Choisissez une photo pour ouvrir le détail.</p></div>${rangs.map(r => `<div class="themes-rang">${r.map(([nom, photo, cles, , i]) => `<button class="theme" data-ouvrir="${id}-${i}" aria-haspopup="dialog">${img(photo, { alt: '' })}<span class="theme-nom"><span>${nom}<small>${cles.slice(0, 3).map(c => `<span>${c}</span>`).join(' ')}</small></span><i aria-hidden="true"></i></span></button>`).join('')}</div>`).join('')}${l.map(([nom, photo, , d], i) => volee(`${id}-${i}`, { ...d, nom, photo, avant: ref(i - 1), apres: ref(i + 1) })).join('')}</section>`;
+};
 const haies = l => `<ol class="haies">${l.map((s, i) => `<li><details name="haies"${i ? '' : ' open'}><summary>${esc(s.title)}</summary><p>${esc(s.text)}</p></details></li>`).join('')}</ol>`;
 const tete = (h, p = '', tag = 'h2') => `<div class="tete"><${tag}>${h}</${tag}>${p ? `<p>${p}</p>` : ''}</div>`;
 const tableau = (head, rows, cls = '') => `<table class="tableau ${cls}"><thead><tr><td></td>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((v, i) => `<td data-l="${esc(head[i].replace(/<[^>]+>/g, ''))}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -49,7 +54,7 @@ const film = C.FILM_VIDEO
   ? `<video class="film-video" src="media/${C.FILM_VIDEO}" poster="media/film-fond.webp" autoplay muted loop playsinline></video>`
   : `<div class="plan plan-saut on" data-legende="Patrice Delaveau en concours"><img class="fond" src="media/film-fond.webp" alt=""><img class="sujet" src="media/film-cavalier.webp" alt="Patrice Delaveau à l’obstacle en concours" fetchpriority="high"></div>
 <div class="plan plan-caen" data-legende="Jeux équestres mondiaux, Caen 2014">${img('caen', { eager: true })}</div>
-<div class="plan plan-podium" data-legende="Patrice Delaveau, remise des prix"><img class="flou" src="media/podium.webp" alt=""><figure>${img('podium', { eager: true })}</figure></div>`;
+<div class="plan plan-podium" data-legende="Patrice Delaveau"><img class="flou" src="media/patrice.webp" alt=""><figure>${img('patrice', { eager: true })}</figure></div>`;
 const sections = (base, l) => `<ul>${l.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul>`;
 const accueil = `<section class="film" data-film aria-label="Patrice Delaveau en concours"><div class="film-images">${film}</div>
 <div class="film-texte"><h1>Le haut niveau<br>se transmet.</h1><p>Le sport-études équestre de Patrice Delaveau, dans deux académies.</p></div>
@@ -92,7 +97,7 @@ function parcours(k) {
   const pas = p.admissionSteps.length > 1 ? p.admissionSteps : [...p.admissionSteps, { title: 'Échanger avec l’équipe', text: 'L’équipe étudie votre projet avec vous et précise les modalités.' }];
   return `${ouverture({ h: p.name, p: PARCOURS[k].pitch, photo: HEROS[k], actions: `<a class="bouton" href="admissions.html?parcours=${k}">Candidater</a><a class="lien" href="#programme">Voir le programme</a>` })}
 <div class="page">${faits(p.eligibility.map(e => [e.label, e.value]), 'large')}</div>
-${scenes(l, 'programme')}
+${themes(l, 'programme', 'Le programme')}
 <section class="bande-chiffres"><div class="page">${faits(p.numbers.map(n => [n.label, n.value]), 'chiffres')}</div></section>
 ${k === 'excellence' ? `<section class="bloc page">${tete('Ils sont passés par l’Académie')}${anciens(4, true)}<p class="apres"><a class="lien" href="resultats.html">Leurs parcours</a></p></section>` : ''}
 <section class="bloc page" id="admission">${tete('L’admission')}${haies(pas)}<div class="actions"><a class="bouton" href="admissions.html?parcours=${k}">Préparer ma candidature</a></div></section>
@@ -101,7 +106,7 @@ ${k === 'excellence' ? `<section class="bloc page">${tete('Ils sont passés par 
 
 const sportEtudes = `${ouverture({ h: 'Le sport-études', p: 'Les cours à André Maurois, l’entraînement au Pôle International du Cheval Longines.', photo: 'matin', actions: '<a class="bouton" href="admissions.html">Candidater</a><a class="lien" href="#etudes">Voir l’organisation</a>' })}
 <div class="page">${faits([['Classes', 'De la 6e à la Terminale'], ['Établissement', 'Cité scolaire André Maurois'], ['Réussite au bac', '95 %'], ['Internat', 'Possible dans l’établissement']], 'large')}</div>
-${scenes(C.SCENES_ETUDES, 'etudes')}
+${themes(C.SCENES_ETUDES, 'etudes', 'L’organisation')}
 <section class="bloc page deux"><div>${tete('À cheval, chaque semaine')}<div class="actions"><a class="bouton contour-bleu" href="formations.html">Comparer les trois parcours</a></div></div>${seances}</section>
 <section class="bloc gris"><div class="page">${tete('Questions')}${faq([C.FAQ_GENERALE[2], ...P.excellence.faqs.slice(1, 5)]).replace('"faq"', '"faq double"')}</div></section>${SUITE}`;
 
