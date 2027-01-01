@@ -28,6 +28,10 @@ Avant publication : obtenir l'accord des deux auteurs et le fichier d'origine, e
 
 `sud-*` (écuries) et `biot-*` (campus) : photos fournies par l'Académie le 1er janvier 2027, avec l'accord des personnes. Retouches : recadrages, et deux taches de poussière retirées du ciel de `biot-piscine`. Écartée : l'entrée avec l'affiche de joueurs professionnels (droit à l'image).
 
+## Photo de Patrice Delaveau
+
+`patrice.webp` : fournie le 1er janvier 2027 en 319 × 460 px, agrandie. Auteur et droits à confirmer, original plus grand à demander.
+
 ## À confirmer avant publication
 
 Partenariats Mouratoglou Academy et Flore Picasso, tarifs French Riviera, période des chiffres (95 % au bac, 100+ cavaliers), ville de l'adresse (Saint-Arnoult ou Deauville).

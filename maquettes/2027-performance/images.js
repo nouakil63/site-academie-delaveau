@@ -30,7 +30,7 @@ window.PHOTOS = {
   maurois: ["maurois.webp", "Collège et lycée André Maurois à Deauville", "40% 50%"],
   collectif: ["collectif.webp", "Les cavaliers et l’équipe de l’Académie", "50% 40%"],
   plat: ["espoir.webp", "Cavalière au galop dans le manège", "50% 40%"],
-  patrice: ["patrice.webp", "Patrice Delaveau les bras levés sur un podium", "50% 25%"],
+  patrice: ["patrice.webp", "Patrice Delaveau à cheval, saluant le public casque à la main, médaille au cou", "25% 0%"],
   valentine: ["valentine.webp", "Valentine Delaveau", "50% 35%"],
   bertrand: ["bertrand.webp", "Bertrand Lebarbier à cheval", "50% 30%"],
   zoe: ["zoe.webp", "Zoé Aernoult avec l’écharpe de championne de France", "50% 35%"],
