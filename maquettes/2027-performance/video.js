@@ -21,18 +21,11 @@ window.PATRICE = { film: 'patrice-concours.mp4', photo: 'patrice-concours.webp',
     document.head.append(s);
   });
 
-  const patrice = (extra = '') => {
-    const p = window.PATRICE;
-    return `<figure class="duo"><div><video src="media/${p.film}" poster="media/${p.photo}" muted loop playsinline preload="metadata" aria-label="${p.nom} en concours"></video><figcaption><div><strong>${p.nom}</strong><span><b>${p.epreuve} </b>${p.lieu}</span></div>${extra}</figcaption></div></figure>`;
-  };
-
   window.videoHero = key => {
     const v = window.VIDEOS[key];
-    return `${patrice()}<div class="hero-film"><button type="button" data-film="${key}" hidden></button><a href="https://www.youtube.com/watch?v=${v.id}${v.debut ? `&t=${v.debut}s` : ''}" target="_blank" rel="noopener noreferrer">Vidéo : ${v.auteur}</a></div>`;
+    const p = window.PATRICE;
+    return `<figure class="duo"><div><video src="media/${p.film}" poster="media/${p.photo}" muted loop playsinline preload="metadata" aria-label="${p.nom} en concours"></video><figcaption><strong>${p.nom}</strong><span><b>${p.epreuve} </b>${p.lieu}</span></figcaption></div></figure><div class="hero-film"><button type="button" data-film="${key}" hidden></button><a href="https://www.youtube.com/watch?v=${v.id}${v.debut ? `&t=${v.debut}s` : ''}" target="_blank" rel="noopener noreferrer">Vidéo : ${v.auteur}</a></div>`;
   };
-
-  /* Accueil : Patrice seul, sans film YouTube. */
-  window.videoAccueil = () => patrice('<button type="button" data-film="" hidden></button>');
 
   /* À appeler après chaque changement de page. La photo reste dessous tant que le film ne joue pas. */
   window.startHeroVideo = () => {
@@ -48,12 +41,12 @@ window.PATRICE = { film: 'patrice-concours.mp4', photo: 'patrice-concours.webp',
     const link = button.nextElementSibling;
     const duo = document.querySelector('.duo video');
     duo.muted = true;
-    let paused = false, broken = !v;
-    const media = document.querySelector('.hero-media');
+    let paused = false, broken = false;
+    const media = button.closest('.campus-hero').querySelector('.hero-media');
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
     const current = () => mine === session;
-    const label = () => { button.textContent = paused ? (v ? 'Lire les vidéos' : 'Lire la vidéo') : 'Pause'; button.hidden = false; };
-    const playDuo = () => duo.play().catch(() => { if (current() && !media?.classList.contains('film-on')) { paused = true; label(); } });
+    const label = () => { button.textContent = paused ? 'Lire les vidéos' : 'Pause'; button.hidden = false; };
+    const playDuo = () => duo.play().catch(() => { if (current() && !media.classList.contains('film-on')) { paused = true; label(); } });
     const failed = () => {
       if (!current()) return;
       timers.forEach(t => { clearTimeout(t); clearInterval(t); });
@@ -110,6 +103,6 @@ window.PATRICE = { film: 'patrice-concours.mp4', photo: 'patrice-concours.webp',
     };
     paused = calm;
     label();
-    if (!calm) { playDuo(); if (v) launch(); }
+    if (!calm) { playDuo(); launch(); }
   };
 })();
