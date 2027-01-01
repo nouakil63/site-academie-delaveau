@@ -34,7 +34,7 @@ Avant publication : obtenir l'accord des deux auteurs et le fichier d'origine, e
 
 ## Photo Normandie de l'accueil
 
-`saut.webp` : concours Bel Air, juin 2025, médiathèque du site de l'Académie. Signée du photographe (logo « LG » en bas à droite) : accord à obtenir.
+`saut.webp` : concours Bel Air, juin 2025, médiathèque du site de l'Académie. Signée « Les Garennes » en bas à droite : accord à obtenir.
 
 ## À confirmer avant publication
 
