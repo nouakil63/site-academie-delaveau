@@ -33,9 +33,8 @@ Déposer le MP4 dans `media/`, indiquer son nom dans `FILM_VIDEO` (`src/contenu.
 1. Droits des photos : plusieurs portent une signature de photographe. La page `credits.html` liste les auteurs connus et ceux à confirmer.
 2. Origine de la séquence vidéo de saut (`media/sequence-obstacle.mp4`), issue de la médiathèque du site. Le cavalier n'est pas identifié, elle est donc légendée « Séquence d'illustration ».
 3. Paysages de la Côte d'Azur : images Unsplash, légendées comme illustrations. Aucune photo du campus ni des écuries n'était disponible.
-4. Écuries de « Flore » ou « Fleur » Picasso : les documents du projet se contredisent. Constante `ECURIES`.
-5. Accord de la Mouratoglou Academy et des écuries pour être nommées.
-6. Tarifs des parcours à l'année et de French Riviera : non publics, affichés « Communiqué par l'équipe ».
-7. Chiffres repris du site officiel (95 % au bac, plus de 100 cavaliers formés) : à revalider.
+4. Accord de la Mouratoglou Academy et des écuries pour être nommées.
+5. Tarifs des parcours à l'année et de French Riviera : non publics, affichés « Communiqué par l'équipe ».
+6. Chiffres repris du site officiel (95 % au bac, plus de 100 cavaliers formés) : à revalider.
 
 Les formulaires préparent un e-mail sans l'envoyer. Candidature et paiement des stages renvoient aux formulaires officiels actuels.
