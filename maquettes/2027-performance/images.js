@@ -1,7 +1,7 @@
 /* Toutes les photos de la maquette. Pour en changer une : déposer le fichier dans media/
    et modifier sa ligne. Troisième champ : le point à garder visible au recadrage. */
 window.PHOTOS = {
-  portailNormandie: ["competition.webp", "Saut d’obstacles en concours à Deauville", "50% 30%"],
+  portailNormandie: ["saut.webp", "Cavalier de l’Académie en plein saut, tapis au logo Delaveau", "50% 24%"],
   portailRiviera: ["sud-sourire.webp", "Cavalière de l’Académie Delaveau à cheval, souriante, à côté de son coach", "60% 46%"],
   normandieHero: ["matin.webp", "Séance au lever du jour à Deauville", "50% 70%"],
   rivieraHero: ["sud-duo.webp", "Un coach et une cavalière de l’Académie Delaveau, de dos, aux écuries", "52% 50%"],
