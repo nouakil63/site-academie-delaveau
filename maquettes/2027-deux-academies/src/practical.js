@@ -1,7 +1,7 @@
-/* Informations du site actuel, vérifiées le 3 décembre 2026. Module de données uniquement. */
+/* Informations du site actuel, relues le 1er janvier 2027. Module de données uniquement. */
 window.PRACTICAL = {
   "stages": {
-    "intro": "Des stages intensifs pendant les vacances scolaires, au cœur du Pôle International du Cheval Longines de Deauville. Deux séances par jour, un travail technique approfondi et des échanges avec l’équipe de l’Académie.",
+    "intro": "Un stage intensif au cœur du Pôle International du Cheval Longines de Deauville.",
     "audience": "Cavaliers propriétaires",
     "prerequisites": [
       "Venir avec son cheval",
@@ -15,9 +15,9 @@ window.PRACTICAL = {
         "unit": "/ jour",
         "duration": "2 à 4 jours",
         "items": [
-          "Deux cours par jour",
+          "2 cours par jour",
           "Accompagnement complet par l’Académie",
-          "Hébergement du cheval en box sur paille",
+          "Hébergement de votre cheval en boxes spacieux",
           "Deux jours : 338 € · Trois jours : 507 € · Quatre jours : 676 €",
           "Hébergement du cavalier et repas non inclus"
         ]
@@ -29,11 +29,11 @@ window.PRACTICAL = {
         "unit": "/ stage",
         "duration": "Du lundi au vendredi · 5 jours",
         "items": [
-          "Deux séances quotidiennes",
-          "Cours avec Patrice Delaveau, visionnage vidéo et débriefing",
-          "Suivi personnalisé du cheval et du cavalier : soins et conseils",
-          "Masterclass avec les partenaires professionnels",
-          "Hébergement du cheval en box sur paille inclus"
+          "2 séances quotidiennes",
+          "Séances réparties entre Patrice Delaveau, Bertrand Lebarbier et Valentine Delaveau",
+          "Suivi personnalisé cheval et cavalier : soins, conseils",
+          "Masterclass avec nos partenaires professionnels",
+          "Hébergement de votre cheval inclus"
         ]
       },
       {
@@ -43,11 +43,11 @@ window.PRACTICAL = {
         "unit": "/ stage",
         "duration": "Du lundi au dimanche · 7 jours",
         "items": [
-          "Le programme complet du Stage Intensif",
-          "Deux séances quotidiennes en semaine",
-          "Cours avec Patrice Delaveau",
-          "Masterclass avec les partenaires",
-          "Deux jours supplémentaires d’accès au Pôle International le week-end"
+          "Le stage Intensif complet et le week-end",
+          "2 séances quotidiennes la semaine",
+          "Même équipe d’encadrement que le stage Intensif",
+          "Masterclass avec nos partenaires",
+          "2 jours bonus d’accès au Pôle International"
         ]
       }
     ],
@@ -71,49 +71,31 @@ window.PRACTICAL = {
       {
         "time": "Matin",
         "title": "Travail sur le plat",
-        "text": "Dressage approfondi pour travailler la connexion et la fluidité."
+        "text": "Séance de dressage approfondie pour parfaire la connexion et la fluidité."
       },
       {
         "time": "Midi",
         "title": "Déjeuner & repos",
-        "text": "Un moment de convivialité au club house du Pôle International."
+        "text": "Moment de convivialité au club house du Pôle International."
       },
       {
         "time": "Après-midi",
         "title": "Saut & mécanisation",
-        "text": "Travail sur les barres, les abords et les parcours en conditions réelles."
+        "text": "Travail sur les barres, abords, et parcours en conditions réelles."
       },
       {
         "time": "Soir",
         "title": "Soins & masterclass",
-        "text": "Récupération des chevaux et intervention des experts et partenaires."
+        "text": "Récupération des chevaux et intervention de nos experts et partenaires."
       }
     ],
     "practical": [
-      {
-        "title": "Immersion de deux jours",
-        "text": "La formule de deux jours se déroule uniquement le lundi et le mardi de la session choisie : les 8 et 9 février ou les 22 et 23 février 2027."
-      },
-      {
-        "title": "Cours avec Patrice Delaveau",
-        "text": "Les conditions des stages précisent une durée minimale de trois jours pour bénéficier d’un cours avec Patrice Delaveau."
-      },
-      {
-        "title": "Hébergement du cheval",
-        "text": "Le box sur paille est inclus. Les copeaux sont en supplément, à régler sur place : 30 € pour deux jours et 55 € pour la semaine. Pour une durée de trois ou quatre jours, les modalités sont à confirmer avec l’Académie."
-      },
-      {
-        "title": "Hébergement du cavalier & repas",
-        "text": "Les repas et l’hébergement du cavalier ne sont pas inclus. Des propositions d’accueil peuvent être faites pour les mineurs : contactez l’équipe."
-      },
-      {
-        "title": "Réservation",
-        "text": "Un versement de réservation de 15 % est demandé. Les conditions prévoient le règlement du solde une semaine avant le début du stage."
-      },
-      {
-        "title": "Programme & encadrement",
-        "text": "Les places sont limitées pour préserver la qualité de l’encadrement. Le programme peut être adapté aux conditions climatiques ou à d’autres circonstances indépendantes de l’Académie."
-      }
+      { "title": "Immersion de deux jours : quelles dates ?", "text": "Si 2 jours : lundi et mardi de la session choisie uniquement (8 et 9 ou 22 et 23 février 2027)." },
+      { "title": "Qui donne les cours ?", "text": "Les séances du Stage Intensif et du Stage Prestige seront réparties entre Patrice Delaveau, Bertrand Lebarbier et Valentine Delaveau. Patrice interviendra sur autant de séances que le planning le permettra. Pour bénéficier de cours avec lui, la durée minimale est de 3 jours." },
+      { "title": "Mon cheval est-il hébergé ?", "text": "Oui, en boxes spacieux, sur paille. Supplément copeaux à régler sur place : 30 € pour 2 jours, 55 € pour les autres durées." },
+      { "title": "Et pour les mineurs ?", "text": "Des propositions d’accueil peuvent être faites pour la durée du séjour. N’hésitez pas à revenir vers nous à ce sujet." },
+      { "title": "Comment réserver ?", "text": "Un acompte de 15 % est requis à l’inscription. Le solde est réglé une semaine avant le stage." },
+      { "title": "Le programme peut-il changer ?", "text": "Oui, en raison des aléas climatiques ou de toute autre raison indépendante de notre volonté." }
     ],
     "cgvUrl": "https://academiedelaveau.com/wp-content/uploads/2025/09/CGV_Stage_Academie.pdf",
     "sourceUrl": "https://www.academiedelaveau.com/les-stages/",

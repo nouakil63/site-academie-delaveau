@@ -22,6 +22,7 @@ node maquettes/2027-deux-academies/src/build.mjs
 - Bleu `#0050a1`, blanc, gris. Les deux académies se distinguent par leur structure, pas par leur couleur.
 - Normandie : plusieurs pages, menu complet, choix par situation, comparateur, calcul du prix d'un stage, recherche dans les questions.
 - Peu de mots à l'écran : sur les pages de parcours, chaque thème est une photo, et un clic ouvre un volet avec le texte complet (`SCENES` dans `src/contenu.mjs`). La fabrication s'arrête si une section de `programs.js` n'est rattachée à aucun thème.
+- Textes : uniquement les informations du site officiel, avec ses mots, raccourcis à l'écran.
 - French Riviera : un seul récit à faire défiler.
 - Animations désactivables en bas de chaque page (choix mémorisé), coupées d'office si l'appareil demande moins de mouvement. Sans JavaScript, tout le contenu reste lisible.
 
@@ -32,11 +33,12 @@ Déposer le MP4 dans `media/`, indiquer son nom dans `FILM_VIDEO` (`src/contenu.
 ## À confirmer avant toute mise en ligne
 
 1. Droits des photos : plusieurs portent une signature de photographe. La page `credits.html` liste les auteurs connus et ceux à confirmer.
-2. Photos de French Riviera (`media/r-*.webp`), fournies par l'Académie : auteur, accord des personnes reconnaissables (dont des élèves, peut-être mineurs), accord de la Mouratoglou Academy pour ses façades et l'affiche des joueurs, et droit des cavaliers à utiliser la salle et les courts montrés.
-3. Quatre paysages de la Côte d'Azur restent des images Unsplash (section « La Côte d'Azur pour terrain »).
+2. Photos de French Riviera (`media/r-*.webp`), fournies par l'Académie, qui confirme l'accord de tous le 1er janvier 2027. Reste à connaître leur auteur, et à savoir si les cavaliers ont accès à la salle et aux courts montrés.
+3. Quatre paysages de la Côte d'Azur restent des images Unsplash (section « La Côte d'Azur »).
 4. Photo de Patrice Delaveau saluant à cheval (`media/patrice.webp`) : le fichier reçu ne fait que 319 × 460 px. À remplacer par l'original, avec l'accord du photographe.
 5. Accord de la Mouratoglou Academy et des écuries pour être nommées.
-6. Tarifs des parcours à l'année et de French Riviera : non publics, affichés « Communiqué par l'équipe ».
+6. Tarifs des parcours à l'année et de French Riviera : non publics, remplacés par « contactez-nous ».
+   Textes de French Riviera : absents du site officiel, repris de la page préparée pour lui (pull request 25). À valider par l'Académie.
 7. Chiffres repris du site officiel (95 % au bac, plus de 100 cavaliers formés) : à revalider.
 
 Les formulaires préparent un e-mail sans l'envoyer. Candidature et paiement des stages renvoient aux formulaires officiels actuels.

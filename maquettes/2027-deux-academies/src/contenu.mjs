@@ -74,70 +74,73 @@ export const PHOTOS = {
   monaco: ['Le port de Monaco', '50% 60%', 'David Vives, licence Unsplash'],
 };
 
+/* Textes repris du site officiel (relus le 1er janvier 2027). French Riviera n'y figure pas encore :
+   ses textes viennent de la page préparée pour le site (pull request 25). Ne rien ajouter sans source. */
 export const PARCOURS = {
-  excellence: { page: 'excellence.html', photo: 'concours-vol', situation: 'Au collège ou au lycée, avec mon cheval', pitch: 'Un sport-études intensif tourné vers la compétition nationale et internationale.', faits: [['Classes', '6e à Terminale'], ['Cheval', 'Le vôtre'], ['Concours', 'Plus de 25 par an']] },
-  espoir: { page: 'espoir.html', photo: 'galop', situation: 'Au collège ou au lycée, sans cheval', pitch: 'Un sport-études progressif, avec chevaux et poneys du Pôle mis à disposition.', faits: [['Classes', '6e à Terminale'], ['Cheval', 'Mis à disposition'], ['Rythme', '5 séances par semaine']] },
-  lab: { page: 'le-lab.html', photo: 'discussion', situation: 'J’ai 18 ans ou plus', pitch: 'Un programme sur mesure autour de votre cheval, à côté des études ou du travail.', faits: [['Âge', '18 ans et plus'], ['Effectif', '12 places'], ['Coach référent', 'Patrice Delaveau']] },
+  excellence: { page: 'excellence.html', photo: 'concours-vol', situation: 'Pendant ma scolarité, avec mon cheval', pitch: 'Un encadrement de haut niveau au Pôle International du Cheval. Coaching quotidien, suivi en compétition et gestion de carrière.', faits: [['Classes', '6e à Terminale'], ['Cheval', 'Le vôtre'], ['Concours', '25+ par an']] },
+  espoir: { page: 'espoir.html', photo: 'galop', situation: 'Pendant ma scolarité, sans cheval', pitch: 'Un parcours sport-études équilibré pour les jeunes cavaliers passionnés, alliant réussite scolaire et progression équestre.', faits: [['Classes', '6e à Terminale'], ['Cheval', 'Mis à disposition'], ['Rythme', '5 séances par semaine']] },
+  lab: { page: 'le-lab.html', photo: 'discussion', situation: 'Après le bac', pitch: 'L’incubateur du haut niveau. Après le bac, pour cavaliers propriétaires ambitieux.', faits: [['Âge', '18 ans et plus'], ['Promotion', '12 places'], ['Coach référent', 'Patrice Delaveau']] },
 };
 
 /* Accueil : on part de la situation du cavalier. [situation, nom, page, photo, une phrase] */
 export const SITUATIONS = [
   [
-    ['Collège ou lycée, avec mon cheval', 'Excellence', 'excellence.html', 'concours-vol', 'Entraînement quotidien et plus de 25 concours par an.'],
-    ['Collège ou lycée, sans cheval', 'Espoir', 'espoir.html', 'galop', 'Chevaux et poneys fournis, 5 séances par semaine.'],
-    ['J’ai 18 ans ou plus', 'Le Lab', 'le-lab.html', 'bord-de-piste', 'Un programme sur mesure, à côté des études ou du travail.'],
+    ['Pendant votre scolarité, avec votre cheval', 'Excellence', 'excellence.html', 'concours-vol', 'Coaching quotidien, suivi en compétition et gestion de carrière.'],
+    ['Pendant votre scolarité, sans cheval', 'Espoir', 'espoir.html', 'galop', 'Un parcours sport-études équilibré pour les jeunes cavaliers passionnés.'],
+    ['Après le bac', 'Le Lab', 'le-lab.html', 'bord-de-piste', 'L’incubateur du haut niveau, pour cavaliers propriétaires ambitieux.'],
   ],
   [
-    ['Quelques jours en vacances', 'Les stages', 'stages.html', 'manege', 'Dès 169 € par jour, avec votre cheval.'],
-    ['Collège ou lycée, sur la Côte d’Azur', 'French Riviera', 'french-riviera.html', 'r-marche', 'Internat, cursus français ou américain, à Biot.'],
+    ['Le temps d’un stage', 'Les stages', 'stages.html', 'manege', 'Une immersion à Deauville, dès 169 € par jour.'],
+    ['Sur la Côte d’Azur', 'French Riviera', 'french-riviera.html', 'r-marche', 'Du collège au lycée, à la rentrée de septembre 2027.'],
   ],
 ];
 
 /* Le comparateur en images : un critère, une réponse courte par parcours. Le tableau complet reste dépliable. */
 export const CRITERES = [
-  ['Le cheval', 'Votre cheval', 'Un cheval du Pôle', 'Votre cheval, ou un à disposition'],
-  ['Les études', '6e à Terminale', '6e à Terminale', 'Après le bac'],
-  ['Le rythme', 'Chaque jour', '5 séances par semaine', 'À votre calendrier'],
-  ['Les concours', 'Plus de 25 par an', 'Club et régional', 'Un planning sur mesure'],
-  ['Les coachs', 'Patrice, Valentine, Bertrand', 'Les instructeurs du Pôle', 'Patrice Delaveau'],
-  ['L’objectif', 'National et international', 'Des bases, puis Excellence', 'Amateur, Pro, jeunes chevaux'],
+  ['Le cheval', 'Votre propre cheval', 'Chevaux du Pôle mis à disposition', 'Propriétaire, ou cheval à disposition'],
+  ['Les classes', 'De la 6e à la Terminale', 'De la 6e à la Terminale', 'Après le bac'],
+  ['Le rythme', 'Entraînement quotidien', '5 séances par semaine', 'Modulable sur l’année'],
+  ['Les concours', '25+ par an', 'Club et régionaux', 'Un planning construit avec l’équipe'],
+  ['L’encadrement', 'Patrice, Valentine, Bertrand', 'L’équipe pédagogique du Pôle', 'Patrice Delaveau, coach référent'],
+  ['L’objectif', 'As Jeunes / Pro', 'Bases solides', 'Amateur, Pro, jeunes chevaux'],
 ];
 
 /* Pages de parcours : [onglet, photo, mots au survol, section de programs.js ouverte dans le volet].
    -1 ouvre la présentation générale. Chaque section de programs.js doit être citée, build.mjs le vérifie. */
 export const SCENES = {
   excellence: [
-    ['L’entraînement', 'bord-de-piste', ['Coaching quotidien', 'Analyse vidéo', 'Physique et mental', 'Masterclass', 'Suivi vétérinaire'], 0],
-    ['La compétition', 'concours-drapeaux', ['Plus de 25 concours par an', 'Coaching en piste', 'As Jeunes et Pro', 'National et international'], 1],
-    ['Les coachs', 'consigne', ['Patrice Delaveau', 'Valentine Delaveau', 'Bertrand Lebarbier'], 2],
-    ['Les études', 'maurois', ['6e à Terminale', 'Horaires aménagés', 'Soutien scolaire', 'Études surveillées'], 3],
-    ['La vie à Deauville', 'pole-ciel', ['Internat à André Maurois', 'Logements à Deauville', 'Carrières olympiques', 'Manèges couverts'], 4],
-    ['L’esprit', 'regard', ['Précision', 'Autonomie', 'Respect du cheval'], -1],
+    ['L’entraînement', 'bord-de-piste', ['Coaching quotidien', 'Analyse vidéo', 'Masterclass experts'], 0],
+    ['La compétition', 'concours-drapeaux', ['25+ concours par an', 'Coaching en piste', 'As Jeunes / Pro'], 1],
+    ['L’encadrement', 'consigne', ['Patrice Delaveau', 'Valentine Delaveau', 'Bertrand Lebarbier'], 2],
+    ['Les études', 'maurois', ['De la 6e à la Terminale', 'Horaires aménagés', 'Soutien scolaire'], 3],
+    ['Le cadre de vie', 'pole-ciel', ['Entre plages, planches et écuries', 'Solutions d’internat', 'Logements à Deauville'], 4],
+    ['Notre vision', 'regard', ['Rigueur académique', 'Perfectionnement équestre'], -1],
   ],
   espoir: [
-    ['Les chevaux', 'paddock', ['Chevaux et poneys', 'Tous les niveaux', 'Prêts pour le concours', 'Soins assurés'], 0],
-    ['L’entraînement', 'manege', ['5 séances par semaine', 'Plat et obstacle', 'Soins et théorie', 'Concours club et régionaux', 'Passerelle Excellence'], 1],
-    ['L’équipe', 'matin', ['Instructeurs BPJEPS', 'Présents chaque jour', 'Supervision de Patrice Delaveau'], 2],
-    ['Les études', 'maurois', ['6e à Terminale', 'Horaires aménagés', 'Petits effectifs', 'Études surveillées'], 3],
-    ['Grandir', 'regard', ['Confiance en soi', 'Gestion du stress', 'Préparation physique', 'Entraide'], 4],
-    ['La vie d’académie', 'equipe', ['Internat à André Maurois', 'Mercredi après-midi', 'Sorties de groupe'], 5],
+    ['La cavalerie', 'paddock', ['Adaptée à tous niveaux', 'Prête pour la compétition', 'Soins professionnels'], 0],
+    ['L’entraînement', 'manege', ['5 séances par semaine', 'Plat, mécanisation, parcours', 'Passerelles vers Excellence'], 1],
+    ['L’équipe', 'matin', ['Instructeurs BPJEPS', 'Encadrement quotidien', 'Supervision de Patrice Delaveau'], 2],
+    ['Les études', 'maurois', ['De la 6e à la Terminale', 'Horaires aménagés', 'Petits effectifs'], 3],
+    ['L’épanouissement', 'regard', ['Confiance en soi', 'Gestion du stress', 'Entraide'], 4],
+    ['La vie au centre', 'equipe', ['Internat', 'Activités du mercredi', 'Sorties et événements'], 5],
     ['Les installations', 'pole-ciel', ['Carrières olympiques', 'Manèges couverts', 'Boxes spacieux'], 6],
-    ['L’esprit', 'bord-de-piste', ['Au rythme de chacun', 'Exigence', 'Bienveillance'], -1],
+    ['La philosophie', 'bord-de-piste', ['Travail', 'Respect', 'Excellence'], -1],
   ],
   lab: [
     ['L’entraînement', 'matin', ['Encadrement quotidien', 'Travail sur le plat', 'Gymnastique à l’obstacle'], 0],
-    ['Le calendrier', 'pole-ciel', ['Intensité adaptée', 'Études ou travail', 'Renfort avant une échéance'], 1],
-    ['Les concours', 'concours-drapeaux', ['Planning de saison', 'Reconnaissance', 'Coaching sur place', 'Débrief vidéo'], 2],
-    ['L’encadrement', 'consigne', ['Patrice Delaveau, référent', 'Enseignants de l’Académie', 'Experts extérieurs'], 3],
-    ['Votre cheval', 'regard', ['Propriétaire', 'Ou cheval à disposition', 'Accueil défini ensemble'], 4],
-    ['L’esprit', 'concours-saint-lo', ['12 places', 'Sur mesure', 'Après le bac'], -1],
+    ['Le sur-mesure', 'pole-ciel', ['Modulable sur l’année', 'Études, travail, saison', 'Coup de boost'], 1],
+    ['Les concours', 'concours-drapeaux', ['Planning de concours', 'Coaching sur les terrains', 'Débrief vidéo'], 2],
+    ['L’encadrement', 'consigne', ['Patrice Delaveau, référent', 'Enseignants de l’Académie', 'Intervenants externes'], 3],
+    ['Votre cheval', 'regard', ['Au cœur du projet sportif'], 4],
+    ['Le manifeste', 'concours-saint-lo', ['12 places par promo', 'Après le bac'], -1],
   ],
 };
+const PX = P.excellence.sections, PE = P.espoir.sections;
 export const SCENES_ETUDES = [
-  ['Les cours', 'maurois', ['Collège et lycée', 'Horaires aménagés', 'Soutien scolaire', 'Brevet et bac'], { title: 'La scolarité', paragraph: 'Les emplois du temps sont aménagés pour rendre les cours et l’entraînement compatibles.', items: ['Suivi pédagogique personnalisé', 'Soutien scolaire et études surveillées', 'Préparation au brevet et au baccalauréat', 'Orientation vers une filière lycée adaptée'] }],
-  ['L’entraînement', 'manege', ['Plat et obstacle', 'Physique et mental', 'Analyse vidéo', 'Soins et théorie'], { title: 'L’entraînement', paragraph: 'Travail technique, préparation physique, préparation mentale et suivi du cheval forment un seul programme.', items: ['Travail sur le plat, mécanisation, obstacle et parcours', 'Analyse vidéo et masterclass avec des experts en section Excellence', 'Soins aux chevaux et théorie équestre en section Espoir', 'Gestion du stress et confiance en soi'] }],
-  ['L’internat', 'pole-ciel', ['À André Maurois', 'Encadrement adapté', 'Ou un logement à Deauville'], { title: 'L’internat', paragraph: 'Des solutions d’internat sont proposées à André Maurois, avec un encadrement adapté au rythme des académiciens. Des logements à Deauville peuvent aussi être étudiés avec l’équipe.', items: [] }],
-  ['La vie de groupe', 'equipe', ['Mercredi après-midi', 'Sorties', 'Entraide'], { title: 'La vie de groupe', paragraph: '', items: ['Activités le mercredi après-midi', 'Sorties et événements collectifs', 'Autonomie, entraide et esprit d’équipe'] }],
+  ['Les cours', 'maurois', ['Horaires aménagés', 'Suivi personnalisé', 'Soutien scolaire'], PX[3]],
+  ['L’entraînement', 'manege', ['Entraînement technique', 'Préparation mentale', 'Suivi vétérinaire'], { title: 'Excellence sportive', paragraph: PX[2].paragraph, items: ['Entraînement technique', 'Préparation mentale', 'Suivi vétérinaire'] }],
+  ['L’internat', 'pole-ciel', ['À André Maurois', 'Encadrement adapté'], { title: 'Les solutions d’internat', paragraph: 'Des solutions d’internat sont proposées au sein de l’établissement scolaire André Maurois, avec un encadrement adapté aux rythmes des académiciens.', items: [] }],
+  ['La vie au centre', 'equipe', ['Activités du mercredi', 'Sorties', 'Ambiance familiale'], { title: 'En section Espoir', paragraph: PE[5].paragraph, items: PE[5].items.slice(1) }],
 ];
 
 /* French Riviera : la promenade entre écuries et campus */
@@ -145,74 +148,72 @@ export const PROMENADE = [['r-pret', 'À la sortie du box'], ['r-pins', 'Vers la
 
 export const COMPARATIF = [
   ['Public', 'Cavaliers propriétaires visant la performance', 'Cavaliers en progression sans cheval', 'Cavaliers de 18 ans et plus'],
-  ['Scolarité', 'De la 6e à la Terminale, à André Maurois', 'De la 6e à la Terminale, à André Maurois', 'Hors cursus, compatible avec des études supérieures'],
-  ['Cheval', 'Votre propre cheval', 'Chevaux et poneys du Pôle', 'Propriétaire ou cheval de sport à disposition'],
-  ['Rythme', 'Entraînement quotidien et préparation physique', '5 séances par semaine', 'Modulable sur l’année'],
-  ['Compétition', 'Plus de 25 concours par an, coaching en piste', 'Concours club et régionaux', 'Planning construit avec l’équipe, coaching sur les terrains'],
-  ['Encadrement', 'Patrice et Valentine Delaveau, Bertrand Lebarbier', 'Équipe pédagogique du Pôle, supervision de Patrice Delaveau', 'Patrice Delaveau, enseignants de l’Académie, experts extérieurs'],
-  ['Objectif', 'As Jeunes et Pro, circuits nationaux et internationaux', 'Bases solides, passerelle vers Excellence', 'Amateur, Pro ou jeunes chevaux'],
+  ['Classes accueillies', 'De la 6e à la Terminale', 'De la 6e à la Terminale', 'Après le bac ou en parallèle d’études supérieures'],
+  ['Cavalerie', 'Cheval propriétaire', 'Chevaux du Pôle mis à disposition', 'Propriétaire ou cheval de sport à disposition'],
+  ['Rythme', 'Entraînement quotidien et préparation physique', '5 séances par semaine', 'Programme modulable sur l’année'],
+  ['Compétitions', '25+ sorties par an, coaching en piste', 'Concours club et régionaux', 'Planning construit avec l’équipe, coaching sur les terrains'],
+  ['Encadrement', 'Patrice et Valentine Delaveau, Bertrand Lebarbier', 'Équipe pédagogique du Pôle International du Cheval, supervision de Patrice Delaveau', 'Patrice Delaveau, enseignants de l’Académie, intervenants externes'],
+  ['Objectif', 'As Jeunes / Pro, circuits nationaux et internationaux', 'Bases solides, passerelles vers la Section Excellence', 'Amateur, Pro, jeunes chevaux'],
 ];
 
 export const ACADEMIES = [
   ['Lieu', 'Deauville', 'Biot, Côte d’Azur'],
   ['Ouverture', 'Depuis 2019', 'Rentrée de septembre 2027'],
-  ['Public', 'Collège, lycée, après-bac et stagiaires', 'Collège et lycée, cavaliers français et internationaux'],
+  ['Public', 'De la 6e à la Terminale, après le bac, et stages', 'Collège et lycée'],
   ['Équitation', 'Pôle International du Cheval Longines', ECURIES[0].toUpperCase() + ECURIES.slice(1)],
-  ['Scolarité', 'Collège et lycée André Maurois', 'Mouratoglou Academy, cursus français ou américain'],
-  ['Internat', 'Solutions au sein d’André Maurois', 'Sur le campus, à Biot'],
+  ['Scolarité', 'Cité scolaire André Maurois', 'Mouratoglou Academy, cursus français ou américain'],
+  ['Internat', 'Solutions au sein d’André Maurois', 'Sur le campus de la Mouratoglou Academy'],
 ];
 
 export const COACHS = [
-  { photo: 'patrice', nom: 'Patrice Delaveau', role: 'Coach et mentor, triple vice-champion du monde', mot: 'L’excellence n’est pas un don, c’est une exigence. Je transmets 40 ans de haut niveau à la nouvelle génération.', texte: 'Il intervient sur la technique, la lecture du parcours et la construction du projet sportif. Il est le coach référent du Lab et supervise le programme Espoir.', points: ['Technique', 'Vision du parcours', 'Expérience 5★'], sud: 'Saut d’obstacles' },
-  { photo: 'valentine', nom: 'Valentine Delaveau', role: 'Cavalière internationale et coach', mot: 'La réussite naît de la confiance. Je suis là pour transformer le doute en force et la technique en instinct pur.', texte: 'Elle assure l’accompagnement et le suivi quotidien des cavaliers en saut d’obstacles.', points: ['Accompagnement', 'Suivi quotidien', 'Performance en CSO'], sud: 'Compétition' },
-  { photo: 'bertrand', nom: 'Bertrand Lebarbier', role: 'Coach international de dressage', mot: 'Le dressage est la poésie du mouvement. La maîtrise de soi pour la maîtrise du cheval.', texte: 'Il dirige le dressage et le travail sur le plat, qui nourrissent la qualité de l’équitation à l’obstacle.', points: ['Travail sur le plat', 'Biomécanique', 'Harmonie'], sud: 'Dressage et travail sur le plat' },
+  { photo: 'patrice', nom: 'Patrice Delaveau', role: 'Coach et mentor, triple vice-champion du monde', mot: 'L’excellence n’est pas un don, c’est une exigence. Je transmets 40 ans de haut niveau à la nouvelle génération.', texte: 'Il supervise l’ensemble du programme Espoir et est le coach référent du Lab.', points: ['Technique élite', 'Vision du parcours', 'Expérience 5★'], sud: 'Saut d’obstacles' },
+  { photo: 'valentine', nom: 'Valentine Delaveau', role: 'Coach', mot: 'La réussite naît de la confiance. Je suis là pour transformer le doute en force et la technique en instinct pur.', texte: '', points: ['Accompagnement', 'Suivi quotidien', 'Performance CSO'], sud: 'Cavalière internationale et coach' },
+  { photo: 'bertrand', nom: 'Bertrand Lebarbier', role: 'Coach international de dressage', mot: 'Le dressage est la poésie du mouvement. La maîtrise de soi pour la maîtrise du cheval.', texte: '', points: ['Travail sur le plat', 'Biomécanique', 'Harmonie'], sud: 'Dressage et travail sur le plat' },
 ];
 
 export const ANCIENS = [
-  { photo: 'zoe', nom: 'Zoé Aernoult', titre: 'Championne de France Junior', texte: 'Titrée à Canteleu avec Boumbalis, saison 2020-2021, puis étudiante en droit.', mot: 'Sport et études deviennent compatibles quand le cadre est clair et les horaires vraiment adaptés.' },
-  { photo: 'aristide', nom: 'Aristide Huger', titre: 'De 1,10 m au Grand Prix 1,30 m', texte: 'Une progression réalisée en une saison, jusqu’au Grand Prix 1★.', mot: 'Passé de 1,10 m à 1,30 m en une saison. Le coaching en concours fait toute la différence.' },
-  { photo: 'alexandre', nom: 'Alexandre Gauvin', titre: 'Jusqu’au niveau Ranking 1,45 m', texte: 'Une progression menée jusqu’aux épreuves Ranking.', mot: '' },
-  { photo: 'esteban', nom: 'Esteban Souchu', titre: 'Cavalier professionnel', texte: 'Un parcours aux États-Unis, puis cavalier maison pour Simon Delestre.', mot: 'On t’accompagne, mais on t’exige : c’est ce qui m’a le plus fait progresser.' },
+  { photo: 'zoe', nom: 'Zoé Aernoult', titre: 'Championne de France Junior', texte: 'Double projet : étudiante en droit.', mot: 'Sport et études deviennent compatibles quand le cadre est clair et les horaires vraiment adaptés.' },
+  { photo: 'aristide', nom: 'Aristide Huger', titre: '1,10 m → 1,30 m', texte: 'Du niveau 110 au Grand Prix 130 1★.', mot: 'Passé de 1,10 m à 1,30 m en une saison. Le coaching en concours fait toute la différence.' },
+  { photo: 'alexandre', nom: 'Alexandre Gauvin', titre: 'Jusqu’au niveau Ranking 145', texte: '', mot: '' },
+  { photo: 'esteban', nom: 'Esteban Souchu', titre: 'Cavalier pro aux USA', texte: 'Aujourd’hui cavalier maison pour Simon Delestre.', mot: 'On t’accompagne, mais on t’exige : c’est ce qui m’a le plus fait progresser.' },
 ];
-export const HAUTEURS = [['Stages', 110, 110, 'Expérience demandée à l’entrée'], ['Aristide Huger', 110, 130, 'En une saison'], ['Alexandre Gauvin', null, 145, 'Niveau Ranking atteint']];
+export const HAUTEURS = [['Stages', 110, 110, 'Expérience 1,10 m minimum'], ['Aristide Huger', 110, 130, 'En une saison'], ['Alexandre Gauvin', null, 145, 'Niveau Ranking']];
 
 export const FAQ_GENERALE = [
-  { q: 'Quelle formation correspond à mon projet ?', a: 'Excellence si vous avez votre propre cheval et un niveau déjà acquis à l’obstacle. Espoir si vous n’avez pas de cheval. Les deux accueillent toutes les classes, de la 6e à la Terminale. Après le bac, c’est Le Lab.' },
-  { q: 'Je n’ai pas de cheval, puis-je candidater ?', a: 'Oui. La section Espoir est conçue pour les cavaliers sans cheval : le Pôle International du Cheval met à disposition une cavalerie adaptée à tous les niveaux.' },
-  { q: 'Comment s’organisent les études et l’hébergement ?', a: 'Le collège et le lycée André Maurois proposent des emplois du temps compatibles avec l’entraînement, avec des études surveillées. Des solutions d’internat existent dans l’établissement.' },
-  { q: 'Comment rejoindre l’Académie ?', a: 'Remplissez la candidature 2027-2028 en présentant votre parcours équestre et scolaire. L’équipe vous recontacte.' },
-  { q: 'Quand ont lieu les portes ouvertes ?', a: 'La date de l’édition 2027 sera annoncée prochainement. Écrivez-nous ou appelez-nous pour être prévenu.' },
-  { q: 'Quelle différence entre Normandie et French Riviera ?', a: 'La Normandie, à Deauville, réunit trois parcours et les stages, avec la scolarité à André Maurois. French Riviera ouvre à Biot en septembre 2027, en cursus français ou américain, avec internat à la Mouratoglou Academy.' },
+  { q: 'Quelle formation correspond à mon projet ?', a: 'Section Excellence pour le haut niveau ou Section Espoir pour construire vos fondations. Les deux académies accueillent toutes les classes, de la 6e à la Terminale. L’Académie Delaveau demande votre propre cheval et un niveau déjà acquis à l’obstacle. Pour Espoir, il n’est pas nécessaire d’avoir votre propre cheval.' },
+  P.espoir.faqs[0],
+  { q: 'Comment s’organisent les études et l’hébergement ?', a: P.excellence.faqs[1].a + ' Des solutions d’internat sont proposées au sein de l’établissement scolaire André Maurois, avec un encadrement adapté aux rythmes des académiciens.' },
+  { q: 'Comment rejoindre l’Académie ?', a: 'Remplissez le dossier de candidature en ligne avec la présentation de votre parcours équestre et scolaire.' },
+  { q: 'Quand ont lieu les portes ouvertes ?', a: 'La date de la journée portes ouvertes 2027 sera annoncée très prochainement. Les inscriptions ouvriront à ce moment-là.' },
 ];
 export const FAQ_STAGES = [
-  { q: 'Quand ont lieu les prochains stages ?', a: 'Du 8 au 12 février 2027 (vacances de Paris) et du 22 au 26 février 2027 (vacances de Normandie). Le Stage Prestige se prolonge jusqu’au dimanche.' },
-  { q: 'Quels sont les tarifs des stages ?', a: 'Immersion : 169 € par jour, à partir de 2 jours. Stage Intensif : 769 €. Stage Prestige : 789 €. L’hébergement du cavalier et les repas ne sont pas inclus.' },
-  { q: 'Faut-il venir avec son cheval ?', a: 'Oui. Les stages s’adressent aux cavaliers propriétaires, avec une expérience de 1,10 m minimum. Le box sur paille est inclus.' },
+  { q: 'Quand ont lieu les prochains stages ?', a: 'Deux sessions pendant les vacances d’hiver : du 8 au 12 février 2027 (vacances de Paris) et du 22 au 26 février 2027 (vacances de Normandie). Prestige jusqu’au dimanche.' },
+  { q: 'Quels sont les tarifs des stages ?', a: 'Immersion : 169 € par jour, à partir de 2 jours. Stage Intensif : 769 €. Stage Prestige : 789 €. Pour Immersion, l’hébergement du cavalier et les repas ne sont pas inclus.' },
+  { q: 'À qui s’adressent les stages ?', a: 'Aux cavaliers propriétaires, avec une expérience de 1,10 m minimum.' },
   ...R.stages.practical.map(p => ({ q: p.title, a: p.text })),
 ];
 export const FAQ_RIVIERA = [
   { q: 'Quand ouvre l’Académie French Riviera ?', a: 'À la rentrée de septembre 2027.' },
-  { q: 'À qui s’adresse-t-elle ?', a: 'Aux jeunes cavaliers français et internationaux, du collège au lycée, qui portent un projet sportif ambitieux sans rien céder sur leurs études.' },
-  { q: 'Où se passent les cours et l’internat ?', a: 'Sur le campus de la Mouratoglou Academy, à Biot, en cursus français ou américain.' },
-  { q: 'Où montent les cavaliers ?', a: `Aux ${ECURIES} : saut d’obstacles, dressage et travail sur le plat. Une navette relie le campus et les écuries.` },
-  { q: 'Comment connaître les tarifs et les conditions d’admission ?', a: 'L’équipe vous les précise lors de l’étude de votre projet. Écrivez-nous ou appelez Sabrine au +33 6 16 01 70 66.' },
+  { q: 'À qui s’adresse-t-elle ?', a: 'Aux jeunes cavaliers, français et internationaux, qui portent un projet sportif ambitieux, tourné vers la compétition et le haut niveau, sans rien céder sur leurs études.' },
+  { q: 'Où se passent les cours et l’internat ?', a: 'Les cavaliers suivent leur scolarité et vivent en internat sur le campus de la Mouratoglou Academy, à Biot. Deux cursus sont proposés : français ou américain.' },
+  { q: 'Où montent les cavaliers ?', a: `Le travail à cheval se déroule aux ${ECURIES} : saut d’obstacles, dressage et travail sur le plat, avec un coach présent sur place au quotidien.` },
 ];
 
 const J = 'https://www.academiedelaveau.com/';
 export const JOURNAL = [
-  ['15 octobre 2024', 'Les stages', 'Les stages de l’Académie Delaveau sont de retour', '2024/10/15/des-stages-dimmersion-lors-des-vacances-scolaires-au-sein-de-lacademie-delaveau/'],
+  ['15 octobre 2024', 'Les stages', 'Les stages de l’Académie Delaveau sont de retour !', '2024/10/15/des-stages-dimmersion-lors-des-vacances-scolaires-au-sein-de-lacademie-delaveau/'],
   ['27 mars 2024', 'L’Académie', 'Visite du député du Calvados', '2024/03/27/visite-du-depute-du-calvados/'],
-  ['15 octobre 2023', 'L’Académie', 'Back on Track à nos côtés, pour préparer, performer, récupérer', '2023/10/15/back-on-track-a-nos-cotes-pour-preparer-performer-recuperer/'],
-  ['18 juillet 2023', 'L’Académie', 'Francis Mas, nouvel entraîneur de l’Académie', '2023/07/18/francis-mas-nouvel-entraineur-de-lacademie-delaveau/'],
-  ['25 avril 2023', 'L’Académie', 'L’Académie s’ouvre aux élèves sans cheval', '2023/04/25/lacademie-delaveau-souvre-aux-eleves-ne-possedant-pas-leur-propre-cheval/'],
-  ['24 avril 2023', 'L’Académie', 'Création de l’Académie Espoirs', '2023/04/24/creation-de-lacademie-espoirs/'],
-  ['24 avril 2023', 'Résultats', 'Année 2020-2021 : objectifs remplis, Zoé championne de France', '2023/04/24/annee-2020-2021-objectifs-remplis/'],
+  ['15 octobre 2023', 'L’Académie', 'Back on Track® à nos côtés, pour préparer, performer, récupérer', '2023/10/15/back-on-track-a-nos-cotes-pour-preparer-performer-recuperer/'],
+  ['18 juillet 2023', 'L’Académie', 'Francis Mas nouvel entraîneur de l’Académie Delaveau', '2023/07/18/francis-mas-nouvel-entraineur-de-lacademie-delaveau/'],
+  ['25 avril 2023', 'L’Académie', 'L’Académie Delaveau s’ouvre aux élèves ne possédant pas leur propre cheval !', '2023/04/25/lacademie-delaveau-souvre-aux-eleves-ne-possedant-pas-leur-propre-cheval/'],
+  ['24 avril 2023', 'L’Académie', 'Création de l’Académie Espoirs !', '2023/04/24/creation-de-lacademie-espoirs/'],
+  ['24 avril 2023', 'Résultats', 'Année 2020 / 2021 : objectifs remplis !', '2023/04/24/annee-2020-2021-objectifs-remplis/'],
   ['26 septembre 2020', 'L’Académie', 'Tacante, le plaisir par nature', '2020/09/26/tacante-le-plaisir-par-nature/'],
   ['14 septembre 2020', 'Médias', 'L’Académie Delaveau diffusée sur Okoo', '2020/09/14/lacademie-delaveau-diffusee-sur-okoo/'],
-  ['28 mars 2019', 'Entretiens', 'Cinq questions à Patrice Delaveau', '2019/03/28/cinq-questions-a-patrice-delaveau/'],
-  ['14 février 2019', 'Entretiens', 'Trois questions à notre préparateur physique', '2019/02/14/trois-questions-a-notre-preparateur-physique/'],
-  ['10 janvier 2019', 'Entretiens', 'Cinq questions à notre coach comportementaliste', '2019/01/10/cinq-questions-a-notre-coach-comportementaliste/'],
-  ['2 octobre 2018', 'Soutiens', 'Le soutien de Sophie Dubourg, directrice technique nationale', '2018/10/02/soutien-de-sophie-dubourg-dtn/'],
-  ['1er octobre 2018', 'Soutiens', 'Le soutien de Philippe Léoni', '2018/10/01/soutien-de-philippe-leoni/'],
-  ['11 septembre 2018', 'Soutiens', 'Le soutien d’Hervé Morin, président de la Région Normandie', '2018/09/11/soutien-de-herve-morin-president-de-la-region-normandie/'],
+  ['28 mars 2019', 'Entretiens', 'Cinq questions à… Patrice Delaveau', '2019/03/28/cinq-questions-a-patrice-delaveau/'],
+  ['14 février 2019', 'Entretiens', 'Trois questions à… notre préparateur physique', '2019/02/14/trois-questions-a-notre-preparateur-physique/'],
+  ['10 janvier 2019', 'Entretiens', 'Cinq questions à… notre coach comportementaliste', '2019/01/10/cinq-questions-a-notre-coach-comportementaliste/'],
+  ['2 octobre 2018', 'Soutiens', 'Soutien de Sophie Dubourg, DTN', '2018/10/02/soutien-de-sophie-dubourg-dtn/'],
+  ['1er octobre 2018', 'Soutiens', 'Soutien de Philippe Léoni', '2018/10/01/soutien-de-philippe-leoni/'],
+  ['11 septembre 2018', 'Soutiens', 'Soutien de Hervé Morin, Président de la région Normandie', '2018/09/11/soutien-de-herve-morin-president-de-la-region-normandie/'],
 ].map(([d, t, h, u]) => [d, t, h, J + u]);

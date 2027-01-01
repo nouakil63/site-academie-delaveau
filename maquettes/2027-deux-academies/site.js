@@ -135,7 +135,7 @@ function recherche(sur) {
     const q = plat(c.value.trim()); let n = 0;
     $$('.groupes details').forEach(d => { d.hidden = !plat(d.textContent).includes(q); n += !d.hidden; });
     $$('.groupes section').forEach(s => { s.hidden = !$('details:not([hidden])', s); });
-    $('[data-compte]').textContent = !q ? '' : n ? `${n} réponse${n > 1 ? 's' : ''}` : 'Aucune réponse avec ce mot. Écrivez-nous, nous répondons sous 24 heures.';
+    $('[data-compte]').textContent = !q ? '' : n ? `${n} réponse${n > 1 ? 's' : ''}` : 'Aucune réponse avec ce mot. Écrivez-nous, nous répondons sous 24h.';
   });
 }
 function journal(sur) {
