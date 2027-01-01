@@ -20,7 +20,7 @@ Les vidéos ne se lisent que depuis une adresse web (`http` ou `https`), pas en 
 - Normandie : « 24 heures à Deauville 2023 », Ville de Deauville, à partir de 3 min 01.
 - French Riviera : « Cannes en une minute », Expedia.
 
-- Patrice Delaveau en concours (`media/patrice-concours.mp4`, réglages dans `PATRICE`) : Jeux équestres mondiaux, Caen 2014. Extrait de la maquette A04, recadré pour retirer les textes incrustés, sans le son. Origine et droits à confirmer, fichier en meilleure définition à demander.
+- Patrice Delaveau en concours, sur l'accueil et les deux pages d'académie (`media/patrice-concours.mp4`, réglages dans `PATRICE`) : Jeux équestres mondiaux, Caen 2014. Extrait de la maquette A04, recadré pour retirer les textes incrustés, sans le son. Origine et droits à confirmer, fichier en meilleure définition à demander.
 
 Avant publication : obtenir l'accord des deux auteurs et le fichier d'origine, et prévoir le consentement aux cookies de YouTube.
 
