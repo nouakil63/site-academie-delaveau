@@ -80,6 +80,19 @@ export const PARCOURS = {
   lab: { page: 'le-lab.html', photo: 'discussion', situation: 'J’ai 18 ans ou plus', pitch: 'Un programme sur mesure autour de votre cheval, à côté des études ou du travail.', faits: [['Âge', '18 ans et plus'], ['Effectif', '12 places'], ['Coach référent', 'Patrice Delaveau']] },
 };
 
+/* Accueil : on part de la situation du cavalier. [situation, nom, page, photo, une phrase] */
+export const SITUATIONS = [
+  [
+    ['Collège ou lycée, avec mon cheval', 'Excellence', 'excellence.html', 'concours-vol', 'Entraînement quotidien et plus de 25 concours par an.'],
+    ['Collège ou lycée, sans cheval', 'Espoir', 'espoir.html', 'galop', 'Chevaux et poneys fournis, 5 séances par semaine.'],
+    ['J’ai 18 ans ou plus', 'Le Lab', 'le-lab.html', 'bord-de-piste', 'Un programme sur mesure, à côté des études ou du travail.'],
+  ],
+  [
+    ['Quelques jours en vacances', 'Les stages', 'stages.html', 'manege', 'Dès 169 € par jour, avec votre cheval.'],
+    ['Collège ou lycée, sur la Côte d’Azur', 'French Riviera', 'french-riviera.html', 'r-marche', 'Internat, cursus français ou américain, à Biot.'],
+  ],
+];
+
 /* Le comparateur en images : un critère, une réponse courte par parcours. Le tableau complet reste dépliable. */
 export const CRITERES = [
   ['Le cheval', 'Votre cheval', 'Un cheval du Pôle', 'Votre cheval, ou un à disposition'],
