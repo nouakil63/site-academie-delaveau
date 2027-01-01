@@ -109,3 +109,13 @@ summary{font-size:1.0625rem}summary:hover{color:var(--accent)}summary:after{font
 .hero-film button,.hero-film a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;background:#0b1725d9;color:#fff;font-weight:600}.hero-film [hidden]{display:none}
 .hero-film a{font-weight:400}.hero-film :is(button,a):hover{background:var(--accent)}
 @media(max-width:780px){.hero-film{position:static;order:1;padding:14px var(--pad) 0;gap:10px}.hero-content{order:2}.hero-film button,.hero-film a{background:#ffffff1f}}
+/* Patrice en concours, à côté du film */
+.duo{position:absolute;inset:0 0 0 auto;width:27vw;margin:0;z-index:-1;background:var(--accent);clip-path:polygon(9.3vw 0,100% 0,100% 100%,0 100%)}
+.duo>div{position:absolute;inset:0;display:flex;flex-direction:column;clip-path:polygon(calc(9.3vw + 14px) 0,100% 0,100% 100%,14px 100%)}
+.duo video{flex:1;min-height:0;width:100%;object-fit:cover;object-position:74% 50%;display:block}
+.duo figcaption{background:var(--accent);padding:16px 20px 18px 4vw;line-height:1.35}.duo strong{display:block;font-size:1.25rem;font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:-.03em}.duo span{font-size:.9375rem}.duo span b{font-weight:400}
+@media(min-width:781px){.hero-media:has(~.duo){right:17vw;clip-path:polygon(9.3vw 0,100% 0,100% 100%,0 100%)}.duo~.hero-film{right:calc(27vw + 12px)}}
+@media(min-width:781px) and (max-width:1180px){.campus-hero:has(.duo) .hero-content>p{max-width:29vw}.campus-hero:has(.duo) .actions{flex-direction:column;align-items:flex-start}}
+@media(max-width:780px){.campus-hero:has(.duo){position:relative}.campus-hero:has(.duo) .hero-media{height:66vw;width:60vw;min-height:0;max-height:none;clip-path:none}.duo{inset:0 0 auto auto;width:53vw;height:66vw;z-index:1;clip-path:polygon(9vw 0,100% 0,100% 100%,0 100%)}.duo>div{clip-path:polygon(calc(9vw + 7px) 0,100% 0,100% 100%,7px 100%)}.duo figcaption{padding:8px 12px 9px 8vw}.duo strong{font-size:1rem;white-space:nowrap}.duo span{display:block;font-size:.875rem}.duo span b{display:none}}
+@media(max-width:780px){.campus-hero:has(.duo) .hero-media{overflow:hidden}.hero-film a{line-height:1.3}}
+@media(max-width:360px){.duo strong{font-size:.875rem}.hero-film{font-size:.875rem}.hero-film button,.hero-film a{padding-inline:12px}}

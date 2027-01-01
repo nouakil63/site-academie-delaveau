@@ -6,6 +6,9 @@ window.VIDEOS = {
   riviera: { id: '4WfvJjqJZVI', debut: 0, fin: 0, zoom: 1.36, titre: 'Cannes en une minute', auteur: 'Expedia' }
 };
 
+/* Patrice en concours : joue en même temps, dans la bande de droite. */
+window.PATRICE = { film: 'patrice-concours.mp4', photo: 'patrice-concours.webp', nom: 'Patrice Delaveau', epreuve: 'Jeux équestres mondiaux,', lieu: 'Caen 2014' };
+
 (() => {
   const DELAI = 10000;
   let player = null, timers = [], api = null, session = 0;
@@ -20,7 +23,8 @@ window.VIDEOS = {
 
   window.videoHero = key => {
     const v = window.VIDEOS[key];
-    return `<div class="hero-film"><button type="button" data-film="${key}" hidden></button><a href="https://www.youtube.com/watch?v=${v.id}${v.debut ? `&t=${v.debut}s` : ''}" target="_blank" rel="noopener noreferrer">Vidéo : ${v.auteur}</a></div>`;
+    const p = window.PATRICE;
+    return `<figure class="duo"><div><video src="media/${p.film}" poster="media/${p.photo}" muted loop playsinline preload="metadata" aria-label="${p.nom} en concours"></video><figcaption><strong>${p.nom}</strong><span><b>${p.epreuve} </b>${p.lieu}</span></figcaption></div></figure><div class="hero-film"><button type="button" data-film="${key}" hidden></button><a href="https://www.youtube.com/watch?v=${v.id}${v.debut ? `&t=${v.debut}s` : ''}" target="_blank" rel="noopener noreferrer">Vidéo : ${v.auteur}</a></div>`;
   };
 
   /* À appeler après chaque changement de page. La photo reste dessous tant que le film ne joue pas. */
@@ -35,17 +39,21 @@ window.VIDEOS = {
     if (!button) return;
     const v = window.VIDEOS[button.dataset.film];
     const link = button.nextElementSibling;
+    const duo = document.querySelector('.duo video');
+    duo.muted = true;
+    let paused = false, broken = false;
     const media = button.closest('.campus-hero').querySelector('.hero-media');
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
     const current = () => mine === session;
-    const label = text => { button.textContent = text; button.hidden = false; };
+    const label = () => { button.textContent = paused ? 'Lire les vidéos' : 'Pause'; button.hidden = false; };
+    const playDuo = () => duo.play().catch(() => { if (current() && !media.classList.contains('film-on')) { paused = true; label(); } });
     const failed = () => {
       if (!current()) return;
-      session++;
       timers.forEach(t => { clearTimeout(t); clearInterval(t); });
       media.classList.remove('film-on');
       media.querySelector('.film')?.remove();
-      button.hidden = true;
+      player = null;
+      broken = true;
       link.textContent = 'Voir la vidéo sur YouTube';
     };
 
@@ -71,7 +79,6 @@ window.VIDEOS = {
             frame.title = v.titre;
             e.target.mute();
             e.target.playVideo();
-            timers.push(setTimeout(() => { if (current() && !media.classList.contains('film-on')) label('Lire la vidéo'); }, 4000));
             timers.push(setInterval(() => {
               const end = v.fin || e.target.getDuration() - .6;
               if (end > v.debut && e.target.getCurrentTime() >= end) e.target.seekTo(v.debut, true);
@@ -79,8 +86,7 @@ window.VIDEOS = {
           },
           onStateChange: e => {
             if (!current()) return;
-            if (e.data === YT.PlayerState.PLAYING) { media.classList.add('film-on'); label('Pause'); }
-            if (e.data === YT.PlayerState.PAUSED) label('Lire la vidéo');
+            if (e.data === YT.PlayerState.PLAYING) { media.classList.add('film-on'); if (paused) e.target.pauseVideo(); }
             if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(v.debut, true); e.target.playVideo(); }
           },
           onError: failed
@@ -89,10 +95,14 @@ window.VIDEOS = {
     };
 
     button.onclick = () => {
-      if (!player) { button.hidden = true; launch(); return; }
-      if (!player.getPlayerState) return;
-      player.getPlayerState() === window.YT.PlayerState.PLAYING ? player.pauseVideo() : player.playVideo();
+      paused = !paused;
+      label();
+      if (paused) { duo.pause(); player?.pauseVideo?.(); return; }
+      playDuo();
+      if (player) player.playVideo?.(); else if (!broken) launch();
     };
-    if (calm) label('Lire la vidéo'); else launch();
+    paused = calm;
+    label();
+    if (!calm) { playDuo(); launch(); }
   };
 })();
